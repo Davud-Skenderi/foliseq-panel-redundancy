@@ -230,9 +230,15 @@ The practical consequence stands: **mPS3's mouse validation should not be assume
 human samples.**
 
 ### A targeted panel gets most of the way to measuring everything
-With the whole-transcriptome ceiling: **Foli-seq hPS2 reaches 90.3% of the ceiling on human gut
-epithelium with 543 genes** — 85.2% accuracy against the whole transcriptome's 87.5%, a 2.3-point gap
-for roughly a 26-fold reduction in genes measured.
+With the whole-transcriptome ceiling, and now with all 14 panels run on both epithelial references:
+
+**Foli-seq hPS2 reaches 90.3% of the ceiling on human gut epithelium with 543 genes** — 85.2%
+accuracy against the whole transcriptome's 87.5%. Only CosMx Human 6K does better (93.7%), using
+6,338 genes. hPS2 **beats both Xenium 5K panels** on human gut epithelium: 85.2% against 82.9%
+(Xenium Human 5K) and 83.5% (Xenium Mouse 5K), with roughly a seventh of the genes.
+
+The ordering is not the same on mouse gut epithelium, where hPS2 falls to 47.5% of the ceiling and
+mPS3 reaches 67.4% — the species-match effect again, visible on an absolute scale.
 
 ### Redundancy ranks by panel size unless normalised
 The v2 figure plotted the raw count of gene pairs with |r| >= 0.8. Possible pairs grow as n(n−1)/2, so

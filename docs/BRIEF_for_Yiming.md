@@ -282,8 +282,11 @@ Negative bars mean the panel does worse than random genes.
 
 **What it shows.** On human gut epithelium the floor is 63.2% and the ceiling 87.5%, a 24.3-point
 usable range. **Foli-seq hPS2 reaches 90.3% of it with 543 genes** — 85.2% accuracy against the whole
-transcriptome's 87.5%. On mouse gut epithelium (floor 52.2%, ceiling 72.5%) the 5K/6K panels reach
-83–84% and mPS3 reaches 67.4%.
+transcriptome's 87.5%, second only to CosMx Human 6K at 93.7% with 6,338 genes. **hPS2 beats both
+Xenium 5K panels on human gut epithelium** (82.9% and 83.5%) using about a seventh of the genes.
+
+On mouse gut epithelium the picture reverses: hPS2 falls to 47.5% of the ceiling while mPS3 reaches
+67.4%. That is the species-match effect on an absolute scale.
 
 **How to say it.** *"Adding the whole-transcriptome list gives an upper bound — nothing on that
 instrument beats measuring everything. On human gut epithelium hPS2 gets 90% of the way to that
