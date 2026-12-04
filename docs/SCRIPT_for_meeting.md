@@ -5,13 +5,38 @@ are stage directions. The tone throughout is a student showing work and asking t
 a presenter defending results — so every section ends with something handed back to him. Let him
 interrupt; the interruptions are the point.
 
-**Running time** if nothing is cut: about 25 minutes. **If he only has 10**, do sections 1, 3, 5
-and 9 and skip the rest — those four carry the result.
+**Running time** if nothing is cut: about 25 minutes. **If he only has 10**, do sections 1, 2, 3
+and 5 — the two figures he actually asked for, the robustness correction, and the ceiling result.
+Sections 10 and 11 (what was wrong, what you're confused about) are worth 2 minutes even in the
+short version; cut 4, 6, 7, 8 before cutting those.
 
-**Have open, in order:** `v3_fig5h_accuracy_distribution_MM_SLN.png`,
-`v3_fig4c_redundancy_normalised.png`, `v3_fig7_reference_robustness.png`,
-`v3_fig10_ceiling_fraction.png`, `results/v2/q11_interface_coverage.csv`. Everything else closed
-until asked for.
+### Have open, in this order
+
+Open them as tabs in this sequence so you are never hunting mid-sentence. Every figure now prints
+its own numbers, so you can point rather than recite.
+
+| # | Section | File |
+| --- | --- | --- |
+| 1 | §1 redundancy fix | `figures/v3/v3_fig4c_redundancy_normalised.png` |
+| 2 | §2 the histogram | `figures/v3/v3_fig5h_accuracy_distribution_MM_SLN.png` |
+| 3 | §3 robustness + the correction | `figures/v3/v3_fig7_reference_robustness.png` |
+| 4 | §5 the ceiling — strongest result | `figures/v3/v3_fig10_ceiling_fraction.png` |
+| 5 | §6 species vs tissue | `figures/v3/v3_fig8_species_vs_tissue.png` |
+| 6 | §6 the control | `figures/v3/v3_fig9_celltype_count_control.png` |
+| 7 | §8 the interface gap — the big ask | `results/v2/q11_interface_coverage.csv` |
+
+**Second tier — open only if he asks.** `v3_fig11_complete_grid.png` (§7, the bookkeeping),
+`v2_fig1_upset_vendors_foliseq.png` and `v2_fig2_epithelial_signature_coverage.png` (§8),
+`v2_fig4_redundant_pairs.png` (the *old* redundancy figure — useful to show side by side with 4c if
+he wants to see the inversion), `v2_fig6_celltype_identification.png` (what he saw last time).
+
+**Also have ready, not open:** the repo itself (branch `v3-gut-references-and-distributions`),
+`docs/BRIEF_for_Yiming.md` if he wants to read rather than listen, and
+`results/v2/q7_reference_rank_correlation.csv` if he wants the robustness matrix as numbers.
+
+**Second screen or printed:** this script, plus §11 (your confusions) and §12 (next steps) —
+those two are the ones you will forget under pressure, and they are the ones that get you
+direction.
 
 ---
 
