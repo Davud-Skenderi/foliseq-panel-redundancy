@@ -38,7 +38,10 @@ SHORT = {"FOLI_mPS3": "Foli-seq mPS3", "FOLI_hPS2": "Foli-seq hPS2", "COSMX_HIO"
          "XEN_M5K": "Xenium Mouse 5K", "XEN_H5K": "Xenium Human 5K", "COSMX_H6K": "CosMx Human 6K"}
 REF_TITLE = {"MM_SLN": "Mouse spleen / lymph node (26 immune types)",
              "HS_PBMC": "Human PBMC", "GUT_HEALTHY": "Gut Cell Atlas — healthy",
-             "GUT_IBD": "Inflamed gut (metaplasia/IBD)", "GUT_CRC": "Colorectal cancer"}
+             "GUT_IBD": "Inflamed gut (metaplasia/IBD)", "GUT_CRC": "Colorectal cancer",
+             "HABER_GUT": "Mouse small-intestinal epithelium (Haber)",
+             "GUT_HEALTHY_EPI": "Human gut epithelium (Haber-matched)",
+             "HUMAN_IMMUNE": "Human Immune Health Atlas (blood)"}
 short = lambda p: SHORT.get(p, p)
 save = lambda fig, n: (fig.savefig(F + n), plt.close(fig))
 is_rand = lambda p: p.startswith("RANDOM")
@@ -148,7 +151,13 @@ def fig5_histogram(ref):
 # ------------------------------------------------------------------ F7 robustness
 def fig_robustness():
     frames, status = {}, {}
-    for r in ["MM_SLN", "GUT_HEALTHY", "GUT_IBD", "GUT_CRC"]:
+    # All seven references, not only the four that existed when this figure was first written.
+    # Restricting it to MM_SLN + the three whole-tissue human gut references made the ordering look
+    # more robust than it is: those three share tissue AND compartment AND species, so they are
+    # near-replicates of each other. Adding the epithelium-only and blood references is what tests
+    # robustness. See the rho range printed at the bottom of this script.
+    for r in ["MM_SLN", "HUMAN_IMMUNE", "GUT_HEALTHY", "GUT_IBD", "GUT_CRC",
+              "GUT_HEALTHY_EPI", "HABER_GUT"]:
         A, st = accuracy_table(r)
         if A is not None and A.shape[1] >= 4:
             frames[r], status[r] = A, st
@@ -174,8 +183,9 @@ def fig_robustness():
         for k in ("cbars", "cmins", "cmaxes", "cmeans"):
             parts[k].set_color(INK2); parts[k].set_linewidth(1)
     ax.set_yticks(range(len(refs)))
-    ax.set_yticklabels([f"{REF_TITLE.get(r, r)}\n({frames[r].shape[0]} cell types, "
-                        f"{len(shared)} shared panels{'' if status[r]=='complete' else ', partial run'})"
+    # Every reference contributes the SAME `shared` panels, so "partial run" (which only means the
+    # aggregate CSV was behind the per-panel caches) would be misleading here. Report cell types.
+    ax.set_yticklabels([f"{REF_TITLE.get(r, r)}\n({frames[r].shape[0]} cell types)"
                         for r in refs], fontsize=7)
     ax.set_xlabel(f"per-cell-type accuracy (%), pooled over the {len(shared)} shared panels", fontsize=8)
     ax.set_title("a  Changing the reference shifts the whole distribution", fontsize=9, loc="left", color=INK)
@@ -188,7 +198,8 @@ def fig_robustness():
         ax.plot(means.loc[ordr, r], range(len(ordr)), "o-", ms=3.5, lw=1, label=REF_TITLE.get(r, r), alpha=.85)
     ax.set_yticks(range(len(ordr))); ax.set_yticklabels([short(p) for p in ordr], fontsize=7)
     ax.set_xlabel("mean accuracy (%)", fontsize=8)
-    ax.set_title("b  Ordering is largely preserved", fontsize=9, loc="left", color=INK)
+    # Honest title: ordering holds within a tissue/compartment and degrades across them.
+    ax.set_title("b  Ordering holds within a compartment, not across", fontsize=9, loc="left", color=INK)
     ax.legend(fontsize=6.2, frameon=False, loc="lower right")
     ax.grid(axis="x", color=GRID); ax.set_axisbelow(True)
 
@@ -206,7 +217,8 @@ def fig_robustness():
                     color="white" if S[i, j] > .6 else INK2)
     ax.set_xticks(range(n)); ax.set_xticklabels(refs, rotation=40, ha="right", fontsize=7)
     ax.set_yticks(range(n)); ax.set_yticklabels(refs, fontsize=7)
-    ax.set_title("c  Spearman rank correlation of panel ordering", fontsize=9, loc="left", color=INK)
+    ax.set_title("c  Spearman rank correlation of panel ordering\n(rho 0.48-0.97; low across compartments)",
+                 fontsize=9, loc="left", color=INK)
     ax.spines[:].set_visible(False)
     fig.colorbar(im, ax=ax, fraction=.04, pad=.02)
     fig.suptitle("Robustness: panels and metrics fixed, reference varied", fontsize=10.5, color=INK, x=.01, ha="left")
@@ -224,3 +236,8 @@ if __name__ == "__main__":
             print("histogram written:", ref)
     m = fig_robustness()
     print("robustness figure written" if m is not None else "robustness: needs >=2 references")
+    if m is not None:
+        S = pd.read_csv(O + "q7_reference_rank_correlation.csv", index_col=0)
+        off = S.values[~np.eye(len(S), dtype=bool)]
+        print(f"rank correlation across {len(S)} references: "
+              f"rho {off.min():.2f} to {off.max():.2f}, median {np.median(off):.2f}")

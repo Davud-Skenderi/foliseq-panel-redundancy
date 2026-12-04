@@ -71,8 +71,15 @@ Panel (a) is the spread of per-cell-type accuracies on each reference — you ca
 left as references get harder. Panel (b) is each panel's mean accuracy, one line per reference.
 Panel (c) is the rank correlation between every pair of references."**
 
-**"The absolute numbers move a lot. The ranking barely moves — Spearman 0.92 to 0.97 across all
-four. So which panel beats which is a property of the panels, not of which dataset I picked."**
+**"The absolute numbers move a lot. The ranking is stable among references that share a tissue
+compartment — 0.92 to 0.97 across healthy gut, inflamed gut and cancer. But it is NOT stable across
+compartments: gut epithelium versus blood is only 0.48."**
+
+**"I want to flag that, because an earlier version of this figure only had the four references that
+all shared a compartment, and it made the ranking look more transferable than it is. Adding the
+epithelium-only references is what exposed it. The practical consequence is that panels have to be
+ranked on an epithelial reference, since that is what Foli-seq reads — a ranking from blood or from
+whole tissue would not carry over."**
 
 **"On normalising for panel size: every panel is scored against a random gene set of the same size,
 run on the same reference. So a 5,000-gene panel competes against 5,000 random genes, not against a

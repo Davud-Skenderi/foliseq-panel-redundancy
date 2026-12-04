@@ -227,19 +227,36 @@ about testing a human panel on mouse immune tissue.
   where that reference puts them. Lines running roughly parallel = ordering preserved.
 - **(c)** Spearman rank correlation of per-panel mean accuracy between each pair of references:
 
-|  | MM_SLN | GUT_HEALTHY | GUT_IBD | GUT_CRC |
-| --- | --- | --- | --- | --- |
-| MM_SLN | — | 0.93 | 0.93 | 0.95 |
-| GUT_HEALTHY | 0.93 | — | 0.95 | 0.92 |
-| GUT_IBD | 0.93 | 0.95 | — | 0.97 |
-| GUT_CRC | 0.95 | 0.92 | 0.97 | — |
+|  | MM_SLN | HUM_IMM | GUT_HEALTHY | GUT_IBD | GUT_CRC | GUT_EPI | HABER |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MM_SLN (mouse immune) | — | 0.78 | 0.93 | 0.93 | 0.95 | 0.68 | 0.87 |
+| HUMAN_IMMUNE (blood) | 0.78 | — | 0.77 | 0.82 | 0.87 | **0.48** | 0.58 |
+| GUT_HEALTHY | 0.93 | 0.77 | — | 0.95 | 0.92 | 0.70 | 0.80 |
+| GUT_IBD | 0.93 | 0.82 | 0.95 | — | 0.97 | 0.78 | 0.85 |
+| GUT_CRC | 0.95 | 0.87 | 0.92 | 0.97 | — | 0.70 | 0.83 |
+| GUT_HEALTHY_EPI | 0.68 | **0.48** | 0.70 | 0.78 | 0.70 | — | 0.90 |
+| HABER_GUT (mouse epi) | 0.87 | 0.58 | 0.80 | 0.85 | 0.83 | 0.90 | — |
 
-**What it shows.** Absolute scores move a lot between references; the **ranking barely moves**, 0.92
-to 0.97 everywhere.
+**What it shows — corrected 4 Dec.** An earlier version of this figure used only MM_SLN and the three
+whole-tissue human gut references and reported "0.92 to 0.97 everywhere". Those four are near-replicates
+of each other: three share species, tissue *and* compartment. With all seven references the range is
+**0.48 to 0.97, median 0.83**.
+
+The structure in the matrix is the result:
+- References that share a compartment agree strongly (the three whole-tissue gut references, 0.92–0.97;
+  the two epithelium-only references, 0.90).
+- References that do not agree much more weakly — human gut **epithelium** versus human **blood** is
+  **0.48**, the lowest cell in the matrix.
+
+So panel ranking is a stable property *within* a tissue compartment and is **not** transferable across
+compartments. That is the honest version of the robustness claim, and it is the one that matters for
+Foli-seq: ranking panels on a blood or whole-tissue reference would not tell you how they rank on
+exfoliated epithelium, which is what Foli-seq actually reads.
 
 **How to say it.** *"Changing the reference shifts every panel's score, because a reference with more
-cell types is a harder problem. But which panel beats which stays the same across immune, healthy
-gut, inflamed gut and cancer. So the comparison is about the panels, not about which dataset I
+cell types is a harder problem. The ranking is stable among references that share a tissue
+compartment — 0.92 to 0.97 across the whole-tissue gut references — but it drops to 0.48 between gut
+epithelium and blood. So the comparison is about the panels, not about which dataset I
 happened to pick."*
 
 **Likely question — "then why bother with four references?"** Because that was the thing to check,
@@ -420,7 +437,7 @@ which is why no number in the repo had an error bar until now.
 
 ## 7. Numbers worth having memorised
 
-- Panel ordering across references: **Spearman 0.92–0.97**
+- Panel ordering across references: **Spearman 0.92–0.97 within a tissue compartment; 0.48–0.90 across compartments** (corrected 4 Dec)
 - Random 330-gene baseline on gut: **43–47%**; Foli-seq mPS3: **70–78%**
 - Standard errors on 5-seed references: **1.4–2.6 points** — treat anything under ~3 points as noise
 - hPS2 reaches **90.3%** of the whole-transcriptome ceiling with **543** genes

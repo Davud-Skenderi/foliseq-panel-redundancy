@@ -167,10 +167,24 @@ rows could not be manufactured by the artifact.
 
 ## 8. What was found
 
-### Panel ordering is robust to the choice of reference
-All pairwise Spearman correlations of per-panel mean accuracy across references fall between
-**0.92 and 0.97**. Changing the reference moves everyone's absolute score and barely touches the
-ranking.
+### Panel ordering is robust within a tissue compartment, not across one
+*(corrected 4 Dec — the earlier text said "0.92 to 0.97" and was computed on too narrow a set of
+references.)*
+
+Across all seven references the pairwise Spearman correlations of per-panel mean accuracy run from
+**0.48 to 0.97, median 0.83**, and they are structured:
+
+- Whole-tissue human gut, healthy vs inflamed vs cancer: **0.92–0.97**
+- The two epithelium-only references (mouse Haber, human Haber-matched): **0.90**
+- Human gut epithelium vs human blood immune: **0.48** — the lowest in the matrix
+
+The earlier number came from comparing only MM_SLN with the three whole-tissue human gut references.
+Three of those four share species, tissue and compartment, so they are close to replicates of one
+another and agreement between them was never a strong test.
+
+What this means in practice: a panel ranking measured on one compartment does **not** carry over to
+another. Since Foli-seq reads shed **epithelium**, panels must be ranked on an epithelial reference.
+This is also the clearest justification in the repo for having built `GUT_HEALTHY_EPI` at all.
 
 ### Curated panels beat size-matched random, clearly
 A 330-gene random set scores 43–47% on gut references where Foli-seq mPS3 scores 70–78%. Gaps of

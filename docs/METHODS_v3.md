@@ -47,6 +47,17 @@ A panel that moves *against* the general shift is the interesting case: it indic
 to one tissue rather than general-purpose cell-typing power. For a gut assay that is exactly what you
 want to detect.
 
+**Correction, 4 Dec 2026.** This test was first run on MM_SLN plus the three whole-tissue human gut
+references (healthy, IBD, CRC) and gave rho 0.92-0.97, reported as "the ordering is robust". That
+set was too narrow: three of the four share species, tissue and compartment, so they are near
+replicates and high agreement between them is close to guaranteed. Re-running over all seven
+references gives **rho 0.48 to 0.97, median 0.83**, with clear structure: agreement is high within a
+compartment (0.92-0.97 among the whole-tissue gut references, 0.90 between the two epithelium-only
+references) and low across compartments (0.48 between human gut epithelium and human blood). The
+claim is therefore narrowed to: panel ordering is a stable property within a tissue compartment and
+does not transfer across compartments. Because Foli-seq reads shed epithelium, panels must be ranked
+on an epithelial reference.
+
 This is quantified in `results/v2/q7_reference_rank_correlation.csv` (Spearman rank correlation of
 per-panel mean accuracy between each pair of references) and drawn in
 `figures/v3/v3_fig7_reference_robustness.png`.
