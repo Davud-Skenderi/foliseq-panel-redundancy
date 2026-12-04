@@ -196,8 +196,9 @@ points for a rank correlation to be stable. I don't know how to tell those apart
 **"I need to correct something here, because I found it this morning while checking the figures
 against the numbers I was quoting, and it changes one of my conclusions."**
 
-**"What I intended was: score every panel against a random gene set of the same size, on the same
-reference, and report the difference. Same reference controls for difficulty, same gene count
+**"What I intended was: score every panel against a random gene set of the same size — drawn
+without replacement from the genes that reference actually measured, three draws averaged — on the
+same reference, and report the difference. Same reference controls for difficulty, same gene count
 controls for budget, and what's left is what the curation bought. That's what I've been calling
 lift."**
 
@@ -435,6 +436,47 @@ deviation, and has random and whole-transcriptome baselines to compare against."
 
 ---
 
+## 9b. The mechanics, if he asks — 2 minutes
+
+[Have these ready. He is a methods person and these are the questions that decide whether he
+believes the rest. Say only the ones he asks for.]
+
+**How the random panels are drawn.** *"For each reference, I take the gene names that reference
+actually measured — after ortholog mapping, so for Haber that's 12,090 human symbols — and draw
+without replacement with a fixed seed. Three independent draws at each size, and I average the three.
+The sizes now run 70, 110, 130, 330, 535, 1,000, 3,200, 4,700, so every panel has a null within
+reach of its own gene count. Critically the draw is from the full measured transcriptome, not from
+the union of commercial panel genes — that was my first mistake, because CosMx 6K is 64 percent of
+that union and was effectively competing against itself."*
+
+**Which cells go into the classifier.** *"Up to 200 cells per annotated cell type, and any cell type
+with fewer than 40 cells is dropped. So on the epithelial Gut Cell Atlas it's 2,070 of the 2,470
+cells, across 12 types. The cap is there so a type with 8,000 cells doesn't drown one with 60 —
+without it the classifier would score well by learning to always guess the common type."*
+
+**The classifier itself.** *"XGBoost, gradient-boosted trees, through Spapros' wrapper. Five-fold
+cross-validation: train on four fifths, predict the held-out fifth, rotate. The confusion matrix is
+normalised per true cell type, so the diagonal is recall per cell type — what fraction of the real B
+cells were called B cells. I average the diagonal across cell types, which weights a rare type the
+same as a common one. The spread across folds and seeds is the error bar."*
+
+**Normalisation.** *"Counts per cell scaled to 10,000 then log-transformed, which is the standard
+single-cell normalisation. The correlations for the redundancy metric are Pearson on those
+log-normalised values, and the threshold for calling a pair redundant is absolute r of 0.8 —
+Spapros' default, which I kept and am not sure about."*
+
+**Ortholog mapping.** *"Mouse references and mouse panels get mapped to human symbols through the
+repo's existing `to_human`, which goes through msigdbr and babelgene. Haber measures 13,487 mouse
+genes and 12,090 survive the mapping. I audited the many-to-one collapses separately — that's
+`24_ortholog_collapse_audit.py` — because a collapse silently merges two genes into one column."*
+
+**Seeds.** *"Five seeds on mouse immune, mouse gut epithelium and human gut epithelium. The other
+four references are single runs and I've labelled them as such on the figures. The whole-
+transcriptome ceiling is also a single run, which bothers me because the ceiling fraction divides
+by it."*
+
+---
+
 ## 10. Things I got wrong — 2 minutes
 
 [Do not skip this. Say it as a list, briskly, without apologising.]
@@ -520,6 +562,30 @@ most of the rest — do you have them, or should I be pulling them from vendor s
 **"And honestly, I think I've gone further than you asked in some places — the species decomposition
 and the cell-type control weren't in the brief, they came out of trying to not be wrong about the
 tissue result. If that's past what's useful, tell me and I'll stop there."**
+
+---
+
+## Why there is a v2 and a v3
+
+[Worth knowing in case he asks, and worth saying in the opening if the repo layout comes up.]
+
+**v2 is what you showed him last time.** It is everything on `main` at commit `cc69e10`, dated
+8 November: the UpSet plot, signature coverage, the raw redundancy counts, and the XGBoost
+evaluation on mouse spleen and lymph node. One reference, no error bars, no random baselines beyond
+RANDOM_535.
+
+**v3 is this iteration.** It lives on the branch `v3-gut-references-and-distributions`, starting
+21 November, and it is what came out of his three asks — different single-cell references, fig5 as a
+histogram, normalise for panel size.
+
+The split is kept rather than overwritten for two reasons. First, v2 is the published state of the
+analysis and he has seen it, so replacing those files in place would make it impossible to say what
+changed. Second, three v3 figures exist specifically to correct a v2 figure — fig4c corrects fig4,
+fig5h corrects fig5 — and the correction only means something if the original is still there to put
+beside it.
+
+**Say it as:** *"v2 is what I showed you in November, unchanged. v3 is everything since. I kept them
+separate so you can see what moved rather than having to take my word for it."*
 
 ---
 
