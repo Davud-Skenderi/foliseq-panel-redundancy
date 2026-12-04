@@ -14,7 +14,7 @@ Why these three:
        expected to shift (a reference with more and finer cell types is harder). What should survive is the
        ORDERING of panels. Spearman rank correlation between references tests exactly that.
 """
-import os, sys, glob
+import os, sys, glob, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paths import PROJ
 import numpy as np, pandas as pd, matplotlib
@@ -107,6 +107,30 @@ def fig4_corrected():
 
 
 # ------------------------------------------------------------------ F5 histogram
+
+def measured_sizes(ref):
+    """How many genes each panel actually contributes on this reference.
+
+    A panel's nominal size is not what the classifier sees: only the genes the reference measured
+    survive, so CosMx IO is 104 nominal but 68 on GUT_HEALTHY_EPI. The run logs record the real
+    number, so read it from there.
+    """
+    import glob as _g, re as _re
+    out, cur = {}, None
+    for lf in _g.glob(PROJ + "results/log_*.txt"):
+        try:
+            for line in open(lf):
+                if line.startswith("=== "):
+                    cur = line
+                if cur and ref in cur:
+                    m = _re.match(r"\s+([A-Z0-9_]+): (\d+) genes", line)
+                    if m:
+                        out[m.group(1)] = int(m.group(2))
+        except OSError:
+            continue
+    return out
+
+
 def fig5_histogram(ref):
     A, status = accuracy_table(ref)
     if A is None:
@@ -114,15 +138,37 @@ def fig5_histogram(ref):
     rand_cols = [c for c in A.columns if is_rand(c)]
     panels = [c for c in A.columns if not is_rand(c)]
     order = A[panels].mean().sort_values(ascending=False).index.tolist()
-    rand_all = A[rand_cols].values.ravel() if rand_cols else None
+
+    # The grey null must be matched to EACH panel's own gene count. Until 4 Dec this pooled every
+    # random column and drew the identical grey distribution behind all 14 panels while the legend
+    # called it "size-matched" -- so a 68-gene panel and a 6,338-gene panel were shown against the
+    # same null. Group the random columns by size and pick the nearest one per panel.
+    by_size = {}
+    for c in rand_cols:
+        m = re.match(r"RANDOM_(\d+)_", c)
+        if m:
+            by_size.setdefault(int(m.group(1)), []).append(c)
+    sizes = measured_sizes(ref)
+
+    def null_for(p):
+        """(values, size_used, panel_size) for the random set closest to this panel's gene count."""
+        if not by_size:
+            return None, None, None
+        n = sizes.get(p)
+        k = min(by_size, key=lambda x: abs(x - n)) if n else (535 if 535 in by_size else min(by_size))
+        cols = by_size[k]
+        return A[cols].values.ravel(), k, n
     bins = np.linspace(0, 100, 21)
     ncol = 3
     nrow = int(np.ceil(len(order) / ncol))
-    fig, axs = plt.subplots(nrow, ncol, figsize=(3.5 * ncol, 2.10 * nrow), sharex=True, sharey=True)
+    fig, axs = plt.subplots(nrow, ncol, figsize=(3.7 * ncol, 2.35 * nrow), sharex=True, sharey=True)
     for ax, p in zip(axs.ravel(), order):
         v = A[p].dropna().values
-        if rand_all is not None:
-            ax.hist(rand_all, bins=bins, weights=np.full(len(rand_all), 1 / len(rand_cols)),
+        rv, rk, pn = null_for(p)
+        if rv is not None:
+            rv = rv[np.isfinite(rv)]
+            ndraw = len(by_size[rk])
+            ax.hist(rv, bins=bins, weights=np.full(len(rv), 1 / ndraw),
                     color=GREY, alpha=.45, label="random panels")
         ax.hist(v, bins=bins, color=colour(p), alpha=.85, label=short(p))
         ax.axvline(v.mean(), color=INK, lw=1.1, ls="--")
@@ -131,9 +177,16 @@ def fig5_histogram(ref):
         # blind to -- which is the number the design conversation actually turns on.
         below = 100 * np.mean(v < 60)
         # Two lines: a one-line title overflowed into the neighbouring subplot and was unreadable.
+        nulltag = ""
+        if rk is not None:
+            # Flag it when the nearest available null is far from the panel's size, because then the
+            # grey is NOT a fair comparison and the reader has to know.
+            far = pn and (rk < pn / 2 or rk > pn * 2)
+            nulltag = (f"grey null: random-{rk}" + (f" vs {pn} genes — MISMATCHED" if far
+                                                  else f" ({pn} genes)" if pn else ""))
         ax.set_title(f"{short(p)}\nmean {v.mean():.0f}%  median {np.median(v):.0f}%  "
-                     f"{below:.0f}% of types < 60%",
-                     fontsize=7.4, loc="left", color=INK)
+                     f"{below:.0f}% of types < 60%\n{nulltag.strip()}",
+                     fontsize=6.9, loc="left", color=INK)
         ax.grid(axis="y", color=GRID); ax.set_axisbelow(True)
     for ax in axs.ravel()[len(order):]:
         ax.set_visible(False)
@@ -149,11 +202,12 @@ def fig5_histogram(ref):
     # produced "(26 immune types) (26 cell types)". Only add it when the title does not have it.
     n_ct = "" if f"{A.shape[0]} " in REF_TITLE.get(ref, ref) else f" ({A.shape[0]} cell types)"
     partial = "" if status == "complete" else "   [PARTIAL RUN]"
-    nrand = len(rand_cols)
+
     fig.suptitle(f"Distribution of per-cell-type accuracy — {REF_TITLE.get(ref, ref)}{n_ct}{partial}\n"
                  f"x = accuracy of one cell type;  y = how many cell types;  "
                  f"dashed line = mean (the single number v2 fig5 plotted);  "
-                 f"grey = {nrand} random size-matched panels (the null)",
+                 f"grey = random gene sets matched to each panel's own gene count "
+                 f"(sizes available here: {sorted(by_size)})",
                  fontsize=9.0, color=INK, x=.01, ha="left")
     fig.tight_layout(rect=[0, .015, 1, .962])
     save(fig, f"v3_fig5h_accuracy_distribution_{ref}.png")
@@ -243,7 +297,10 @@ def fig_robustness():
 
 if __name__ == "__main__":
     R = fig4_corrected(); print("fig4 corrected written")
-    for ref in ["MM_SLN", "GUT_HEALTHY", "GUT_IBD", "GUT_CRC"]:
+    # All seven. GUT_HEALTHY_EPI is the Foli-seq-relevant compartment AND the only reference with a
+    # full spread of random sizes, so it was the one most worth plotting and was being skipped.
+    for ref in ["MM_SLN", "HUMAN_IMMUNE", "GUT_HEALTHY", "GUT_IBD", "GUT_CRC",
+                "GUT_HEALTHY_EPI", "HABER_GUT"]:
         if fig5_histogram(ref) is not None:
             print("histogram written:", ref)
     m = fig_robustness()
