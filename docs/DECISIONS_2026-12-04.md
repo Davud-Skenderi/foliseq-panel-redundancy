@@ -91,3 +91,62 @@ The premise is gone, so the proposal goes with it.
 2. ~~Fix the grey baseline~~ — done, `0ef5d0e`
 3. Build out reference-agnostic metrics: GO alongside Hallmark, canonical marker coverage,
    Spapros detectability and global variation capture
+
+---
+
+## Progress after the meeting — 4 Dec, same day
+
+### Panel collection: 22 -> 31
+
+Added all nine Xenium v1 pre-designed (<500-gene) panels, pulled from the gene-list links on
+10xgenomics.com and verified against the gene counts printed there:
+
+| id | panel | targets |
+| --- | --- | --- |
+| `XEN_H_IO` | Human Immuno-Oncology | 380 |
+| `XEN_H_MULTI` | Human Multi-Tissue and Cancer | 377 |
+| `XEN_M_MULTI` | Mouse Tissue Atlassing | 379 |
+| **`XEN_H_COLON`** | **Human Colon** | **322** |
+| `XEN_H_LUNG` | Human Lung | 289 |
+| `XEN_H_BREAST` | Human Breast | 280 |
+| `XEN_H_BRAIN` | Human Brain | 266 |
+| `XEN_H_SKIN` | Human Skin | 260 |
+| `XEN_M_BRAIN` | Mouse Brain | 247 |
+
+### The colon panel changes the interface argument, and strengthens it
+
+`XEN_H_COLON` is the closest commercial analogue to Foli-seq that exists: 322 genes designed for
+colon epithelium — absorptive enterocytes, enteroendocrine, goblet, Paneth. The project had been
+arguing that commercial panels miss gut interface biology *because they are built for other
+tissues*. That argument can now be tested against a panel built for this tissue.
+
+**It survives.** Interface content, as % of each panel's own gene budget:
+
+| Panel | genes | interface genes | % of budget | tight junction | pattern-recognition |
+| --- | --- | --- | --- | --- | --- |
+| **Foli-seq hPS2** | 543 | 42 | **7.73%** | 1 | 22 |
+| **Foli-seq mPS3** | 535 | 29 | **5.42%** | 4 | 5 |
+| CosMx Human UCC | 1,108 | 28 | 2.53% | 1 | 13 |
+| **Xenium Human Colon** | 322 | 9 | **2.80%** | **0** | **0** |
+| Xenium Human IO | 380 | 7 | 1.84% | 0 | 2 |
+| Xenium Human 5K | 5,000 | 52 | 1.04% | 8 | 26 |
+| CosMx Human 6K | 6,338 | 57 | 0.90% | 8 | 23 |
+
+The dedicated colon panel spends 2.8% of its budget on host-microbiome interface biology against
+Foli-seq's 7.7%, and carries **zero** tight junction genes and **zero** pattern-recognition
+receptors. So this is not an artifact of comparing against pan-tissue panels.
+
+**Overlap is also very low.** hPS2 and XEN_H_COLON share 62 genes; 481 are unique to hPS2 and 260
+to the colon panel. Two panels aimed at the same tissue, 88% disjoint.
+
+### One number to correct
+
+"55 of 154 interface genes on no targeted panel" is now **53 of 154** — the colon panel picked up
+MUC12. MUC3A, MUC13 and MUC17 are still on no panel. Anywhere the old number appears it should be
+updated, and the claim should name the colon panel explicitly, since "no panel carries this" is a
+much stronger statement once a dedicated colon panel is in the comparison.
+
+### Still to collect
+
+Vizgen's pre-designed panel list sits behind a lead-capture form, so it was not taken. CosMx and
+the remaining vendors are not yet pulled. 31 of the 40-50 target.

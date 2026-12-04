@@ -20,3 +20,12 @@ MER_M_PANNEURO,Vizgen MERSCOPE,MERSCOPE 815 Mouse PanNeuro,Mouse,RNA,"Imaging, i
 XEN_H5K,10x Xenium,Xenium Prime 5K Pan-Tissue & Pathways (Human),Human,RNA,"Imaging, in situ",5001,5000,1.0,
 XEN_M5K,10x Xenium,Xenium Prime 5K Pan-Tissue & Pathways (Mouse),Mouse,RNA,"Imaging, in situ",5006,4949,0.997,
 MER_H_IO,Vizgen MERSCOPE,MERSCOPE 815 Immuno-Oncology (Human),Human,RNA,"Imaging, in situ (MERFISH)",0,0,,"files in zip are empty (0-byte CSV, blank XLSX)"
+XEN_H_IO,10x Xenium,Xenium Human Immuno-Oncology (380),Human,RNA,"Imaging, in situ",380,380,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com"
+XEN_H_MULTI,10x Xenium,Xenium Human Multi-Tissue and Cancer (377),Human,RNA,"Imaging, in situ",377,377,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com"
+XEN_H_BREAST,10x Xenium,Xenium Human Breast (280),Human,RNA,"Imaging, in situ",280,279,0.996,"Xenium v1 pre-designed panel, cdn.10xgenomics.com"
+XEN_H_BRAIN,10x Xenium,Xenium Human Brain (266),Human,RNA,"Imaging, in situ",266,266,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com"
+XEN_H_LUNG,10x Xenium,Xenium Human Lung (289),Human,RNA,"Imaging, in situ",289,289,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com"
+XEN_H_SKIN,10x Xenium,Xenium Human Skin (260),Human,RNA,"Imaging, in situ",260,260,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com"
+XEN_H_COLON,10x Xenium,Xenium Human Colon (322),Human,RNA,"Imaging, in situ",322,322,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com"
+XEN_M_BRAIN,10x Xenium,Xenium Mouse Brain (247),Mouse,RNA,"Imaging, in situ",247,246,0.996,"Xenium v1 pre-designed panel, cdn.10xgenomics.com"
+XEN_M_MULTI,10x Xenium,Xenium Mouse Tissue Atlassing (379),Mouse,RNA,"Imaging, in situ",379,368,0.971,"Xenium v1 pre-designed panel, cdn.10xgenomics.com"
