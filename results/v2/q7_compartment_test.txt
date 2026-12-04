@@ -36,4 +36,4 @@ CAVEATS, which belong in any statement of this result:
     the worst same-compartment pair (MM_SLN/HUMAN_IMMUNE, 0.78). The separation is a
     shift in distribution, not a clean split.
   * 21 pairwise correlations from 7 references are not independent observations.
-    Treat p=0.026 as descriptive support, not a formal hypothesis test.
+    Treat the p-value as descriptive support, not a formal hypothesis test.
