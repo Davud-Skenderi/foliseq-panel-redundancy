@@ -118,7 +118,7 @@ def fig5_histogram(ref):
     bins = np.linspace(0, 100, 21)
     ncol = 3
     nrow = int(np.ceil(len(order) / ncol))
-    fig, axs = plt.subplots(nrow, ncol, figsize=(3.5 * ncol, 1.85 * nrow), sharex=True, sharey=True)
+    fig, axs = plt.subplots(nrow, ncol, figsize=(3.5 * ncol, 2.10 * nrow), sharex=True, sharey=True)
     for ax, p in zip(axs.ravel(), order):
         v = A[p].dropna().values
         if rand_all is not None:
@@ -126,8 +126,14 @@ def fig5_histogram(ref):
                     color=GREY, alpha=.45, label="random panels")
         ax.hist(v, bins=bins, color=colour(p), alpha=.85, label=short(p))
         ax.axvline(v.mean(), color=INK, lw=1.1, ls="--")
-        ax.set_title(f"{short(p)}   mean {v.mean():.0f}%, median {np.median(v):.0f}%",
-                     fontsize=7.8, loc="left", color=INK)
+        # The point of this figure is the SHAPE, so the title has to carry a shape statistic, not
+        # only the mean. "% below 60" is the left tail -- the cell types the panel is effectively
+        # blind to -- which is the number the design conversation actually turns on.
+        below = 100 * np.mean(v < 60)
+        # Two lines: a one-line title overflowed into the neighbouring subplot and was unreadable.
+        ax.set_title(f"{short(p)}\nmean {v.mean():.0f}%  median {np.median(v):.0f}%  "
+                     f"{below:.0f}% of types < 60%",
+                     fontsize=7.4, loc="left", color=INK)
         ax.grid(axis="y", color=GRID); ax.set_axisbelow(True)
     for ax in axs.ravel()[len(order):]:
         ax.set_visible(False)
@@ -139,11 +145,17 @@ def fig5_histogram(ref):
          plt.Rectangle((0, 0), 1, 1, color=RED, alpha=.85)]
     fig.legend(h, ["random size-matched panels", "commercial panel", "Foli-seq panel"],
                loc="lower right", frameon=False, fontsize=8, ncol=3, bbox_to_anchor=(.99, -.012))
-    fig.suptitle(f"Distribution of per-cell-type accuracy — {REF_TITLE.get(ref, ref)}   "
-                 f"({A.shape[0]} cell types{'' if status == 'complete' else '; PARTIAL RUN'})   "
-                 f"dashed line = mean (what v2 fig5 plotted)",
-                 fontsize=9.5, color=INK, x=.01, ha="left")
-    fig.tight_layout(rect=[0, .015, 1, .975])
+    # REF_TITLE already states the cell-type count for several references, so repeating A.shape[0]
+    # produced "(26 immune types) (26 cell types)". Only add it when the title does not have it.
+    n_ct = "" if f"{A.shape[0]} " in REF_TITLE.get(ref, ref) else f" ({A.shape[0]} cell types)"
+    partial = "" if status == "complete" else "   [PARTIAL RUN]"
+    nrand = len(rand_cols)
+    fig.suptitle(f"Distribution of per-cell-type accuracy — {REF_TITLE.get(ref, ref)}{n_ct}{partial}\n"
+                 f"x = accuracy of one cell type;  y = how many cell types;  "
+                 f"dashed line = mean (the single number v2 fig5 plotted);  "
+                 f"grey = {nrand} random size-matched panels (the null)",
+                 fontsize=9.0, color=INK, x=.01, ha="left")
+    fig.tight_layout(rect=[0, .015, 1, .962])
     save(fig, f"v3_fig5h_accuracy_distribution_{ref}.png")
     return A
 

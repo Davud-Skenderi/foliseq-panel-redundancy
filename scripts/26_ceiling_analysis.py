@@ -68,10 +68,23 @@ if len(piv):
                          "axes.spines.right": False, "savefig.dpi": 200, "savefig.bbox": "tight",
                          "figure.facecolor": "white"})
     piv = piv.sort_values("GUT_HEALTHY_EPI")
-    fig, ax = plt.subplots(figsize=(9.0, 5.0))
+    fig, ax = plt.subplots(figsize=(11.0, 5.6))
     y = np.arange(len(piv))
     ax.barh(y - .2, piv.HABER_GUT, height=.38, color=BLUE, label=REFS["HABER_GUT"])
     ax.barh(y + .2, piv.GUT_HEALTHY_EPI, height=.38, color=GREEN, label=REFS["GUT_HEALTHY_EPI"])
+
+    # Value labels. Without these the figure carries no numbers at all and cannot be read on its own,
+    # which is the whole point of it. Raw accuracy goes in the label too, because "90.3% of ceiling"
+    # is meaningless to a reader who cannot see that it corresponds to 85.2% accuracy.
+    acc = R.set_index(["panel_id", "reference"])["panel_acc"].to_dict()
+    for i, pid in enumerate(piv.index):
+        for off, ref, col in ((-.2, "HABER_GUT", BLUE), (.2, "GUT_HEALTHY_EPI", GREEN)):
+            v = piv.loc[pid, ref]
+            a = acc.get((pid, ref))
+            txt = f"{v:.0f}%" + (f"  ({a:.1f}% acc)" if a is not None else "")
+            ax.text(v + (1.5 if v >= 0 else -1.5), i + off, txt, fontsize=6.6, color=col,
+                    va="center", ha="left" if v >= 0 else "right")
+
     ax.axvline(0, color=MUTED, lw=1)
     ax.axvline(100, color=MUTED, lw=1, ls="--")
     ax.text(100, len(piv) - .3, " whole transcriptome", fontsize=7.5, color=MUTED, va="center")
@@ -80,10 +93,22 @@ if len(piv):
     for lab, p in zip(labs, piv.index):
         if p.startswith("FOLI"):
             lab.set_color(RED); lab.set_fontweight("bold")
-    ax.set_xlabel("% of the range from random-535 to whole transcriptome", fontsize=8.5)
-    ax.set_title("How close does a targeted panel get to measuring everything?",
-                 fontsize=10, loc="left", color=INK)
+    ax.set_xlabel("% of the range from random-535 accuracy to whole-transcriptome accuracy\n"
+                  "0 = no better than 535 random genes    100 = as good as measuring everything",
+                  fontsize=8.5)
+
+    # State the floor and ceiling that define the scale. A ratio whose denominator is invisible
+    # cannot be checked by a reader, and both endpoints are measurements, not assumptions.
+    ends = []
+    for ref, col in (("HABER_GUT", BLUE), ("GUT_HEALTHY_EPI", GREEN)):
+        rr = R[R.reference == ref]
+        if len(rr):
+            ends.append(f"{REFS[ref]}: random-535 = {rr.floor.iloc[0]:.1f}%, "
+                        f"whole transcriptome = {rr.ceiling.iloc[0]:.1f}%")
+    ax.set_title("How close does a targeted panel get to measuring everything?\n"
+                 + "    ".join(ends), fontsize=10, loc="left", color=INK)
     ax.legend(fontsize=8, frameon=False, loc="lower right")
+    ax.set_xlim(piv.values.min() - 28, 118)
     ax.grid(axis="x", color=GRID); ax.set_axisbelow(True)
     fig.tight_layout()
     fig.savefig(F + "v3_fig10_ceiling_fraction.png"); plt.close(fig)

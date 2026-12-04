@@ -322,7 +322,7 @@ power moving from immune tissue to gut epithelium.
 types from 26 to 15, so the effect pointed in the same direction the artifact would. To separate
 them, `MM_SLN` was re-run restricted to a random 15 of its 26 types, matching Haber exactly.
 
-**What it shows.** The direction survives for all nine panels, but about a third of the magnitude was
+**What it shows.** The direction survives for all nine panels, but 23% of the total magnitude was
 artifact. Panels built for other tissues still lose a lot — CosMx IO −21.2, MERSCOPE Brain −12.3 —
 while **the Foli-seq panels fall to near zero**: mPS3 −2.5 and hPS2 −0.3, whose interval includes
 zero.

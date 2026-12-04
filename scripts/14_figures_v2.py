@@ -73,6 +73,22 @@ tot = X.sum()
 axs_.barh([len(cols) - 1 - k for k in range(len(cols))], tot.values, color=MUTED, height=.5)
 axs_.invert_xaxis(); axs_.tick_params(axis="y", left=False, labelleft=False)
 axs_.set_xlabel("genes per set", fontsize=7.5); axs_.spines["left"].set_visible(False)
+# The headline totals (genes on >=1 vendor panel, on exactly one, on all four) are NOT readable off
+# an UpSet plot, because the bars are EXCLUSIVE intersections -- "all four vendors" is spread over
+# two bars depending on whether Foli-seq is also in. They were being quoted as if the figure showed
+# them, so put them on the figure.
+_vend = [c for c in cols if c != "on_FoliSeq"]
+_nvend = X[_vend].sum(axis=1)
+_any1 = int((_nvend >= 1).sum()); _exactly1 = int((_nvend == 1).sum()); _all4 = int((_nvend == len(_vend)).sum())
+_foli = X["on_FoliSeq"] == 1
+_foli_all4 = int((_foli & (_nvend == len(_vend))).sum()); _foli_none = int((_foli & (_nvend == 0)).sum())
+axb.set_title(
+    f"Vendor agreement and where Foli-seq sits   (bars are EXCLUSIVE intersections: "
+    f"genes on exactly that combination and no other)\n"
+    f"{_any1:,} genes on at least one vendor panel  ·  {_exactly1:,} on exactly one  ·  "
+    f"{_all4:,} on all four  |  of Foli-seq's {int(_foli.sum()):,}: "
+    f"{_foli_all4} on all four vendors, {_foli_none} on no vendor panel",
+    fontsize=8.2, loc="left", color=INK)
 save(fig, "v2_fig1_upset_vendors_foliseq.png")
 
 # F2 epithelial signature coverage (count of signature genes on panel)
@@ -80,9 +96,21 @@ EP = pd.read_csv(O + "q2a_epithelial_signature_coverage.csv")
 pan = ["FOLI_mPS3", "FOLI_hPS2", "COSMX_HIO", "MER_M_PAN", "COSMX_MUCC", "COSMX_HUCC", "GEOMX_H_CTA", "XEN_M5K", "XEN_H5K", "COSMX_H6K"]
 lab = [f"{c} — {s.split()[0]} (n={n})" for c, s, n in zip(EP.cell_type, EP.source, EP.n_signature_genes)]
 data = EP[[f"{p}_n" for p in pan]].values.astype(float)
-fig, ax = plt.subplots(figsize=(8.5, 7.5))
-im = heat(ax, data, lab, [SHORT[p] for p in pan])
-fig.colorbar(im, ax=ax, fraction=0.03, pad=0.01).set_label("signature genes on the panel")
+# Raw counts carry exactly the size bias that v2 fig4 had to be corrected for: a 6,338-gene panel
+# will hit more of any signature than a 543-gene panel, so the colour scale ranks panels by length.
+# Plot the count AND the fraction of each signature covered, which is the comparable quantity.
+frac = 100 * data / EP.n_signature_genes.values[:, None]
+fig, axes = plt.subplots(1, 2, figsize=(16.5, 7.8))
+im = heat(axes[0], data, lab, [SHORT[p] for p in pan])
+axes[0].set_title("a  Signature genes on the panel (raw count)\n"
+                  "biased by panel size -- a bigger panel hits more of any signature",
+                  fontsize=9, loc="left", color=INK)
+fig.colorbar(im, ax=axes[0], fraction=0.03, pad=0.01).set_label("genes")
+im2 = heat(axes[1], frac, lab, [SHORT[p] for p in pan])
+axes[1].set_title("b  % of the signature covered  (count / n, the comparable quantity)\n"
+                  "Paneth cells: Foli-seq hPS2 covers 10 of 15; CosMx IO covers 0 of 15",
+                  fontsize=9, loc="left", color=INK)
+fig.colorbar(im2, ax=axes[1], fraction=0.03, pad=0.01).set_label("% of signature")
 save(fig, "v2_fig2_epithelial_signature_coverage.png")
 
 # F3 immune marker coverage (of top-20 markers)
