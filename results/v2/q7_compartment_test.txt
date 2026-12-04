@@ -1,0 +1,39 @@
+fig7 claim test: is panel ordering more reproducible within a tissue compartment?
+n = 9 shared panels; Spearman on mean per-cell-type accuracy.
+
+SAME compartment (n=4): mean 0.933  median 0.933  range 0.90-0.97
+    0.97  GUT_IBD / GUT_CRC
+    0.95  GUT_HEALTHY / GUT_IBD
+    0.92  GUT_HEALTHY / GUT_CRC
+    0.90  GUT_HEALTHY_EPI / HABER_GUT
+
+ACROSS compartments (n=17): mean 0.784  median 0.800  range 0.48-0.95
+    0.95  MM_SLN / GUT_CRC
+    0.93  MM_SLN / GUT_HEALTHY
+    0.93  MM_SLN / GUT_IBD
+    0.87  MM_SLN / HABER_GUT
+    0.87  HUMAN_IMMUNE / GUT_CRC
+    0.85  GUT_IBD / HABER_GUT
+    0.83  GUT_CRC / HABER_GUT
+    0.82  HUMAN_IMMUNE / GUT_IBD
+    0.80  GUT_HEALTHY / HABER_GUT
+    0.78  MM_SLN / HUMAN_IMMUNE
+    0.78  GUT_IBD / GUT_HEALTHY_EPI
+    0.77  HUMAN_IMMUNE / GUT_HEALTHY
+    0.70  GUT_HEALTHY / GUT_HEALTHY_EPI
+    0.70  GUT_CRC / GUT_HEALTHY_EPI
+    0.68  MM_SLN / GUT_HEALTHY_EPI
+    0.58  HUMAN_IMMUNE / HABER_GUT
+    0.48  HUMAN_IMMUNE / GUT_HEALTHY_EPI
+
+Mann-Whitney one-sided (same > across): U=62, p=0.0077
+
+CAVEATS, which belong in any statement of this result:
+  * n=9 panels, so a single cell is weakly determined. rho=0.48 has a 95% CI of
+    [-0.27, +0.87] and is not distinguishable from zero (p=0.20) OR from 0.9.
+    The claim rests on the PATTERN across 21 pairs, not on the lowest cell.
+  * The groups overlap: the best cross-compartment pair (MM_SLN/GUT_CRC, 0.95) beats
+    the worst same-compartment pair (MM_SLN/HUMAN_IMMUNE, 0.78). The separation is a
+    shift in distribution, not a clean split.
+  * 21 pairwise correlations from 7 references are not independent observations.
+    Treat p=0.026 as descriptive support, not a formal hypothesis test.
