@@ -193,13 +193,22 @@ points for a rank correlation to be stable. I don't know how to tell those apart
 
 **"On normalising for size, since that was the other thing you asked for."**
 
-**"Every panel is scored against a random gene set of the same size, run on the same reference, and
-I report the difference. So a 5,000-gene panel competes against 5,000 random genes, not against a
-300-gene panel. I've been calling that lift."**
+**"I need to correct something here, because I found it this morning while checking the figures
+against the numbers I was quoting, and it changes one of my conclusions."**
 
-**"The reason that handles both problems at once: the random set is drawn from the same reference,
-so it controls for how hard that reference is; and it's the same number of genes, so it controls for
-budget. What's left over is what the curation bought."**
+**"What I intended was: score every panel against a random gene set of the same size, on the same
+reference, and report the difference. Same reference controls for difficulty, same gene count
+controls for budget, and what's left is what the curation bought. That's what I've been calling
+lift."**
+
+**"What the code actually does is subtract a fixed 535-gene random baseline from every panel,
+whatever its size. My own comment in the file says 'size-matched random' and the figure axis says
+it too. It isn't. Foli-seq mPS3 and hPS2 are 535 and 543 genes, so for them it happens to be exactly
+right — and those were the panels I was focused on, which is how I missed it."**
+
+**"For everything else it's wrong in a direction that depends on size. A 68-gene panel was being
+asked to beat 535 random genes, which is too hard. A 5,000-gene panel only had to beat the same 535,
+which is too easy."**
 
 **"And the baselines confirm the references really do differ in difficulty — random 535 genes get
 58 percent on mouse immune, 52 on mouse gut epithelium, 48 on the 72-type human gut. So the floor
@@ -246,12 +255,22 @@ could possibly buy on that reference — with 543 genes out of 18,692."**
 of the genes. Only the 6K panel edges it, by 0.8 points with twelve times the content. I didn't
 expect that, and I've checked it twice."**
 
-**"The negative values aren't bugs. CosMx IO gets minus 80 percent of ceiling, MERSCOPE Brain minus
-50 — they score below the random floor. I read that as the panels being specialised rather than
-broken: CosMx IO is 104 immuno-oncology genes, and on gut epithelium those are mostly silent, so the
-classifier gets less signal than it would from 104 random genes. The same panel gets 71.5 percent on
-human immune tissue with 94 genes. I think that's the cleanest illustration of the tissue effect we
-have."**
+**"The negative values are where that bug bites, so let me be straight about it. CosMx IO shows
+minus 80 percent of ceiling and MERSCOPE Brain minus 50, and I had been saying they score below
+random on gut epithelium."**
+
+**"That was wrong. They score below random-535. CosMx IO contributes 68 measured genes on this
+reference, and I ran the size-matched baselines this morning: 70 random genes get 34.3 percent and
+CosMx IO gets 43.7. So it is nine points ABOVE a fair null, not twenty below. MERSCOPE Brain is 110
+genes, random-110 gets 40.7 percent, the panel gets 51.0 — ten points above."**
+
+**"So 'these panels are worse than random on gut' is retracted. The honest version is that they
+carry much less information than a larger panel does, which is what you'd expect from 68 and 110
+genes, and they're still better than picking that many genes at random."**
+
+**"What does survive is the tissue effect in relative terms — CosMx IO gets 71.5 percent on human
+immune tissue with 94 genes and 43.7 on gut epithelium with 68. Same panel, same classifier, very
+different tissue. I just can't dress it up as sub-random any more."**
 
 **"One more thing from this figure — on mouse gut epithelium the Foli-seq order reverses. hPS2
 drops to 47.5 percent of ceiling, mPS3 rises to 67.4. That's the species match showing up on an
@@ -420,7 +439,7 @@ deviation, and has random and whole-transcriptome baselines to compare against."
 
 [Do not skip this. Say it as a list, briskly, without apologising.]
 
-**"Four things I got wrong and caught, so you know what's been through revision:"**
+**"Five things I got wrong and caught, so you know what's been through revision:"**
 
 **"One. I reported the 5K and 6K panels were no better than random. The random sets were drawn from
 the union of commercial panel genes, and CosMx 6K is 64 percent of that pool — it was competing
@@ -432,7 +451,18 @@ four references, three of which were the same tissue and compartment. With all s
 
 **"Three. The tissue effect was overstated by 23 percent before I controlled for cell-type count."**
 
-**"Four. I found two bugs in the existing code that I should mention. `12_spapros_eval.py` caches
+**"Four, and this is the one I'd most want you to check me on. Lift is not size-matched. The code
+subtracts a fixed 535-gene random baseline from every panel regardless of its size, even though the
+comment and the axis label both say size-matched. It's exact for the two Foli-seq panels at 535 and
+543 genes, too harsh on anything smaller, too generous on anything larger. The practical
+consequence is that 'CosMx IO and MERSCOPE Brain score below random' is retracted — against a
+size-matched null they're both about ten points above it."**
+
+**"It's the same mistake I made with the first random baseline, which I'd drawn from the union of
+panel genes. Both times the null was wrong rather than the measurement. I'm now suspicious of every
+baseline in here on principle."**
+
+**"Five. I found two bugs in the existing code that I should mention. `12_spapros_eval.py` caches
 results under a filename with no reference in it, so running a second reference through it would
 silently reload the first one's numbers. And it takes the first element of the Spapros classifier
 output and discards the second, which is the standard deviation matrix — that's why nothing in the

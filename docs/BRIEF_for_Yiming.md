@@ -189,7 +189,7 @@ could reach. With a floor and a ceiling:
 
 > **ceiling fraction = (panel − random) / (whole transcriptome − random)**
 
-0 means no better than random genes; 100 means as good as measuring everything. Unlike lift, this has
+0 means no better than random-535 (NOT a size-matched null — see the 4 Dec correction at the end); 100 means as good as measuring everything. Unlike lift, this has
 a meaningful maximum.
 
 ---
@@ -356,7 +356,7 @@ So mPS3's mouse validation shouldn't be assumed to carry over to human samples."
 
 **Two panels.** **(a)** The four cells of the grid along the x-axis — mouse immune (26 types), human
 immune (37), mouse gut epithelium (15), human gut epithelium (12) — with lift on the y-axis and error
-bars where 5 seeds were run. Zero means no better than random. **(b)** A scatter: each effect
+bars where 5 seeds were run. Zero means no better than random-535, which is not size-matched. **(b)** A scatter: each effect
 estimated **twice**, once per row or column, plotted against itself. Points near the dotted diagonal
 replicate.
 
@@ -444,3 +444,36 @@ which is why no number in the repo had an error bar until now.
 - Interface budget share: Foli-seq **5.4–7.7%**, commercial **0.4–2.9%**
 - **55 of 154** interface genes on no targeted panel; hPS2 has **1 of 34** tight junction genes
 - Foli-seq species swing: **11.4 points**, roughly 3 combined standard errors
+
+
+## Correction, 4 Dec 2026 — lift was never size-matched
+
+`scripts/17_multiref_eval.py` generated random baselines at 330 and 535 genes only, and every
+downstream lift subtracted **RANDOM_535** from every panel regardless of the panel's own size. The
+docstring in `20_species_tissue.py` and the y-axis of fig8 both said "size-matched random". They
+were wrong.
+
+It is exact for Foli-seq mPS3 (535) and hPS2 (543), which is why it went unnoticed. It is too harsh
+below that size and too generous above it.
+
+What changes (`results/v2/q15_size_matched_null.txt`, human gut epithelium):
+
+| Panel | genes | accuracy | vs random-535 | vs size-matched null |
+| --- | --- | --- | --- | --- |
+| CosMx Human 6K | 5,339 | 86.0% | +22.8 | **+17.7** (random-1000) |
+| Xenium Mouse 5K | 3,801 | 83.5% | +20.2 | **+15.2** (random-1000) |
+| MERSCOPE Brain | 110 | 51.0% | −12.2 | **+10.3** (random-110) |
+| CosMx IO | 68 | 43.7% | −19.5 | **+9.5** (random-70) |
+
+**Retracted:** "CosMx IO and MERSCOPE Brain score below random on gut epithelium." They score below
+*random-535*. Against a null of their own size they are both about ten points above it. The honest
+statement is that they carry far less information than a large panel, as you would expect from 68
+and 110 genes, and still beat random selection at that size.
+
+**Unaffected:** anything stated as raw accuracy, including hPS2 reaching 85.2% and beating both
+Xenium 5K panels. hPS2's ceiling fraction (90.3%) is also sound, since 543 genes against a 535-gene
+null is size-matched by accident. The large panels' ceiling fractions are **overstated** — their
+floor should be higher — which means hPS2's margin over them is, if anything, understated.
+
+**Still open:** random sets at 3,200 and 4,700 genes have not finished, so the 5K/6K rows above use
+random-1000 as the nearest available null and remain upper bounds.

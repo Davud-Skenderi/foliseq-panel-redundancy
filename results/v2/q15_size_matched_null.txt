@@ -1,0 +1,19 @@
+Lift against a FIXED random-535 null vs a SIZE-MATCHED null
+Generated 4 Dec 2026 after finding that lift was never size-matched.
+
+=== GUT_HEALTHY_EPI ===
+  random null by size: n=70:34.3%  n=110:40.7%  n=130:42.3%  n=330:56.1%  n=535:63.2%  n=1000:68.3%
+  panel               genes     acc   vs r535   matched null  vs matched
+  COSMX_H6K            5339   86.0%    +22.8 random-1000 (68.3%)      +17.7
+  XEN_M5K              3801   83.5%    +20.2 random-1000 (68.3%)      +15.2
+  XEN_H5K              3890   82.9%    +19.7 random-1000 (68.3%)      +14.6
+  COSMX_MUCC            789   80.6%    +17.3 random-1000 (68.3%)      +12.2
+  COSMX_HUCC            830   80.0%    +16.7 random-1000 (68.3%)      +11.6
+  GEOMX_DOG_CCA        1533   77.1%    +13.9 random-1000 (68.3%)       +8.8
+  COSMX_MNEURO          817   76.4%    +13.1 random-1000 (68.3%)       +8.0
+  MER_M_PAN             639   76.1%    +12.8 random-535 (63.2%)      +12.8
+  GEOMX_H_CTA          1396   74.2%    +10.9 random-1000 (68.3%)       +5.8
+  MER_M_PANNEURO        484   72.2%     +8.9 random-535 (63.2%)       +8.9
+  MER_M_BRAINTRAIN      110   51.0%    -12.2 random-110 (40.7%)      +10.3
+  COSMX_HIO              68   43.7%    -19.5 random-70 (34.3%)       +9.5
+

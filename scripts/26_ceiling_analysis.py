@@ -1,10 +1,11 @@
 """Express each targeted panel as a fraction of what measuring everything achieves.
 
-Lift says how far a panel beats a random gene set of the same size. It does not say how far it is
+Lift says how far a panel beats RANDOM-535 -- a fixed baseline, not one matched to the panel's own
+size (see 17_multiref_eval.py RANDOM_SIZES). It does not say how far it is
 from the best possible. The CosMx Whole Transcriptome panels supply that upper bound: they measure
 essentially everything the platform can, so their accuracy is the ceiling for any panel on it.
 
-With a floor (size-matched random) and a ceiling (whole transcriptome), a panel's score becomes
+With a floor (random-535) and a ceiling (whole transcriptome), a panel's score becomes
 interpretable on an absolute scale:
 
     ceiling fraction = (panel - random) / (whole transcriptome - random)

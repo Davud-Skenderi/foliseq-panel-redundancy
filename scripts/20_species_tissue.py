@@ -8,7 +8,7 @@ estimated. HABER_GUT is mouse AND gut, which breaks the tie:
 
 RAW ACCURACY IS NOT COMPARABLE ACROSS REFERENCES. Each reference poses a different problem: 26 immune
 cell types, 15 epithelial ones, 72/54/45 intestinal ones. Chance alone moves with the number of
-classes. So every panel is scored as LIFT OVER THE SIZE-MATCHED RANDOM BASELINE measured on the same
+classes. So every panel is scored as LIFT OVER A FIXED RANDOM-535 BASELINE measured on the same
 reference (RANDOM_535, the baseline common to every run):
 
     lift(panel, ref) = mean_accuracy(panel, ref) - mean_accuracy(RANDOM_535, ref)
@@ -120,7 +120,7 @@ for xv, txt in [(.5, " tissue "), (1.5, " species "), (2.5, " compartment ")]:
         ax.axvline(xv, color=MUTED, lw=.8, ls=":")
         ax.text(xv, ax.get_ylim()[1], txt, fontsize=7, color=MUTED, va="top", ha="center")
 ax.set_xticks(range(len(xs))); ax.set_xticklabels(lab, fontsize=8)
-ax.set_ylabel("lift over size-matched random (pp)", fontsize=8.5)
+ax.set_ylabel("lift over random-535 (pp)\nNOT size-matched: exact at ~535 genes,\nharsh below, generous above", fontsize=8.0)
 ax.set_title("a  Each step changes exactly one thing", fontsize=9.5, loc="left", color=INK)
 ax.legend(fontsize=8, frameon=False, loc="lower right"); ax.grid(axis="y", color=GRID); ax.set_axisbelow(True)
 

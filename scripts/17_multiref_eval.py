@@ -38,7 +38,13 @@ PANELS = ["FOLI_mPS3", "FOLI_hPS2", "COSMX_HIO", "MER_M_BRAINTRAIN", "MER_M_PAN"
           # whole-transcriptome panels: not competitors but a CEILING -- what the platform achieves
           # measuring essentially everything, so targeted panels can be read as a fraction of it
           "COSMX_H_WTX", "COSMX_M_WTX"]
-RANDOM_SIZES = [330, 535]      # 330 = Foli-seq mPS3 measured size; 535 = baseline used in v2
+# Sizes chosen to bracket the ACTUAL measured sizes of the panels, not just the Foli-seq ones.
+# Until 4 Dec every panel was scored against RANDOM_535 regardless of its own size, and both the
+# code comments and the figure axes called that "size-matched". It is not: CosMx IO contributes
+# 68 genes on GUT_HEALTHY_EPI and was being asked to beat 535 random ones, while CosMx 6K
+# contributes 4,686 and only had to beat the same 535. The small panels were penalised and the
+# large ones flattered. These extra sizes make a genuinely size-matched null available.
+RANDOM_SIZES = [70, 110, 130, 330, 535, 1000, 3200, 4700]
 CORR_MAX_GENES = 8000          # above this the n x n correlation matrix exhausts memory; see run()
 N_SEEDS = int(os.environ.get("N_SEEDS", "1"))   # Spapros default is 5; v2 used 1 for compute.
                                                 # With 1 seed no accuracy carries a spread, so a 2-point

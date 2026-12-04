@@ -114,7 +114,7 @@ instrument could reach. With a floor and a ceiling:
 
     ceiling fraction = (panel - random) / (whole transcriptome - random)
 
-0 means no better than random; 100 means as good as measuring everything. Unlike lift, this has a
+0 means no better than random-535 (NOT size-matched — see the 4 Dec correction at the end); 100 means as good as measuring everything. Unlike lift, this has a
 meaningful maximum.
 
 ## 6. The references
@@ -333,3 +333,36 @@ and whether |r| >= 0.8 is the intended redundancy threshold.
 contrast is within-dataset. Haber is small intestine while most human references are colon-weighted.
 Class counts are not matched across the grid, so each single effect estimate carries the +0.78
 artifact — which is why replication, not magnitude, carries the weight.
+
+
+## Correction, 4 Dec 2026 — lift was never size-matched
+
+`scripts/17_multiref_eval.py` generated random baselines at 330 and 535 genes only, and every
+downstream lift subtracted **RANDOM_535** from every panel regardless of the panel's own size. The
+docstring in `20_species_tissue.py` and the y-axis of fig8 both said "size-matched random". They
+were wrong.
+
+It is exact for Foli-seq mPS3 (535) and hPS2 (543), which is why it went unnoticed. It is too harsh
+below that size and too generous above it.
+
+What changes (`results/v2/q15_size_matched_null.txt`, human gut epithelium):
+
+| Panel | genes | accuracy | vs random-535 | vs size-matched null |
+| --- | --- | --- | --- | --- |
+| CosMx Human 6K | 5,339 | 86.0% | +22.8 | **+17.7** (random-1000) |
+| Xenium Mouse 5K | 3,801 | 83.5% | +20.2 | **+15.2** (random-1000) |
+| MERSCOPE Brain | 110 | 51.0% | −12.2 | **+10.3** (random-110) |
+| CosMx IO | 68 | 43.7% | −19.5 | **+9.5** (random-70) |
+
+**Retracted:** "CosMx IO and MERSCOPE Brain score below random on gut epithelium." They score below
+*random-535*. Against a null of their own size they are both about ten points above it. The honest
+statement is that they carry far less information than a large panel, as you would expect from 68
+and 110 genes, and still beat random selection at that size.
+
+**Unaffected:** anything stated as raw accuracy, including hPS2 reaching 85.2% and beating both
+Xenium 5K panels. hPS2's ceiling fraction (90.3%) is also sound, since 543 genes against a 535-gene
+null is size-matched by accident. The large panels' ceiling fractions are **overstated** — their
+floor should be higher — which means hPS2's margin over them is, if anything, understated.
+
+**Still open:** random sets at 3,200 and 4,700 genes have not finished, so the 5K/6K rows above use
+random-1000 as the nearest available null and remain upper bounds.
