@@ -575,6 +575,42 @@ useful for designing the next one, and it's one command."**
 **"Three, expanding toward the forty panels you mentioned. I've got sixteen. I don't have lists for
 most of the rest — do you have them, or should I be pulling them from vendor sites?"**
 
+### The CellGemma question — ask this only if there is time and he seems open
+
+[This is yours, not his. Raise it as a question, not a proposal, and lead with the condition that
+makes it relevant. If he has already said Foli-seq reports cell TYPE, drop it entirely — it only
+matters if the answer was state.]
+
+**"One thing I wanted to ask about, and it depends entirely on your answer to the cell-type versus
+cell-state question."**
+
+**"Google DeepMind put out a model called CellGemma on Monday. It's open weights, Apache 2.0, built
+on Gemma 4, about four billion parameters, trained on 564 million cell states. What it does is
+predict how a cell's gene expression changes after a perturbation — a drug, a cytokine, a CRISPR
+knockout. It runs on one workstation GPU."**
+
+**"The reason I'm raising it: every metric I've built measures whether a panel can tell cell types
+apart. If what Foli-seq actually needs to report is state — inflamed versus not, responding to
+treatment versus not — then cell-type accuracy is the wrong target, and I don't currently have a
+metric for the right one."**
+
+**"CellGemma could in principle give me one. Simulate a perturbation response, then ask which
+panel's genes capture that response. That would be a panel metric aimed at state rather than
+identity."**
+
+[Then give the objections yourself, before he does:]
+
+**"Three reasons I haven't started. First, it's trained mostly on cell lines and tumour data, not
+gut epithelium, and definitely not on cells shed into stool — so I don't know that its predictions
+transfer to our setting. Second, scoring panels against a model's predictions measures agreement
+with the model, not with biology, which feels circular in a way I can't fully talk myself out of.
+Third, it came out three days ago and nobody outside Google has checked it."**
+
+**"So I'm not proposing it. I'm asking whether it's worth a week to find out, or whether that week
+should go into finishing the runs that are already half done."**
+
+---
+
 **"And honestly, I think I've gone further than you asked in some places — the species decomposition
 and the cell-type control weren't in the brief, they came out of trying to not be wrong about the
 tissue result. If that's past what's useful, tell me and I'll stop there."**
