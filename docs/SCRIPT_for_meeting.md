@@ -101,8 +101,8 @@ what makes it readable."**
 
 [If he asks whether it's bimodal everywhere — it isn't, and this is worth volunteering:]
 
-**"No, and the exception is informative. hPS2 has 34.6 percent of cell types below 60 on mouse
-immune, but only 11 to 24 percent on the human gut references, and zero on human gut epithelium. So
+**"No, and the exception is informative. hPS2 has 38 percent of cell types below 60 on mouse immune,
+but 0 percent on human gut epithelium — the figure prints that number on every subplot. So
 a lot of that bimodality was a human panel being run on mouse immune tissue, not a property of the
 panel. Which is sort of the whole argument for adding references."**
 
@@ -284,7 +284,7 @@ apart."**
 **"So I ran the control: took the mouse immune reference, cut it to a random 15 of its 26 cell types
 to match Haber's count, three independent draws, re-ran everything."**
 
-**"Direction survived for all nine panels. Magnitude shrank by about a third. And both Foli-seq
+**"Direction survived for all nine panels. Total magnitude shrank 23 percent. And both Foli-seq
 panels moved to at or above zero rather than clearly positive."**
 
 **"So the effect is real but smaller than I first reported, and I've been quoting the controlled
@@ -405,8 +405,7 @@ against itself. Retracted, and all baselines now come from the reference's full 
 four references, three of which were the same tissue and compartment. With all seven it's 0.48 to
 0.97 and the claim is narrower."**
 
-**"Three. The tissue effect was overstated by about a third before I controlled for cell-type
-count."**
+**"Three. The tissue effect was overstated by 23 percent before I controlled for cell-type count."**
 
 **"Four. I found two bugs in the existing code that I should mention. `12_spapros_eval.py` caches
 results under a filename with no reference in it, so running a second reference through it would

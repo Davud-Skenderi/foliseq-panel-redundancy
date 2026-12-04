@@ -251,7 +251,7 @@ preparation code as `12_spapros_eval.py`.
 | Foli-seq hPS2 | -2.0 | **-0.3** | 2.30 |
 
 **The direction survives for every panel**, so the tissue effect is not purely an artifact. But
-roughly a third of the apparent magnitude was the class-count artifact for mid-sized panels, and the
+23% of the total magnitude was the class-count artifact (the figure prints this) for mid-sized panels, and the
 conclusion needs restating:
 
 - **Commercial panels built for other tissues lose substantial lift on gut epithelium** — CosMx IO

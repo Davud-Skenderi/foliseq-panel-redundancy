@@ -204,8 +204,7 @@ gut epithelium than on immune tissue.
 But magnitude matters, and a control was needed. Because lift correlates with class count, and the
 tissue comparison reduces class count, the effect's direction was also the artifact's direction.
 `scripts/22_celltype_count_control.py` re-ran MM_SLN restricted to a random 15 of its 26 cell types
-over 3 draws, matching Haber exactly. The direction survived for all nine panels, but about a third
-of the magnitude was artifact:
+over 3 draws, matching Haber exactly. The direction survived for all nine panels, but 23% of the total magnitude was artifact:
 
 | Panel | uncontrolled | **controlled** | sd |
 | --- | --- | --- | --- |

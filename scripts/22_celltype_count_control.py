@@ -140,7 +140,7 @@ def figure():
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.top": False,
                          "axes.spines.right": False, "savefig.dpi": 200, "savefig.bbox": "tight",
                          "figure.facecolor": "white"})
-    fig, ax = plt.subplots(figsize=(8.6, 4.8))
+    fig, ax = plt.subplots(figsize=(10.0, 5.2))
     y = np.arange(len(S))
     ax.barh(y - .2, S.TISSUE_unmatched, height=.38, color="#b9b8b4",
             label="as originally measured (26 immune types vs 15 gut types)")
@@ -156,10 +156,27 @@ def figure():
     for lab, p in zip(labs, S.index):
         if p.startswith("FOLI"):
             lab.set_color(RED); lab.set_fontweight("bold")
-    ax.set_xlabel("tissue effect: lift on mouse gut epithelium minus lift on mouse immune (pp)", fontsize=8.5)
+    # Label both bars. The claim "magnitude shrinks by about a third" has to be checkable from the
+    # figure, which means both numbers and the shrinkage have to be on it.
+    for i, pid in enumerate(S.index):
+        ax.text(S.TISSUE_unmatched.iloc[i] - .4, i - .2, f"{S.TISSUE_unmatched.iloc[i]:.1f}",
+                fontsize=6.6, color="#6f6e6a", va="center", ha="right")
+        ax.text(S.TISSUE_matched.iloc[i] - S["sd"].iloc[i] - .6, i + .2,
+                f"{S.TISSUE_matched.iloc[i]:.1f} ± {S['sd'].iloc[i]:.1f}",
+                fontsize=6.6, color=BLUE, va="center", ha="right")
+
+    shrink = 100 * (1 - S.TISSUE_matched.sum() / S.TISSUE_unmatched.sum())
+    kept = int((np.sign(S.TISSUE_matched) == np.sign(S.TISSUE_unmatched)).sum())
+
+    ax.set_xlabel("tissue effect: lift on mouse gut epithelium minus lift on mouse immune "
+                  "(percentage points)\nnegative = the panel loses power on gut epithelium; "
+                  "0 = no tissue effect", fontsize=8.5)
     ax.set_title("Controlling for the number of cell types\n"
-                 "Direction survives for every panel; magnitude shrinks, and the Foli-seq panels fall to ~0",
-                 fontsize=9.5, loc="left", color=INK)
+                 f"Direction survives for {kept} of {len(S)} panels; total magnitude shrinks "
+                 f"{shrink:.0f}%, and the Foli-seq panels fall to ~0\n"
+                 f"grey = as originally measured   blue = {N_DRAWS} draws of {N_TYPES} immune cell "
+                 f"types, error bar = SD across draws",
+                 fontsize=9.0, loc="left", color=INK)
     ax.legend(fontsize=7.8, frameon=False, loc="upper left")
     ax.grid(axis="x", color=GRID); ax.set_axisbelow(True)
     fig.tight_layout()
