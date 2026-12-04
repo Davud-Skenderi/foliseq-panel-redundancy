@@ -1,240 +1,488 @@
-# Meeting script
+# Meeting script — final
 
-Lines in **bold** are meant to be said more or less as written. Square brackets are stage directions.
-Target is 10–12 minutes of talking, leaving room for him to interrupt — and let him interrupt, the
-interruptions are the useful part.
+**How to use this.** Lines in **bold** are meant to be said roughly as written. `[Square brackets]`
+are stage directions. The tone throughout is a student showing work and asking to be corrected, not
+a presenter defending results — so every section ends with something handed back to him. Let him
+interrupt; the interruptions are the point.
 
-**Have open, in this order:** `v3_fig5h_accuracy_distribution_MM_SLN.png`,
-`v3_fig7_reference_robustness.png`, `results/v2/q11_interface_coverage.csv`,
-`v3_fig4c_redundancy_normalised.png`. Everything else stays closed unless asked for.
+**Running time** if nothing is cut: about 25 minutes. **If he only has 10**, do sections 1, 3, 5
+and 9 and skip the rest — those four carry the result.
 
----
-
-## Opening — about 45 seconds
-
-**"So the main thing I did was get the panel comparison onto gut tissue. Everything in Q3 and Q4 had
-been running against immune references — mouse spleen and lymph node, and human PBMC — because those
-were the well-annotated datasets we had. Which means every epithelial conclusion was resting on gene
-lists alone and had never been checked against real gut data. I added gut references and re-ran it.**
-
-**I also converted fig5 into a distribution like you asked, and while I was in there I found a
-problem with fig4 that I want to show you.**
-
-**Four things total. Can I go through them?"**
-
-[Stop. Let him steer. If he wants a different order, take it — the pieces are independent.]
+**Have open, in order:** `v3_fig5h_accuracy_distribution_MM_SLN.png`,
+`v3_fig4c_redundancy_normalised.png`, `v3_fig7_reference_robustness.png`,
+`v3_fig10_ceiling_fraction.png`, `results/v2/q11_interface_coverage.csv`. Everything else closed
+until asked for.
 
 ---
 
-## 1. The histogram — about 2 minutes
+## 0. Opening — 1 minute
 
-[Put up `v3_fig5h_accuracy_distribution_MM_SLN.png`]
+**"Before I show anything — the way you framed this last time really helped, so I want to check I
+got it right. You said there are three ingredients: the set of panels, the metrics, and the
+single-cell reference. And the way I've been thinking about it since is that any one result is only
+meaningful if you hold two of those fixed and vary the third. If you change two at once you can't
+attribute anything."**
 
-**"This is fig5 replotted. Each small panel is one gene panel. The x-axis is per-cell-type accuracy,
-the y-axis is how many cell types land in each bin. Grey behind is random gene sets of the same size,
-for scale. The dashed line is the mean — that's the single number the old fig5 was plotting."**
+**"So that's how I organised everything. Most of what I did was varying the reference, because that
+was the ingredient we only had one of — everything was running on mouse spleen and lymph node, which
+is immune tissue, while every conclusion we were drawing was about gut epithelium."**
 
-**"The reason to plot it this way: a mean can't tell you the shape. A panel that's uniformly 70%
-across every cell type and a panel that's 85% on most and 50% on the rest give you the same mean, and
-they mean completely different things for design."**
+**"I've got seven references now and I went through all the figures. Two of them I think were
+measuring the wrong thing, and I want to show you those first because if I'm wrong about them the
+rest doesn't follow. Can I go in that order?"**
 
-**"And that second case is what we actually have. Look at hPS2 — it's bimodal. One cluster of cell
-types around 55%, another around 85%. The 70% was an average of two different behaviours."**
-
-**"Which is more useful, because now it's actionable. You can go and name the cell types in that
-left cluster and add markers for them. You can't do anything with a mean."**
-
-[If he asks whether it's bimodal everywhere:]
-
-**"No, and that's interesting. On the human gut references the left tail is much smaller — about 11
-to 24 percent of cell types below 60, against 38 percent on mouse immune. So some of that bimodality
-was a human panel being tested on mouse immune tissue, not a property of the panel."**
+[Stop. Let him steer. If he wants a different order, take it — the sections are independent.]
 
 ---
 
-## 2. The gut references — about 3 minutes
-
-**"So the references. I added four, all from the CELLxGENE Census except one."**
-
-**"Three human gut: the Gut Cell Atlas for healthy, a metaplasia and inflammatory disease dataset,
-and a colorectal cancer one. 72, 54 and 45 annotated cell types. Three rather than one because a
-result from a single dataset might just be about that dataset — if it holds across healthy, inflamed
-and malignant, it's about panel design."**
-
-**"And Haber 2017, mouse small intestine, 15 cell types, pulled from GEO. That one I added for a
-specific reason I'll come to if it's useful."**
-
-[Put up `v3_fig7_reference_robustness.png`]
-
-**"The question this answers is whether the panel comparison survives changing the reference at all.
-Panel (a) is the spread of per-cell-type accuracies on each reference — you can see everything shifts
-left as references get harder. Panel (b) is each panel's mean accuracy, one line per reference.
-Panel (c) is the rank correlation between every pair of references."**
-
-**"The absolute numbers move a lot. The ranking is stable among references that share a tissue
-compartment — 0.92 to 0.97 across healthy gut, inflamed gut and cancer. But it is NOT stable across
-compartments: gut epithelium versus blood is only 0.48."**
-
-**"I want to flag that, because an earlier version of this figure only had the four references that
-all shared a compartment, and it made the ranking look more transferable than it is. Adding the
-epithelium-only references is what exposed it. The practical consequence is that panels have to be
-ranked on an epithelial reference, since that is what Foli-seq reads — a ranking from blood or from
-whole tissue would not carry over."**
-
-**"On normalising for panel size: every panel is scored against a random gene set of the same size,
-run on the same reference. So a 5,000-gene panel competes against 5,000 random genes, not against a
-300-gene panel. And the baselines confirm the references genuinely differ in difficulty — random 535
-genes get 58% on mouse immune, 52% on mouse gut, 48% on the 72-type human gut."**
-
-**"Curation is clearly doing real work, by the way. A 330-gene random set gets 43 to 47 percent on
-the gut references. mPS3 gets 70 to 78."**
-
----
-
-## 3. Interface coverage — about 3 minutes, this is the important one
-
-[Put up `results/v2/q11_interface_coverage.csv`]
-
-**"This one I think is the most relevant to what gene set Foli-seq should target, and it's also the
-one that doesn't depend on any of the methodology — there's no classifier here, no normalisation, no
-metric choice. It's counting genes."**
-
-**"I built a 154-gene host-microbiome interface set — antimicrobial peptides, mucins,
-pattern-recognition receptors, tight junction genes, IgA transport, the trefoil and goblet
-programme, Paneth markers. And I used the CosMx whole-transcriptome list as the denominator, so
-'missing' means missing relative to what the platform could have included, not relative to the
-genome."**
-
-**"Our panels spend 5 to 8 percent of their gene budget on that biology. Every commercial panel
-spends 0.4 to 2.9 percent. hPS2 carries 42 interface genes in 543 slots; Xenium Human 5K carries 52
-in five thousand. So we're about sevenfold denser."**
-
-[Pause here. This is the headline — let it land.]
-
-**"But the part I think matters more: 55 of those 154 genes are on no targeted panel at all. Thirty
-of 45 antimicrobial peptides, basically the whole beta-defensin family. And 13 of 21 mucins —
-including MUC3A, MUC12, MUC13 and MUC17, which are the membrane-tethered mucins of the brush border.
-That's core barrier biology and nobody has it."**
-
-**"And one thing in our own panels I wanted to flag. hPS2 has one of 34 tight junction and barrier
-genes. mPS3 has four. Xenium Mouse 5K has twenty. For an assay that's reading cells shed off an
-epithelial barrier, being that thin on barrier genes seems like the thing to fix in the next
-revision."**
-
----
-
-## 4. The fig4 problem — about 2 minutes
+## 1. fig4 → `v3_fig4c` — the one I think was broken — 3 minutes
 
 [Put up `v3_fig4c_redundancy_normalised.png`]
 
-[Tone matters here. You found it while checking. It's not a criticism.]
+**"This is the redundancy figure. The old fig4 plotted the raw number of gene pairs with correlation
+above 0.8. I think that number can't be compared across panels, and here's my reasoning — tell me if
+it's wrong."**
 
-**"Last thing. While I was going through the code I noticed fig4 is plotting the raw count of gene
-pairs above the 0.8 correlation threshold. The number of possible pairs goes as n squared over two,
-so a 4,686-gene panel has about 340 times more chances to produce a redundant pair than a 330-gene
-one. So that figure is mostly ranking panels by size."**
+**"We don't pick the pairs. We test every possible pair inside a panel. So for n genes that's
+n times n-minus-one over two. For mPS3 at 330 genes that's 54,285 pairs tested. For CosMx 6K at
+4,686 genes it's 10.9 million — two hundred times more chances to turn up a correlated pair."**
 
-**"And the comment above it in the code actually describes the right metric — percent of genes with
-a redundant partner, the Spapros definition — and q3_redundancy_summary already stores it as
-pct_genes_nonredundant. It just wasn't the column being plotted."**
+**"So even if redundancy were equally common in both panels, the big one would show far more flagged
+pairs just from having more opportunities. The count grows as n squared. I think the old figure was
+ranking panels by length."**
 
-**"Normalised, the ordering flips. CosMx 6K has the most redundant pairs by raw count, 31, and almost
-the fewest per gene — 0.47 percent. And the CosMx IO 100-plex looks unremarkable at 18 pairs but has
-18.2 percent of its genes carrying a redundant partner, which is the highest of anything."**
+**"What I plotted instead is the top row — the percentage of a panel's genes that have a redundant
+partner at all. Lower is better. That's actually Spapros' own definition, and it turned out it was
+already being computed and saved in `q3_redundancy_summary.csv`; it just wasn't the thing being
+drawn. The bottom row is pairs per thousand possible pairs, as a second normalisation."**
 
-**"Which makes sense biologically — a small focused immuno-oncology panel is packed with co-regulated
-immune genes, and a big discovery panel spreads thin."**
+**"And the ordering inverts. CosMx 6K has 31 flagged pairs, the most of any panel — but only 0.47
+percent of its genes are redundant, which makes it one of the cleanest. Foli-seq hPS2 is 0.57
+percent, also clean. mPS3 is 2.12 percent, which is the worst of the large panels."**
 
----
+**"So the conclusion flips: if the question is whether a panel wastes probe slots on duplicated
+information, the old figure was answering it backwards."**
 
-## 5. What I'm not sure about — about 2 minutes
+[Hand it back:]
 
-[Say this section. It's the part that makes the rest credible, and these are real open questions, not
-false modesty.]
+**"The thing I'm not sure about is the 0.8 threshold. It's Spapros' default and I kept it, but I
+don't know whether it's right for our purpose. Two genes at r = 0.75 aren't carrying independent
+information either. Is 0.8 the number you'd want, or should that be a sensitivity analysis?"**
 
-**"A few things I want to flag that I'm genuinely unsure about."**
+[If he asks why the human PBMC column looks so different:]
 
-**"First — scope. You asked me to look at different references and convert a figure to a histogram.
-I ended up doing a fair bit more than that, because every time I checked something I found a confound
-that had to be dealt with first. The immune references were all mouse and the gut ones all human, so
-'immune versus gut' couldn't be separated from 'mouse versus human'. Fixing that turned up that Haber
-is epithelium-only while the human references are whole tissue. And so on. I think each step was
-necessary but I'd rather you tell me if I went too far down that path."**
-
-**"Second — the interface gene set is mine. I built it from gene families I thought were relevant.
-It's defined explicitly in the script so it's auditable, but if you'd define it differently the
-55-gene gap list changes. I'd rather use your version."**
-
-**"Third, and this one I keep going back and forth on — the whole Q4 metric assumes what we care
-about is telling cell types apart. That's what Spapros optimises for. But if what Foli-seq actually
-needs to report is disease state, or inflammation, then cell-type discriminability might be a proxy
-for the wrong thing. A panel could be great at separating goblet cells from tuft cells and useless
-at detecting inflammation. I don't know which we want."**
-
-**"And related — the gut references annotate 12 to 15 epithelial cell types. I don't know if
-Foli-seq needs that resolution. If it really only needs to distinguish a few coarse states, then
-I've been calibrating against a much harder problem than the real one."**
+**"CosMx IO is the outlier there — 18 percent of its genes have a redundant partner on PBMC. It's
+104 immuno-oncology genes tested on blood immune cells, so a lot of them are co-expressed markers of
+the same thing. I read that as the panel being tightly focused rather than badly designed."**
 
 ---
 
-## 6. Questions to put to him
+## 2. fig5 → `v3_fig5h` — the histogram you asked for — 3 minutes
 
-1. **"Which pathway database do you want for the Q2 side — GO, Reactome, KEGG, Hallmark?"**
-2. **"Is the interface gene set right, or would you define it differently?"**
-3. **"What does Foli-seq actually need to output — cell types, or state?"**
-4. **"Mouse or human as the primary target?"** [This one matters — see reserve below.]
-5. **"Is 0.8 the threshold you want for redundancy?"**
+[Put up `v3_fig5h_accuracy_distribution_MM_SLN.png`]
 
----
+**"This is the histogram. Each small panel is one gene panel. X-axis is per-cell-type accuracy,
+y-axis is how many cell types land in each bin. Grey behind is random gene sets of the same size,
+for scale. The dashed line is the mean — that single number is all the old fig5 showed."**
 
-## Reserve — only if he asks
+**"My reason for thinking a distribution is better: a mean can't distinguish two completely
+different panels. One that's a flat 70 percent on every cell type, and one that's 85 percent on most
+and 50 on the rest, give you the same mean and mean totally different things for design."**
 
-**If he asks "how do you know that isn't just an artifact of the reference you chose":**
+**"And the second case is what we actually have. hPS2 on mouse immune is bimodal — one cluster of
+cell types around 55 percent, another around 85. The 70 percent was averaging two different
+behaviours. I think that's more useful because it's actionable: you can name the cell types in the
+left cluster and add markers for them. You can't do anything with a mean."**
 
-**"That's why I added Haber. With a mouse gut reference the design becomes a 2x2 — mouse and human,
-immune and gut — so each effect can be estimated twice with the other factor held fixed. The tissue
-effect replicates, correlation 0.97 between the two estimates. A general species effect doesn't,
-minus 0.29. So the species thing is specific to our two panels on gut tissue, not a general
-property."**
+**"I also think this is what you meant about shifts left and right. The grey distribution is the
+null — what you'd get from the same number of genes picked at random. The panel's distribution sits
+to the right of it by however much the curation bought. So the shift is the result, and the grey is
+what makes it readable."**
 
-**If he asks "is that difference real" about any number:**
+[If he asks whether it's bimodal everywhere — it isn't, and this is worth volunteering:]
 
-**"The classifiers run at five seeds on three of the four references now, and standard errors are
-1.4 to 2.6 points. So I wouldn't call anything under about three points a difference."**
+**"No, and the exception is informative. hPS2 has 34.6 percent of cell types below 60 on mouse
+immune, but only 11 to 24 percent on the human gut references, and zero on human gut epithelium. So
+a lot of that bimodality was a human panel being run on mouse immune tissue, not a property of the
+panel. Which is sort of the whole argument for adding references."**
 
-**If he asks about mouse versus human transfer:**
-
-**"mPS3 beats hPS2 by 4.2 points on mouse gut epithelium and loses by 7.2 on human — an 11-point
-swing, about three combined standard errors. Each panel does better on the species it was built for.
-So I don't think mPS3's mouse validation should be assumed to carry over to human samples."**
-
-**If he asks whether the big panels are better:**
-
-**"Per gene, no. Against the whole-transcriptome ceiling, hPS2 gets 90 percent of the achievable
-range on human gut epithelium with 543 genes — 85.2 against the whole transcriptome's 87.5. And two
-panels actually score below random on gut epithelium: CosMx IO and MERSCOPE Brain. Not because
-they're bad, they're just outside their domain — CosMx IO gets 71.5 percent on human immune tissue
-with 94 genes."**
-
-**If he asks about the classifier itself:**
-
-**"It's the same one fig5 and fig6 were already using — boosted decision trees, five-fold
-cross-validation, confusion matrix normalised per true cell type. On Haber it sees 304 genes and the
-other 11,786 measured genes are deleted from the matrix. The diagonal of the confusion matrix is the
-per-cell-type accuracy, which is what the histogram is showing."**
-
-**If he asks about bugs:**
-
-**"Two in the existing code. 12_spapros_eval caches confusion matrices with the panel name but not
-the reference, so if you ran a second reference through it you'd silently get the first one's
-results back. And it takes element zero from the Spapros classifier and drops element one, which is
-the standard deviation — that's why nothing in the repo had error bars."**
 
 ---
 
-## Closing
+## 3. The references, and `v3_fig7` — 4 minutes
 
-**"That's what I have. The whole thing's on a branch with a PR open, and there's a document in
-docs/ that explains every figure. What do you want me to do next?"**
+**"So the references. I added five. Three human gut from the CELLxGENE Census — the Gut Cell Atlas
+for healthy, a metaplasia and inflammatory disease dataset, and a colorectal cancer one. 72, 54 and
+45 annotated cell types."**
 
-[Then stop talking.]
+**"Three rather than one because I didn't want a result that only holds in healthy tissue, and
+because you said panel designers prioritise different things — some design for cell typing, some for
+disease state — so having healthy, inflamed and malignant seemed like the minimum."**
+
+**"Then two more for a reason I'll come to: Haber 2017, mouse small intestinal epithelium, and a
+version of the Gut Cell Atlas cut down to just its epithelial compartment so it matches Haber."**
+
+[Put up `v3_fig7_reference_robustness.png`]
+
+**"This is the test of whether any of the comparison survives changing the reference. Panels and
+metrics held fixed, reference varied — your three ingredients, the third one moving."**
+
+**"Panel (a) is the spread of per-cell-type accuracies on each reference. Everything shifts left as
+references get harder, which is expected — more cell types is a harder classification problem.
+Panel (b) is each panel's mean, one line per reference. Panel (c) is the rank correlation between
+every pair of references."**
+
+**"I need to flag something here, because I got this wrong the first time and I'd rather say it than
+have you find it."**
+
+**"When I first made this figure I only had four references — mouse immune, plus healthy, inflamed
+and cancer human gut. The correlations came out 0.92 to 0.97 and I wrote down 'panel ordering is
+robust to the choice of reference.'"**
+
+**"But three of those four are whole-tissue human gut. They share species, tissue and compartment.
+They're basically replicates of each other, so them agreeing was never a test of anything. I'd built
+a robustness check out of four things that were nearly the same thing."**
+
+**"With all seven references in, the range is 0.48 to 0.97, median 0.83. And it's structured — look
+at the matrix. The three whole-tissue gut references agree at 0.92 to 0.97. The two epithelium-only
+references agree at 0.90. But human gut epithelium against human blood is 0.48, which is the lowest
+cell in there."**
+
+**"So the honest claim is narrower than what I had: panel ranking is stable within a tissue
+compartment and does not transfer across compartments."**
+
+**"Which I actually think is the more useful result, because it's the argument for the whole design.
+Foli-seq reads shed epithelium. If ranking doesn't transfer across compartments, then ranking panels
+on blood or on whole tissue wouldn't tell us anything about how they'd behave on exfoliome. That's
+the reason the epithelium-only reference had to exist."**
+
+[Hand it back:]
+
+**"Is that the right reading? I'm treating the 0.48 as meaningful signal — that gut epithelium and
+blood genuinely order panels differently — but it could also just be that nine panels is too few
+points for a rank correlation to be stable. I don't know how to tell those apart."**
+
+---
+
+## 4. Panel-size normalisation and lift — 2 minutes
+
+**"On normalising for size, since that was the other thing you asked for."**
+
+**"Every panel is scored against a random gene set of the same size, run on the same reference, and
+I report the difference. So a 5,000-gene panel competes against 5,000 random genes, not against a
+300-gene panel. I've been calling that lift."**
+
+**"The reason that handles both problems at once: the random set is drawn from the same reference,
+so it controls for how hard that reference is; and it's the same number of genes, so it controls for
+budget. What's left over is what the curation bought."**
+
+**"And the baselines confirm the references really do differ in difficulty — random 535 genes get
+58 percent on mouse immune, 52 on mouse gut epithelium, 48 on the 72-type human gut. So the floor
+moves a lot, which is exactly why raw accuracy couldn't be compared."**
+
+**"One thing I should say about where the random genes come from. The first time I ran this I drew
+them from the union of all the commercial panel genes, and I got a result saying the 5K and 6K
+panels were no better than random. Then I realised CosMx 6K is 64 percent of that union — it was
+competing against itself. I threw that result out. Everything now draws randoms from the full set of
+genes the reference measured."**
+
+[If he asks whether lift is enough:]
+
+**"I don't think it fully is, and I measured why. Lift correlates +0.78 with the number of cell
+types in the reference — a harder problem leaves more headroom for curation to fill, so lift partly
+tracks difficulty rather than panel quality. That's why there's a control, and it's also why I'd
+rather use the ceiling measure where a ceiling exists. I'll come to both."**
+
+---
+
+## 5. `v3_fig10` — the ceiling, and the strongest result — 4 minutes
+
+[Put up `v3_fig10_ceiling_fraction.png`]
+
+**"This is the one I'd most want your opinion on, because I think it's the clearest thing in here."**
+
+**"You gave me the CosMx whole-transcriptome gene lists — the WTx panels, about 18,700 genes human
+and 17,500 mouse. I don't think of those as competitors, because every other panel is a subset of
+them. I think of them as a ceiling: they measure essentially everything the platform can, so their
+accuracy is the best any panel on that platform could possibly do."**
+
+**"That gives a scale that raw accuracy doesn't have. Instead of 'hPS2 got 85.2 percent' — which I
+can't interpret — I can say where it sits between the random floor and the whole-transcriptome
+ceiling."**
+
+**"On human gut epithelium: random 543 genes get 63.2 percent, that's the floor. WTx gets 87.5, that's
+the ceiling. hPS2 gets 85.2. So it captured 90.3 percent of all the accuracy that gene selection
+could possibly buy on that reference — with 543 genes out of 18,692."**
+
+**"And the ordering: CosMx 6K is at 93.7, hPS2 at 90.3, Xenium Mouse 5K at 83.3, Xenium Human 5K at
+81.0, mPS3 at 61.7."**
+
+**"hPS2 beats both Xenium 5K panels outright — not per gene, in raw accuracy — with about a seventh
+of the genes. Only the 6K panel edges it, by 0.8 points with twelve times the content. I didn't
+expect that, and I've checked it twice."**
+
+**"The negative values aren't bugs. CosMx IO gets minus 80 percent of ceiling, MERSCOPE Brain minus
+50 — they score below the random floor. I read that as the panels being specialised rather than
+broken: CosMx IO is 104 immuno-oncology genes, and on gut epithelium those are mostly silent, so the
+classifier gets less signal than it would from 104 random genes. The same panel gets 71.5 percent on
+human immune tissue with 94 genes. I think that's the cleanest illustration of the tissue effect we
+have."**
+
+**"One more thing from this figure — on mouse gut epithelium the Foli-seq order reverses. hPS2
+drops to 47.5 percent of ceiling, mPS3 rises to 67.4. That's the species match showing up on an
+absolute scale, which I find easier to read than the difference-of-differences version."**
+
+[Hand it back:]
+
+**"My worry about this measure is that the ceiling is a single run with no error bar, and I'm
+dividing by it. If the ceiling moved by two points everything here would move. Is that worth seeds,
+or am I over-thinking it?"**
+
+
+---
+
+## 6. `v3_fig8` and `v3_fig9` — the decomposition, and the control that nearly killed it — 4 minutes
+
+[Put up `v3_fig8_species_vs_tissue.png`]
+
+**"This one started as a mistake I made and then had to repair three times, so let me go through it
+in that order, because I think the repairs are the interesting part."**
+
+**"The original finding was: panels built for other tissues lose power on gut epithelium, and the
+Foli-seq panels don't. That seemed clean until I noticed that all my immune references were mouse
+and all my gut references were human. So 'tissue effect' and 'species effect' were completely
+confounded — any difference could be either."**
+
+**"That's why I added Haber: mouse gut. It fills the empty cell and makes a two-by-two grid, species
+by compartment. With the grid full, each effect gets estimated twice — once with species held fixed,
+once with compartment held fixed."**
+
+**"Then I noticed the second problem. Haber is epithelium only, and the human gut references are
+whole tissue. So now compartment was confounded with species. That's why I built the
+epithelium-only version of the Gut Cell Atlas — so both sides of the species comparison are the
+same compartment."**
+
+**"Panel (b) is the payoff. Each point is one panel, with its two independent estimates of the same
+effect on the two axes. If an effect is real, the two estimates should agree and the points should
+sit on the diagonal."**
+
+**"Tissue: r = +0.97, sign agrees for 7 of 9 panels. That replicates."**
+
+**"Species: r = minus 0.29, sign agrees 5 of 9 — which is chance. So I can say the Foli-seq panels
+are species-matched, because they clearly are, but I can't say species-matching is a general
+property of panels. The data doesn't support that and I want to be careful not to claim it."**
+
+[Put up `v3_fig9_celltype_count_control.png`]
+
+**"And then the third problem, which I think is the one most likely to be a real hole."**
+
+**"Lift correlates +0.78 with the number of cell types in a reference. My tissue comparison goes
+from a 26-type reference to a 15-type reference. So the comparison also reduces cell-type count —
+and the artifact would push in the same direction as the effect I was claiming. I couldn't tell them
+apart."**
+
+**"So I ran the control: took the mouse immune reference, cut it to a random 15 of its 26 cell types
+to match Haber's count, three independent draws, re-ran everything."**
+
+**"Direction survived for all nine panels. Magnitude shrank by about a third. And both Foli-seq
+panels moved to at or above zero rather than clearly positive."**
+
+**"So the effect is real but smaller than I first reported, and I've been quoting the controlled
+number since. I wanted to flag that the first version of this was overstated."**
+
+---
+
+## 7. `v3_fig11` — the completed grid — 1 minute
+
+[Put up `v3_fig11_complete_grid.png`]
+
+**"This is just the bookkeeping figure — every panel against all four cells of the grid, with error
+bars where I ran multiple seeds. The only thing to point at is that there are no empty cells any
+more. Mouse immune, human immune, mouse gut epithelium, human gut epithelium, all populated, so
+every comparison has its control."**
+
+**"Error bars are five seeds on three of the references. The other four are single runs and I've
+marked them as such — that's an honest gap, not a finished state."**
+
+---
+
+## 8. The gene-counting figures — v2 fig1, 2, 3 and the interface analysis — 4 minutes
+
+**"These are the oldest figures and I want to come back to them, because I think they're actually
+the most certain things in the repo. No classifier, no reference, no normalisation — just counting
+which genes are on which lists. Nothing in them can be undone by a modelling choice."**
+
+[Put up `v2_fig1_upset_vendors_foliseq.png`]
+
+**"Fig1 is vendor agreement. The bars are exclusive intersections — genes on exactly that
+combination of panels and nothing else. The two to look at are the 147, which is Foli-seq genes that
+are also on all four vendors, and the 83, which is Foli-seq genes on no vendor panel at all."**
+
+**"I should say: the headline numbers I've quoted elsewhere — 10,311 genes on at least one vendor
+panel, 333 on all four — aren't readable off this plot. They're in `q1_summary.json`. The plot shows
+exclusive intersections, so 333 is actually two bars added together. I had been quoting them as if
+they were on the figure and they aren't."**
+
+**"Fig2 and fig3 are the same idea against published cell-type signatures — how many genes from the
+Busslinger duodenum signatures and the Gao colon signatures each panel carries. The thing that
+stands out is Paneth cells: hPS2 has 10 of 15 including DEFA5 and DEFA6, CosMx IO has zero. It's a
+clean demonstration that the Foli-seq panels are genuinely epithelium-shaped."**
+
+[Open `results/v2/q11_interface_coverage.csv`]
+
+**"And this is the analysis I'd most like you to push back on, because I made up the gene set
+myself."**
+
+**"The reasoning: every other result says what commercial panels are bad at. None of them say what's
+missing by name, and 'missing by name' is the only form a panel designer can act on. So I defined a
+set of 154 genes as host-microbiome interface biology — the machinery that makes the gut lining a
+barrier. Seven categories: antimicrobial peptides, mucins, pattern-recognition receptors, tight
+junctions, IgA transport, trefoil and goblet, Paneth and secretory."**
+
+**"I scored coverage against the CosMx whole-transcriptome panel as the denominator, not against an
+abstract genome. The reason is that if a gene is absent from every panel, I wanted that to mean the
+vendors chose not to include it — not that no imaging platform can measure it. Using WTx means every
+gene in the comparison is one they could have included."**
+
+**"Three results. Foli-seq spends 5.4 to 7.7 percent of its gene budget on interface biology;
+commercial panels spend 0.4 to 2.9. Fifty-five of the 154 are on no targeted panel at all, including
+MUC3A, MUC12, MUC13 and MUC17, which are the brush-border mucins. And hPS2 carries one of 34 tight
+junction genes — mPS3 has four, Xenium Mouse 5K has twenty."**
+
+**"That last one surprised me enough that I checked it three times. If barrier integrity is
+something Foli-seq would want to report on, one tight junction gene seems like a gap."**
+
+[Hand it back — this is the single most important ask of the meeting:]
+
+**"But the 154-gene list is mine. I built it from gene-family prefixes and what I could read about
+barrier biology, and I don't have the background to know whether it's the right set. Is there a
+curated set you'd rather I used, or categories I've got wrong or missed? Because every number in
+this analysis depends on that list being sensible."**
+
+
+---
+
+## 9. What the classifier is actually doing — 2 minutes
+
+[Only if he asks, or if you sense he wants the mechanics. But be ready — this is the thing you were
+least sure of, and he may test it.]
+
+**"Just so I'm not hand-waving about the metric. For each panel and each reference, we take the
+reference — say the epithelial Gut Cell Atlas, 2,470 cells by 16,128 genes — and delete every gene
+column except the ones on that panel. For hPS2 that keeps 543 and drops 15,585. Then XGBoost tries
+to recover the cell-type labels from what's left, five-fold cross-validated, and we normalise the
+confusion matrix per true cell type so the diagonal is per-cell-type accuracy."**
+
+**"The genes being deleted are everything that reference measured — not the union of the panels. I
+had that wrong at one point and it mattered, because it was what made the random baselines
+meaningless."**
+
+**"And I want to be clear this isn't proposing Foli-seq do cell typing. We already know the labels.
+It's a way of asking whether the information that distinguishes those cell types is present in the
+panel's genes at all — because if it isn't measured, nothing downstream recovers it."**
+
+**"The labels are always the original study's annotations. We never generate them."**
+
+[If he asks whether the classifier is new since last time:]
+
+**"It isn't — the XGBoost evaluation was already in what I showed you before, as fig5 and fig6, on
+mouse immune. What's new is that it now runs across all seven references, keeps the standard
+deviation, and has random and whole-transcriptome baselines to compare against."**
+
+---
+
+## 10. Things I got wrong — 2 minutes
+
+[Do not skip this. Say it as a list, briskly, without apologising.]
+
+**"Four things I got wrong and caught, so you know what's been through revision:"**
+
+**"One. I reported the 5K and 6K panels were no better than random. The random sets were drawn from
+the union of commercial panel genes, and CosMx 6K is 64 percent of that pool — it was competing
+against itself. Retracted, and all baselines now come from the reference's full transcriptome."**
+
+**"Two. I said panel ordering was robust across references at 0.92 to 0.97. That was computed on
+four references, three of which were the same tissue and compartment. With all seven it's 0.48 to
+0.97 and the claim is narrower."**
+
+**"Three. The tissue effect was overstated by about a third before I controlled for cell-type
+count."**
+
+**"Four. I found two bugs in the existing code that I should mention. `12_spapros_eval.py` caches
+results under a filename with no reference in it, so running a second reference through it would
+silently reload the first one's numbers. And it takes the first element of the Spapros classifier
+output and discards the second, which is the standard deviation matrix — that's why nothing in the
+repo had error bars. Both are fixed in the new script, but anything from the old one should be
+treated as single-reference and un-errored."**
+
+---
+
+## 11. What I'm confused about — 2 minutes
+
+[Say these as actual questions. They are, and he'll be more use to you if he can see where the
+floor is.]
+
+**"A few things I don't understand and would rather ask than guess at:"**
+
+**"First, and this is the big one — what does Foli-seq actually need to report? I've built
+everything around cell-type identification because that's what the Spapros framework measures and
+it was the metric that already existed. But if what matters clinically is cell state — inflamed
+versus not, treatment response — then cell-type accuracy might be the wrong target entirely and a
+lot of this would need rethinking. I don't know which it is."**
+
+**"Second, what gene budget are we designing against? Everything changes depending on whether the
+answer is 300, 1,000 or 5,000. Right now I'm comparing panels at whatever size they happen to be."**
+
+**"Third, is mouse or human the primary target? The species result says the panels behave
+differently, so which one we optimise for isn't a detail."**
+
+**"Fourth — and this is more of a methods worry — I can show that a panel carries the information to
+separate cell types in a well-behaved single-cell reference. I don't know how much that tells us
+about stool, where the cells are shed, partly degraded, and mixed with everything else. Is there a
+way to check that, or is it just a limitation we state?"**
+
+**"Fifth, you mentioned something about distributions shifting left or right. I think what I built
+in fig5h is what you meant — the panel's distribution against the random null — but I'd rather check
+than assume."**
+
+---
+
+## 12. What I'd do next — 1 minute
+
+**"Three things I could do next, and I'd rather you pick than me guess:"**
+
+**"One, finish the runs. Five of the larger panels still haven't run against the three whole-tissue
+gut references, and four of the seven references have no error bars. That's filling in, not new
+work."**
+
+**"Two, the Foli-seq design lineage. The paper reports five panels — mPS1, mPS2, mPS3, hPS1, hPS2 —
+and I've only analysed the two current ones. Running mPS1 through mPS3 would measure whether each
+revision actually bought accuracy and on which cell types. That seems like it might be directly
+useful for designing the next one, and it's one command."**
+
+**"Three, expanding toward the forty panels you mentioned. I've got sixteen. I don't have lists for
+most of the rest — do you have them, or should I be pulling them from vendor sites?"**
+
+**"And honestly, I think I've gone further than you asked in some places — the species decomposition
+and the cell-type control weren't in the brief, they came out of trying to not be wrong about the
+tissue result. If that's past what's useful, tell me and I'll stop there."**
+
+---
+
+## Quick-reference: every figure in one line each
+
+| Figure | What it shows | Status |
+| --- | --- | --- |
+| `v2_fig1` UpSet | Vendor agreement; 147 Foli-seq genes on all four vendors, 83 on none | Current |
+| `v2_fig2` | Epithelial signature coverage per panel (Busslinger, Gao) | Current |
+| `v2_fig3` | Immune marker coverage per panel | Current |
+| `v2_fig4` | Raw count of redundant pairs | **Superseded — ranks by size** |
+| `v2_fig5` | Mean accuracy per panel, mouse immune | Superseded by fig5h |
+| `v2_fig6` | Per-cell-type accuracy heatmap, mouse immune | Current, single reference |
+| `v3_fig4c` | % of genes with a redundant partner + pairs per 1,000 | Replaces fig4 |
+| `v3_fig5h` | Distribution of per-cell-type accuracy vs random null | Replaces fig5 |
+| `v3_fig7` | Rank correlation across 7 references; 0.48–0.97 | Corrected 4 Dec |
+| `v3_fig8` | Species × compartment grid, each effect estimated twice | Current |
+| `v3_fig9` | Cell-type-count control on the tissue effect | Current |
+| `v3_fig10` | Ceiling fraction against CosMx WTx | Strongest result |
+| `v3_fig11` | Completed grid, all four cells, error bars where available | Current |
