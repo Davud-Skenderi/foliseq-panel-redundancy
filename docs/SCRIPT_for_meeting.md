@@ -1,3 +1,10 @@
+> **Superseded, 4 December 2026.** This meeting happened. Decisions, redirects and what they mean
+> for the existing analysis are in `DECISIONS_2026-12-04.md`. Headline: single-cell
+> reference-based metrics are deprioritised in favour of reference-agnostic ones, the 0.8
+> redundancy threshold is settled with no sensitivity analysis needed, cell state is treated as
+> cell type at finer granularity, and the panel collection grows to 40-50. Kept as a record of what
+> was presented.
+
 # Meeting script — final
 
 **How to use this.** Lines in **bold** are meant to be said roughly as written. `[Square brackets]`
