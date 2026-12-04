@@ -230,59 +230,75 @@ rather use the ceiling measure where a ceiling exists. I'll come to both."**
 
 ---
 
-## 5. `v3_fig10` — the ceiling, and the strongest result — 4 minutes
+## 5. `v3_fig10` — the ceiling — 4 minutes
 
-[Put up `v3_fig10_ceiling_fraction.png`]
+[Put up `v3_fig10_ceiling_fraction.png`. This is the strongest result. Go slowly.]
 
-**"This is the one I'd most want your opinion on, because I think it's the clearest thing in here."**
+### The question the figure answers
 
-**"You gave me the CosMx whole-transcriptome gene lists — the WTx panels, about 18,700 genes human
-and 17,500 mouse. I don't think of those as competitors, because every other panel is a subset of
-them. I think of them as a ceiling: they measure essentially everything the platform can, so their
-accuracy is the best any panel on that platform could possibly do."**
+**"The question here is simple: how much of what a panel could possibly measure does it actually
+measure?"**
 
-**"That gives a scale that raw accuracy doesn't have. Instead of 'hPS2 got 85.2 percent' — which I
-can't interpret — I can say where it sits between the random floor and the whole-transcriptome
-ceiling."**
+**"You gave me the CosMx whole-transcriptome lists — 18,692 genes human, 17,491 mouse. Those aren't
+competitors, because every other panel is a subset of them. They're the ceiling. They measure
+everything the platform can, so whatever accuracy they get is the best any panel on that platform
+could ever reach."**
 
-**"On human gut epithelium: random 543 genes get 63.2 percent, that's the floor. WTx gets 87.5, that's
-the ceiling. hPS2 gets 85.2. So it captured 90.3 percent of all the accuracy that gene selection
-could possibly buy on that reference — with 543 genes out of 18,692."**
+### The three numbers
 
-**"And the ordering: CosMx 6K is at 93.7, hPS2 at 90.3, Xenium Mouse 5K at 83.3, Xenium Human 5K at
-81.0, mPS3 at 61.7."**
+**"So on human gut epithelium I have three numbers, and they're printed at the top of the figure."**
 
-**"hPS2 beats both Xenium 5K panels outright — not per gene, in raw accuracy — with about a seventh
-of the genes. Only the 6K panel edges it, by 0.8 points with twelve times the content. I didn't
-expect that, and I've checked it twice."**
+**"543 random genes get 63.2 percent. That's the floor — what you get with no thought at all."**
 
-**"The negative values are where that bug bites, so let me be straight about it. CosMx IO shows
-minus 80 percent of ceiling and MERSCOPE Brain minus 50, and I had been saying they score below
-random on gut epithelium."**
+**"The whole transcriptome gets 87.5 percent. That's the ceiling."**
 
-**"That was wrong. They score below random-535. CosMx IO contributes 68 measured genes on this
-reference, and I ran the size-matched baselines this morning: 70 random genes get 34.3 percent and
-CosMx IO gets 43.7. So it is nine points ABOVE a fair null, not twenty below. MERSCOPE Brain is 110
-genes, random-110 gets 40.7 percent, the panel gets 51.0 — ten points above."**
+**"So the entire value of choosing genes carefully, on this reference, is 24 points. Everything a
+panel designer can do lives in that gap."**
 
-**"So 'these panels are worse than random on gut' is retracted. The honest version is that they
-carry much less information than a larger panel does, which is what you'd expect from 68 and 110
-genes, and they're still better than picking that many genes at random."**
+### The result
 
-**"What does survive is the tissue effect in relative terms — CosMx IO gets 71.5 percent on human
-immune tissue with 94 genes and 43.7 on gut epithelium with 68. Same panel, same classifier, very
-different tissue. I just can't dress it up as sub-random any more."**
+**"Foli-seq hPS2 gets 85.2 percent. That's 90 percent of the gap, closed with 543 genes."**
 
-**"One more thing from this figure — on mouse gut epithelium the Foli-seq order reverses. hPS2
-drops to 47.5 percent of ceiling, mPS3 rises to 67.4. That's the species match showing up on an
-absolute scale, which I find easier to read than the difference-of-differences version."**
+**"And here's the comparison I didn't expect. Xenium Human 5K gets 82.9. Xenium Mouse 5K gets 83.5.
+hPS2 beats both of them — in raw accuracy, not per gene — with about a seventh of the content."**
+
+**"Only CosMx 6K is ahead, at 86.0, and that's 0.8 points for twelve times the genes."**
+
+**"I've checked that twice because it surprised me."**
+
+### The negative bars
+
+**"Two panels go negative. CosMx IO at minus 80, MERSCOPE Brain at minus 50. I need to correct what
+I'd said about those."**
+
+**"I had been saying they score below random. That's wrong. They score below the 535-gene random
+set, which is the only null the code had."**
+
+**"CosMx IO only contributes 68 genes on this reference. So it was being asked to beat 535 random
+genes. I ran the proper comparison this morning: 70 random genes get 34.3 percent, CosMx IO gets
+43.7. It's nine points above a fair null, not twenty below. MERSCOPE Brain is the same story — 110
+genes, random-110 gets 40.7, the panel gets 51.0."**
+
+**"So the retraction is: they aren't worse than random. They're small panels aimed at other tissues,
+and they carry much less information than a big panel does, which is exactly what 68 and 110 genes
+should give you."**
+
+### What still holds
+
+**"The tissue effect is still there, just stated differently. CosMx IO gets 71.5 percent on human
+immune tissue and 43.7 on gut epithelium. Same panel, same classifier, different tissue. That's a
+real 28-point drop."**
+
+**"And one more thing on the figure. Compare the green bars to the blue ones. Green is human
+epithelium, blue is mouse. hPS2 is at 90 percent of ceiling on human and 48 on mouse. mPS3 goes the
+other way, 62 on human and 67 on mouse. Each Foli-seq panel does better on the species it was built
+for."**
 
 [Hand it back:]
 
-**"My worry about this measure is that the ceiling is a single run with no error bar, and I'm
-dividing by it. If the ceiling moved by two points everything here would move. Is that worth seeds,
-or am I over-thinking it?"**
-
+**"The thing that worries me about this measure: the ceiling is a single run with no error bar, and
+every number on this figure is divided by it. If the ceiling moved two points, everything moves. Is
+that worth running seeds on, or am I over-thinking it?"**
 
 ---
 
