@@ -242,3 +242,57 @@ Two earlier statements are superseded:
 - The 5K/6K rows previously marked "upper bounds using random-1000" are now final.
 
 `v3_fig5h` regenerates with the MISMATCHED flags cleared on `GUT_HEALTHY_EPI`.
+
+---
+
+## 5 Dec — panel census: what 40-50 actually requires
+
+Four more panels pulled from brukerspatialbiology.com, which is reachable from the workspace where
+www.bruker.com is not:
+
+| id | panel | targets | assay |
+| --- | --- | --- | --- |
+| `GEOMX_TCR` | GeoMx TCR Profiling Add-On | 155 | spatial |
+| `NCOUNTER_H_CVD` | nCounter CVD Pathophysiology | 802 | bulk multiplexed |
+| `NCOUNTER_M_CVD` | nCounter Mouse CVD Pathophysiology | 802 | bulk multiplexed |
+| `NCOUNTER_M_AD` | nCounter Mouse AD Consortium | 773 | bulk multiplexed |
+
+**Only one of the four is spatial.** The other three are nCounter — a bulk multiplexed assay, not
+in-situ imaging. They share the constraint this project is about (genes chosen in advance, anything
+left off never measured) but they are not spatial, so they are tagged and excluded by default
+rather than quietly folded into the imaging comparison.
+
+`panel_meta.csv` now carries two separate axes: `modality` (RNA / DNA / Protein — the analyte,
+which is what that column already meant) and `assay_type` (spatial / bulk multiplexed / sequencing
+panel). An earlier pass wrote spatial-vs-bulk into `modality` and collided the two concepts; fixed.
+
+**Current state: 35 panels, of which 27 are spatial RNA — the actual comparison set.**
+
+### The 40-50 target may not be reachable without changing what is being compared
+
+Having now worked through the public catalogues, the supply of imaging-based spatial RNA panels is
+genuinely small:
+
+- **10x Xenium** — 9 pre-designed <500-gene panels plus 2 Prime 5K panels. All 11 are in.
+- **NanoString / Bruker** — the CosMx and GeoMx RNA panel gene lists are public and essentially all
+  in: IO, Human and Mouse UCC, Mouse Neuro, Human 6K, both WTx, CTA, Canine Cancer Atlas, the two
+  WTAs, TCR add-on.
+- **Vizgen MERSCOPE** — the pre-designed panel list sits behind a registration form
+  (`info.vizgen.com/pre-design_panels_info`) and the design portal needs an account. The three
+  MERSCOPE panels in the repo came from elsewhere. **This is the one remaining vendor with public
+  panels not yet collected, and it needs an account.**
+
+So reaching 40-50 means one of:
+
+1. **Register for the Vizgen portal** — likely the largest single gain, and the only one that stays
+   strictly within imaging-based spatial RNA. Needs Davud's details, so it is his call.
+2. **Include nCounter and other bulk targeted panels** — easy, dozens available, but it changes the
+   comparison from "spatial panel design" to "targeted panel design". Defensible if stated.
+3. **Include protein panels** — GeoMx and CosMx both have several. Different analyte entirely.
+4. **Mine published custom panels from papers** — slow, inconsistent formats, but they are real
+   design decisions by real labs and arguably the most interesting comparison set.
+
+**Worth putting to Yiming directly:** 27 spatial RNA panels may be the whole public universe. If
+the 40-50 figure is about defending against "you missed modern panels", 27 with a documented census
+of what exists answers that better than padding to 45 with bulk assays. If it is about statistical
+power, then option 2 or 4 is needed and the scope change should be explicit.
