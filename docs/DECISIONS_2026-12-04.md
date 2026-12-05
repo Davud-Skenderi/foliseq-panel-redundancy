@@ -196,3 +196,49 @@ If Foli-seq's purpose is to read inflamed gut from stool, this is the most direc
 project that its gene choice is right and that the nearest commercial alternative would be wrong
 for the job. It uses expression but no annotations, no classifier and no cell-type labels, so none
 of the meeting's objections to reference-based metrics apply.
+
+---
+
+## 5 Dec — the size-matched null is complete, and it reorders everything
+
+Random baselines on `GUT_HEALTHY_EPI` now span **70, 110, 130, 330, 535, 1000, 3200, 4700** genes.
+Every panel finally has a null within 2x of its own measured size. `scripts/33_size_matched_null.py`
+computes the comparison, and takes the measured gene count from the expression matrix rather than
+parsing it out of run logs — an earlier version parsed the logs and picked up lines belonging to
+other references, which assigned several panels the wrong null.
+
+| Panel | genes | accuracy | vs random-535 | **vs size-matched null** |
+| --- | --- | --- | --- | --- |
+| **Foli-seq hPS2** | 503 | 85.2% | +22.0 | **+22.0** |
+| **Foli-seq mPS3** | 492 | 78.2% | +15.0 | **+15.0** |
+| CosMx Mouse UCC | 959 | 80.6% | +17.3 | +12.2 |
+| CosMx Human UCC | 1,022 | 80.0% | +16.7 | +11.6 |
+| MERSCOPE PanNeuro | 708 | 72.2% | +8.9 | +8.9 |
+| GeoMx Canine | 1,863 | 77.1% | +13.9 | +8.8 |
+| MERSCOPE Brain | 124 | 51.0% | −12.2 | +8.7 |
+| CosMx Mouse Neuro | 969 | 76.4% | +13.1 | +8.0 |
+| MERSCOPE Pan-Mouse | 779 | 76.1% | +12.8 | +7.8 |
+| GeoMx CTA | 1,737 | 74.2% | +10.9 | +5.8 |
+| CosMx Human 6K | 6,032 | 86.0% | +22.8 | **+5.0** |
+| CosMx IO | 101 | 43.7% | −19.5 | +3.0 |
+| Xenium Mouse 5K | 4,511 | 83.5% | +20.2 | **+2.5** |
+| Xenium Human 5K | 4,639 | 82.9% | +19.7 | **+1.9** |
+
+**Foli-seq hPS2 is first of fourteen.** Its 503 measured genes sit almost exactly at the 535-gene
+null, so this is the one panel whose old number was already right — everything else moved around it.
+
+**The large panels nearly vanish.** Xenium Human 5K beats a random set of its own size by **1.9
+points**; Xenium Mouse 5K by 2.5; CosMx 6K by 5.0. At five thousand genes, curation adds almost
+nothing over drawing five thousand genes at random from the transcriptome. The apparent advantage
+of the large panels in every earlier version of this analysis was the fixed 535-gene null.
+
+**Curation pays in the 500–1,000 gene range.** Every panel with a size-matched lift above 7 points
+sits between 124 and 1,863 genes. That is a direct argument for the regime Foli-seq is designed in,
+and it is the opposite of what the uncorrected numbers implied.
+
+Two earlier statements are superseded:
+- "CosMx IO is nine points above a fair null" — it is **+3.0**. The earlier figure used a measured
+  count of 68 genes taken from the wrong reference's log lines; the true count here is 101.
+- The 5K/6K rows previously marked "upper bounds using random-1000" are now final.
+
+`v3_fig5h` regenerates with the MISMATCHED flags cleared on `GUT_HEALTHY_EPI`.
