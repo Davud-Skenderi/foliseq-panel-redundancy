@@ -150,3 +150,49 @@ much stronger statement once a dedicated colon panel is in the comparison.
 
 Vizgen's pre-designed panel list sits behind a lead-capture form, so it was not taken. CosMx and
 the remaining vendors are not yet pulled. 31 of the 40-50 target.
+
+### Reference-agnostic metrics across all 31 panels
+
+**Pathway and cell-type-signature coverage (q16).** Re-run over the expanded set. The breadth-vs-
+focus residual — how concentrated a panel is relative to panels of its own size — puts the
+tissue-specific panels at the top, as it should: MERSCOPE PanNeuro +0.078, Xenium Mouse Atlassing
++0.064, **Foli-seq mPS3 +0.059**, Xenium Mouse Brain +0.045, **Xenium Human Colon +0.034**,
+**Foli-seq hPS2 +0.028**. The pan-tissue 5K and 6K panels are at or below zero.
+
+**The two colon panels are doing different jobs.** Both are aimed at colon and they share only 62
+genes, and their fingerprints say why:
+
+| | top GO:BP terms | top C8 signature |
+| --- | --- | --- |
+| **Xenium Human Colon** | T cell differentiation, mononuclear cell differentiation, humoral immune response | lymphoid cells (lung, adrenal, intestine), CD8 T cells |
+| **Foli-seq hPS2** | cytokine-mediated signalling (38.6% covered), leukocyte migration, cell chemotaxis | `GAO_LARGE_INTESTINE_PANETH_LIKE_CELL`, fetal intestine myeloid, mucous cell |
+
+The commercial colon panel is built to resolve **immune cell identity** in colon tissue. Foli-seq is
+built to read **epithelial and cytokine-signalling state**. That is a design difference, not a
+quality difference, and it explains the 88% disjointness mechanically — derived with no single-cell
+data.
+
+**Detectability by disease state (q17, fig12).** The strongest new result. Every panel loses 7.5 pp
+of detectability moving from the healthy to the IBD dataset; that is the dataset, so the
+whole-transcriptome shift is subtracted as baseline. What remains is panel-specific:
+
+| Panel | inflamed gut | colorectal cancer |
+| --- | --- | --- |
+| CosMx IO | **+16.6** | +8.9 |
+| Xenium Human IO | +8.1 | +5.4 |
+| **Foli-seq mPS3** | **+6.3** | **+8.9** |
+| **Foli-seq hPS2** | **+5.7** | **+7.0** |
+| CosMx 6K / Xenium 5K | +0.4 / 0.0 | −0.2 / +0.5 |
+| **Xenium Human Colon** | **−3.2** | +5.9 |
+
+The dedicated commercial colon panel is the **worst** panel in the set for inflamed gut: its genes
+become *less* detectable there than genes in general do. That is consistent with its fingerprint —
+it is built on cell-identity markers, and inflammation disrupts the identity programme. Foli-seq,
+built on cytokine signalling, moves the other way.
+
+Both rise in cancer, so this is specific to inflammation rather than to disease generally.
+
+If Foli-seq's purpose is to read inflamed gut from stool, this is the most direct evidence in the
+project that its gene choice is right and that the nearest commercial alternative would be wrong
+for the job. It uses expression but no annotations, no classifier and no cell-type labels, so none
+of the meeting's objections to reference-based metrics apply.
