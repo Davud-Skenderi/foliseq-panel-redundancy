@@ -388,3 +388,44 @@ The honest summary is a trade-off, stated in both directions: Foli-seq buys inte
 gut-epithelium discrimination, and pays for it in general-purpose structure capture. Had this been
 run on the gut reference it would have read as a Foli-seq strength. That is exactly the failure
 mode the advice was aimed at.
+
+---
+
+## 9. Redundancy, finally computed for every panel
+
+The redundancy metric — % of a panel's genes with at least one partner at |r| ≥ 0.8 — is one of the
+two Yiming explicitly kept on 4 Dec. It had only ever been computed for the fourteen panels that
+went through the classifier, leaving **17 of 31 missing, including `XEN_H_COLON`**, the most
+important comparison panel in the project. It needs no classifier and no annotations, so there was
+no reason for it to inherit the classifier's panel list. `40_redundancy_all_panels.py` closes that.
+
+On human gut epithelium, 30 panels (GeoMx TCR excluded, see below):
+
+| | panel | genes tested | % redundant |
+| --- | --- | --- | --- |
+| least | CosMx Mouse Neuro | 944 | 1.06 |
+| | CosMx Human 6K | 5,890 | 1.43 |
+| | Xenium Human 5K | 4,491 | 1.45 |
+| | **Foli-seq hPS2** | **471** | **1.91** (rank 14/30) |
+| | **Foli-seq mPS3** | **456** | **2.63** (rank 22/30) |
+| | **Xenium Human Colon** | **310** | **3.55** (rank 26/30) |
+| | Xenium Human IO | 346 | 4.91 |
+| most | Xenium Human Lung | 264 | 5.30 |
+
+**Foli-seq is unremarkable here, and the dedicated colon panel is worse.** hPS2 sits mid-pack and
+mPS3 below the middle; `XEN_H_COLON` is among the most redundant panels in the set. This is not a
+Foli-seq strength and should not be presented as one — the useful statement is that neither
+Foli-seq panel has a redundancy problem worth fixing, and that redundancy does not distinguish
+these panels much in either direction.
+
+**Two cautions recorded with it.**
+
+`GEOMX_TCR` is excluded. It has 139 genes on paper but only **13 vary on gut epithelium** — the
+rest are TCR/BCR variable-region genes that are flat in epithelium. Those 13 gave it 23.08%
+redundant off two pairs. A guard now requires 50 varying genes. The first version of the guard
+tested the pre-filter count and let it through; fixed.
+
+**The metric is not perfectly size-free.** % redundant runs ρ = −0.336 (p = 0.069) against
+log panel size. The raw pair count that this replaced ran at roughly +0.9, so the normalisation
+does most of the work — but a large panel is still mildly favoured, and that should be said rather
+than claiming the correction is complete.
