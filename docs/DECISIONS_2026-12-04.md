@@ -344,3 +344,36 @@ no targeted panel, including MUC3A, MUC13 and MUC17.
 
 This is the strongest statement in the project that does not depend on a reference, a classifier or
 a normalisation choice: it is gene counting.
+
+### The expanded panel set weakened one claim and left the other intact
+
+Both reference-agnostic metrics re-run over the 24 targeted spatial RNA panels. They moved in
+opposite directions, which is what a larger comparison set is for.
+
+**Interface budget — unchanged, and now much better supported.** Foli-seq hPS2 at 7.73% of its gene
+budget and mPS3 at 5.42% are first and second of twenty-four, against 2.94% for the next panel.
+Nine more panels than when this was first computed, including the dedicated Xenium Human Colon
+panel at 2.80%, and the gap did not close.
+
+**Breadth-vs-focus — weakened.** With 14 panels, the size-normalised focus residual on GO:BP put
+mPS3 at +0.059 and hPS2 at +0.028 and looked like a Foli-seq signature. With 24 panels:
+
+| Panel | size | focus residual |
+| --- | --- | --- |
+| MERSCOPE PanNeuro | 812 | +0.081 |
+| **Foli-seq mPS3** | 535 | **+0.057** |
+| Xenium Mouse Atlassing | 368 | +0.057 |
+| Xenium Mouse Brain | 246 | +0.034 |
+| Xenium Human Colon | 322 | +0.026 |
+| **Foli-seq hPS2** | 543 | **+0.026** |
+
+mPS3 is second and hPS2 is sixth. Tissue-specific panels are focused for their size **as a class** —
+that is what "tissue-specific" means — so this metric separates specialised from pan-tissue panels
+rather than saying anything particular about Foli-seq. It should be presented that way, not as a
+Foli-seq result.
+
+**A guard was needed.** `GEOMX_TCR` came out with a Gini of exactly 1.000, reading as maximally
+focused. It is a 139-gene TCR/BCR add-on that reaches **4 of 7,392** GO:BP sets, because
+variable-region genes (TRBV*, IGHV*) are barely annotated in GO. With 7,388 zeros and four small
+values the Gini is degenerate, not informative. `30_pathway_coverage.py` now requires a panel to
+cover at least 25 sets before a focus residual is reported.

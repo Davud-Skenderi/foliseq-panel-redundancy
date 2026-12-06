@@ -113,10 +113,21 @@ def main():
         i = np.arange(1, len(x) + 1)
         return float((2 * i - len(x) - 1).dot(x) / (len(x) * x.sum()))
 
+    # A panel that touches only a handful of sets has a degenerate Gini. GEOMX_TCR is a 139-gene
+    # TCR/BCR add-on and reaches 4 of 7392 GO:BP sets, because variable-region genes (TRBV*, IGHV*)
+    # are barely annotated in GO; its Gini comes out at exactly 1.000, which reads as "maximally
+    # focused" when it actually means "almost no signal". Require a minimum footprint.
+    MIN_SETS_COVERED = 25
+
     foc = []
     for (p, coll), d in C.groupby(["panel_id", "collection"]):
         cov = d.coverage_pct.values
         if not np.isfinite(cov).any() or cov.sum() == 0:
+            continue
+        n_covered = int((d.genes_on_panel > 0).sum())
+        if n_covered < MIN_SETS_COVERED:
+            print(f"  focus: skipping {p} on {coll} -- covers only {n_covered} sets, "
+                  f"Gini would be degenerate")
             continue
         top = np.sort(cov)[-max(1, len(cov) // 20):]        # best 5% of sets
         foc.append(dict(panel_id=p, collection=coll,
