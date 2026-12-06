@@ -94,11 +94,14 @@ DNA repair 2%.
 
 ### Strong — large effects, survive every check applied
 
-**Foli-seq's genes switch on in inflamed gut; the dedicated colon panel's switch off.** Detectability
-across healthy / inflamed / cancerous gut, with the whole-transcriptome shift subtracted as the
-dataset baseline: mPS3 **+6.3**, hPS2 **+5.7**, CosMx 6K +0.4, Xenium 5K 0.0, **Xenium Human Colon
-−3.2** — the worst in the set. Both rise in cancer, so the effect is specific to inflammation.
-No annotations, no classifier, no labels. `v3_fig12`.
+**Foli-seq's genes reliably become more detectable in inflamed gut.** Relative to the
+whole-transcriptome shift, hPS2 is **+4.6 to +6.3** and mPS3 **+4.0 to +8.0** across four detection
+thresholds (1%, 5%, 10%, 20% of cells) — positive at every one. `v3_fig14`.
+
+Thirteen of thirty-one panels are sign-stable positive, and **CosMx IO is higher than Foli-seq**
+(+5.4 to +16.6), as are Xenium Human IO and both CosMx UCC panels. So the honest reading is that
+immune- and inflammation-oriented panels switch on in inflamed gut and Foli-seq is squarely among
+them — **not** that Foli-seq is distinctive here. Brain and pan-tissue panels are not sign-stable.
 
 **hPS2 is the best panel per gene by a wide margin.** Against a random gene set *of its own size* on
 human gut epithelium: hPS2 **+22.0** points, mPS3 +15.0, CosMx Mouse UCC +12.2 — and CosMx 6K only
@@ -106,9 +109,10 @@ human gut epithelium: hPS2 **+22.0** points, mPS3 +15.0, CosMx Mouse UCC +12.2 �
 nothing over drawing five thousand genes at random. Every panel above +7 sits between 124 and 1,863
 genes, which is the regime Foli-seq is designed in.
 
-**hPS2 reaches 90.3% of the whole-transcriptome ceiling with 543 genes**, beating both Xenium 5K
-panels in raw accuracy with a seventh of the content. Only CosMx 6K is ahead, by 0.8 points with
-twelve times the genes.
+**hPS2 reaches ~90% of the whole-transcriptome ceiling with ~500 genes.** It is
+**statistically indistinguishable from the 5K and 6K panels in raw accuracy** — see §7 — which with
+a tenth to a twelfth of the gene count is the substantive claim. It does **not** "beat" them; that
+earlier wording was not supported.
 
 **Panel ranking is reproducible within a tissue compartment and degrades across compartments.**
 Same-compartment reference pairs mean ρ 0.903, across-compartment 0.784 (Mann-Whitney one-sided
@@ -259,3 +263,69 @@ If the budget question is open, the data says **a few hundred to about a thousan
 curation pays**, and that a well-chosen panel of ~500 genes reaches ~88% of what measuring
 everything would achieve on this task. Going to 5,000 buys very little unless those genes are
 chosen as carefully as the first 500 — and the evidence from the 5K panels is that they were not.
+
+---
+
+## 7. Audit, 6 December — three claims corrected
+
+A systematic re-check of the load-bearing claims against the raw caches. Two survived a deliberate
+attempt to break them; three did not hold as stated.
+
+### Survived: the interface result is not an artifact of my gene list
+
+The 154-gene interface set is hand-built, which makes it the most obvious place for circularity —
+if I picked genes because Foli-seq carries them, the result is meaningless. Split the set in two and
+score both halves separately:
+
+| | set size | Foli-seq rank |
+| --- | --- | --- |
+| **prefix-only** (`DEFA*`, `DEFB*`, `MUC*`, `TLR*`, `NLR*`, `NOD*`, `CLDN*`, `TJP*`, `TFF*`) — mechanical, cannot be cherry-picked | 121 | **1st and 2nd of 31** |
+| **hand-listed only** (the 33 genes I named individually) | 33 | **1st and 2nd of 31** |
+
+Both halves give the same answer, and the margin is *wider* in the mechanical half (hPS2 5.16% vs
+1.92% for the next panel) than in the hand-picked one (2.58% vs 2.17%). The finding does not depend
+on my curation. Two dead entries found and noted: `ANG4` and `LYZ1` are mouse symbols in a
+human-symbol universe and can never match.
+
+### Corrected 1: hPS2 does not beat the 5K and 6K panels in raw accuracy
+
+The large panels are single-seed and their per-cell-type accuracies vary a lot. With 12 cell types
+the standard error of the mean is 2.1–2.9 points per panel, so pooled SEs are 3.1–3.7:
+
+| comparison | difference | pooled SE | resolvable? |
+| --- | --- | --- | --- |
+| hPS2 vs CosMx 6K | −0.6 | 3.1 | **no** |
+| hPS2 vs Xenium Mouse 5K | −2.0 | 3.7 | **no** |
+| hPS2 vs Xenium Human 5K | −2.5 | 3.3 | **no** |
+
+**"hPS2 beats both Xenium 5K panels outright" is retracted.** The supported claim is that hPS2
+matches them within noise using a tenth of the genes, which is the more interesting statement
+anyway.
+
+Adding seeds would not fix this. hPS2 at 1 seed is 85.20% and at 5 seeds 85.45% — seed-to-seed
+variation is negligible. The uncertainty is **across cell types**, and with 12 of them it is
+irreducible without a reference that has more.
+
+### Corrected 2: the colon panel does not "switch off" in inflammation
+
+The striking claim that Xenium Human Colon is the worst panel in inflamed gut came from scoring a
+gene as detected at **≥5% of cells**. That threshold was a default, not an argued choice. Across
+four thresholds the panel runs **−3.2 to +5.3** and is negative at only one of them.
+
+**Retracted.** No panel in the set is negative at every threshold, so "panel X switches off in
+inflamed gut" is not supported for anything. What survives is the positive half, above.
+
+### Corrected 3: the budget frontier is "not distinguishably worse", not "unbeaten"
+
+Because hPS2 vs CosMx 6K is not resolvable, the budget-curve statement that hPS2 "holds the
+frontier from 500 to 5,000 genes" should read: **no panel between 503 and 6,032 genes is
+distinguishably better than hPS2, and the 6,032-gene panel is not either.** The large size-matched
+lift gaps (+22.0 vs +1.9) are far outside the noise and are unaffected.
+
+### What this leaves standing, unchanged
+
+- Interface budget: gene counting, no model, no uncertainty — and robust to splitting the gene set
+- Size-matched lift: a 20-point gap, an order of magnitude beyond the SE
+- CosMx IO and MERSCOPE Brain far below everything on gut epithelium: 43.8% and 51.0% vs 85.5%
+- Marginal return on random genes collapsing past ~1,000: eight evenly spaced sizes, monotone
+- The compartment-transfer result, which already carried its own n = 9 caveat

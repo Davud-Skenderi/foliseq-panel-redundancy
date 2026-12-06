@@ -1,3 +1,13 @@
+"""SUPERSEDED 6 Dec 2026 by scripts/37_detectability_robustness.py and v3_fig14.
+
+This script scores a gene as detected at >=5% of cells, a default rather than an argued choice, and
+the headline it produced -- that Xenium Human Colon is the worst panel in inflamed gut at -3.2 --
+does not survive varying that threshold: the same panel reads +1.8, +3.0 and +5.3 at 1%, 10% and
+20%. Use 37_ instead, which sweeps four thresholds and reports only what is sign-stable.
+
+The surviving result is that both Foli-seq panels are positive at every threshold, along with the
+immuno-oncology and universal-cell-characterisation panels.
+"""
 import os, sys
 sys.path.insert(0, 'scripts')
 from paths import PROJ
