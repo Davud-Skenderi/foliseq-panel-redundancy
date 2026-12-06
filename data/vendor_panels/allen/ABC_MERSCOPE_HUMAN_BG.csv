@@ -1,0 +1,315 @@
+gene_identifier,gene_symbol,description,transcript_identifier,chromosome,molecular_type
+ENSG00000118777,ABCG2,ATP binding cassette subfamily G member 2 (Junior blood group),ENST00000237612,chr4,protein_coding
+ENSG00000103740,ACSBG1,acyl-CoA synthetase bubblegum family member 1,ENST00000258873,chr15,protein_coding
+ENSG00000042980,ADAM28,ADAM metallopeptidase domain 28,ENST00000521629,chr8,protein_coding
+ENSG00000140873,ADAMTS18,ADAM metallopeptidase with thrombospondin type 1 motif 18,ENST00000282849,chr16,protein_coding
+ENSG00000173157,ADAMTS20,ADAM metallopeptidase with thrombospondin type 1 motif 20,ENST00000549670,chr12,protein_coding
+ENSG00000185736,ADARB2,adenosine deaminase RNA specific B2 (inactive),ENST00000381312,chr10,protein_coding
+ENSG00000155897,ADCY8,adenylate cyclase 8,ENST00000377928,chr8,protein_coding
+ENSG00000141433,ADCYAP1,adenylate cyclase activating polypeptide 1,ENST00000579794,chr18,protein_coding
+ENSG00000112414,ADGRG6,adhesion G protein-coupled receptor G6,ENST00000296932,chr6,protein_coding
+ENSG00000164199,ADGRV1,adhesion G protein-coupled receptor V1,ENST00000640815,chr5,protein_coding
+ENSG00000128271,ADORA2A,adenosine A2a receptor,ENST00000611543,chr22,protein_coding
+ENSG00000154188,ANGPT1,angiopoietin 1,ENST00000517746,chr8,protein_coding
+ENSG00000091879,ANGPT2,angiopoietin 2,ENST00000629816,chr8,protein_coding
+ENSG00000134343,ANO3,anoctamin 3,ENST00000256737,chr11,protein_coding
+ENSG00000163297,ANTXR2,ANTXR cell adhesion molecule 2,ENST00000482406,chr4,protein_coding
+ENSG00000171885,AQP4,aquaporin 4,ENST00000383168,chr18,protein_coding
+ENSG00000138639,ARHGAP24,Rho GTPase activating protein 24,ENST00000395184,chr4,protein_coding
+ENSG00000137962,ARHGAP29,Rho GTPase activating protein 29,ENST00000260526,chr1,protein_coding
+ENSG00000031081,ARHGAP31,Rho GTPase activating protein 31,ENST00000264245,chr3,protein_coding
+ENSG00000047648,ARHGAP6,Rho GTPase activating protein 6,ENST00000380736,chrX,protein_coding
+ENSG00000112182,BACH2,BTB domain and CNC homolog 2,ENST00000537989,chr6,protein_coding
+ENSG00000133169,BEX1,brain expressed X-linked 1,ENST00000372728,chrX,protein_coding
+ENSG00000162670,BRINP3,BMP/retinoic acid inducible neural specific 3,ENST00000367462,chr1,protein_coding
+Blank-1,,,Blank-1,,
+Blank-10,,,Blank-10,,
+Blank-11,,,Blank-11,,
+Blank-12,,,Blank-12,,
+Blank-13,,,Blank-13,,
+Blank-14,,,Blank-14,,
+Blank-15,,,Blank-15,,
+Blank-2,,,Blank-2,,
+Blank-3,,,Blank-3,,
+Blank-4,,,Blank-4,,
+Blank-5,,,Blank-5,,
+Blank-6,,,Blank-6,,
+Blank-7,,,Blank-7,,
+Blank-8,,,Blank-8,,
+Blank-9,,,Blank-9,,
+ENSG00000074410,CA12,carbonic anhydrase 12,ENST00000178638,chr15,protein_coding
+ENSG00000104267,CA2,carbonic anhydrase 2,ENST00000285379,chr8,protein_coding
+ENSG00000075429,CACNG5,calcium voltage-gated channel auxiliary subunit gamma 5,ENST00000533854,chr17,protein_coding
+ENSG00000172137,CALB2,calbindin 2,ENST00000302628,chr16,protein_coding
+ENSG00000064989,CALCRL,calcitonin receptor like receptor,ENST00000392370,chr2,protein_coding
+ENSG00000145349,CAMK2D,calcium/calmodulin dependent protein kinase II delta,ENST00000394524,chr4,protein_coding
+ENSG00000224944,CASC6,cancer susceptibility 6,ENST00000437768,chr6,lncRNA
+ENSG00000055813,CCDC85A,coiled-coil domain containing 85A,ENST00000407595,chr2,protein_coding
+ENSG00000275302,CCL4,C-C motif chemokine ligand 4,ENST00000613947,chr17,protein_coding
+ENSG00000126353,CCR7,C-C motif chemokine receptor 7,ENST00000246657,chr17,protein_coding
+ENSG00000116824,CD2,CD2 molecule,ENST00000369478,chr1,protein_coding
+ENSG00000167286,CD3D,CD3d molecule,ENST00000300692,chr11,protein_coding
+ENSG00000026508,CD44,CD44 molecule (Indian blood group),ENST00000263398,chr11,protein_coding
+ENSG00000107736,CDH23,cadherin related 23,ENST00000619887,chr10,protein_coding
+ENSG00000154240,CEP112,centrosomal protein 112,ENST00000535342,chr17,protein_coding
+ENSG00000000971,CFH,complement factor H,ENST00000367429,chr1,protein_coding
+ENSG00000181072,CHRM2,cholinergic receptor muscarinic 2,ENST00000445907,chr7,protein_coding
+ENSG00000133019,CHRM3,cholinergic receptor muscarinic 3,ENST00000255380,chr1,protein_coding
+ENSG00000080644,CHRNA3,cholinergic receptor nicotinic alpha 3 subunit,ENST00000326828,chr15,protein_coding
+ENSG00000184113,CLDN5,claudin 5,ENST00000618236,chr22,protein_coding
+ENSG00000166250,CLMP,CXADR like membrane protein,ENST00000448775,chr11,protein_coding
+ENSG00000170293,CMTM8,CKLF like MARVEL transmembrane domain containing 8,ENST00000307526,chr3,protein_coding
+ENSG00000070729,CNGB1,cyclic nucleotide gated channel subunit beta 1,ENST00000251102,chr16,protein_coding
+ENSG00000118432,CNR1,cannabinoid receptor 1,ENST00000369499,chr6,protein_coding
+ENSG00000149972,CNTN5,contactin 5,ENST00000619298,chr11,protein_coding
+ENSG00000106714,CNTNAP3,contactin associated protein like 3,ENST00000358144,chr9,protein_coding
+ENSG00000152910,CNTNAP4,contactin associated protein like 4,ENST00000611870,chr16,protein_coding
+ENSG00000111799,COL12A1,collagen type XII alpha 1 chain,ENST00000425443,chr6,protein_coding
+ENSG00000080573,COL5A3,collagen type V alpha 3 chain,ENST00000264828,chr19,protein_coding
+ENSG00000112280,COL9A1,collagen type IX alpha 1 chain,ENST00000320755,chr6,protein_coding
+ENSG00000145244,CORIN,"corin, serine peptidase",ENST00000610355,chr4,protein_coding
+ENSG00000139117,CPNE8,copine 8,ENST00000331366,chr12,protein_coding
+ENSG00000147571,CRH,corticotropin releasing hormone,ENST00000276571,chr8,protein_coding
+ENSG00000077984,CST7,cystatin F,ENST00000480798,chr20,protein_coding
+ENSG00000163599,CTLA4,cytotoxic T-lymphocyte associated protein 4,ENST00000295854,chr2,protein_coding
+ENSG00000183230,CTNNA3,catenin alpha 3,ENST00000433211,chr10,protein_coding
+ENSG00000259417,CTXND1,cortexin domain containing 1,ENST00000560778,chr15,protein_coding
+ENSG00000145824,CXCL14,C-X-C motif chemokine ligand 14,ENST00000512158,chr5,protein_coding
+ENSG00000051523,CYBA,cytochrome b-245 alpha chain,ENST00000261623,chr16,protein_coding
+ENSG00000187323,DCC,DCC netrin 1 receptor,ENST00000412726,chr18,protein_coding
+ENSG00000214866,DCDC2C,doublecortin domain containing 2C,ENST00000451101,chr2,protein_coding
+ENSG00000107099,DOCK8,dedicator of cytokinesis 8,ENST00000382329,chr9,protein_coding
+ENSG00000175497,DPP10,dipeptidyl peptidase like 10,ENST00000409163,chr2,protein_coding
+ENSG00000184845,DRD1,dopamine receptor D1,ENST00000393752,chr5,protein_coding
+ENSG00000171587,DSCAM,DS cell adhesion molecule,ENST00000400454,chr21,protein_coding
+ENSG00000164330,EBF1,EBF transcription factor 1,ENST00000622875,chr5,protein_coding
+ENSG00000151617,EDNRA,endothelin receptor type A,ENST00000324300,chr4,protein_coding
+ENSG00000107105,ELAVL2,ELAV like RNA binding protein 2,ENST00000380110,chr9,protein_coding
+ENSG00000225968,ELFN1,extracellular leucine rich repeat and fibronectin type III domain containing 1,ENST00000424383,chr7,protein_coding
+ENSG00000134531,EMP1,epithelial membrane protein 1,ENST00000256951,chr12,protein_coding
+ENSG00000136960,ENPP2,ectonucleotide pyrophosphatase/phosphodiesterase 2,ENST00000427067,chr8,protein_coding
+ENSG00000145242,EPHA5,EPH receptor A5,ENST00000511294,chr4,protein_coding
+ENSG00000154928,EPHB1,EPH receptor B1,ENST00000398015,chr3,protein_coding
+ENSG00000006468,ETV1,ETS variant 1,ENST00000405358,chr7,protein_coding
+ENSG00000112319,EYA4,EYA transcriptional coactivator and phosphatase 4,ENST00000355167,chr6,protein_coding
+ENSG00000204442,FAM155A,family with sequence similarity 155 member A,ENST00000375915,chr13,protein_coding
+ENSG00000143340,FAM163A,family with sequence similarity 163 member A,ENST00000341785,chr1,protein_coding
+ENSG00000135063,FAM189A2,family with sequence similarity 189 member A2,ENST00000455972,chr9,protein_coding
+ENSG00000083857,FAT1,FAT atypical cadherin 1,ENST00000441802,chr4,protein_coding
+ENSG00000196159,FAT4,FAT atypical cadherin 4,ENST00000394329,chr4,protein_coding
+ENSG00000166147,FBN1,fibrillin 1,ENST00000561429,chr15,protein_coding
+ENSG00000183580,FBXL7,F-box and leucine rich repeat protein 7,ENST00000329673,chr5,protein_coding
+ENSG00000104921,FCER2,Fc fragment of IgE receptor II,ENST00000360067,chr19,protein_coding
+ENSG00000137478,FCHSD2,FCH and double SH3 domains 2,ENST00000311172,chr11,protein_coding
+ENSG00000129682,FGF13,fibroblast growth factor 13,ENST00000305414,chrX,protein_coding
+ENSG00000137441,FGFBP2,fibroblast growth factor binding protein 2,ENST00000259989,chr4,protein_coding
+ENSG00000128573,FOXP2,forkhead box P2,ENST00000393491,chr7,protein_coding
+ENSG00000049768,FOXP3,forkhead box P3,ENST00000376199,chrX,protein_coding
+ENSG00000150893,FREM2,FRAS1 related extracellular matrix 2,ENST00000280481,chr13,protein_coding
+ENSG00000111816,FRK,fyn related Src family tyrosine kinase,ENST00000606080,chr6,protein_coding
+ENSG00000147234,FRMPD3,FERM and PDZ domain containing 3,ENST00000439554,chrX,protein_coding
+ENSG00000168843,FSTL5,follistatin like 5,ENST00000306100,chr4,protein_coding
+ENSG00000110328,GALNT18,polypeptide N-acetylgalactosaminyltransferase 18,ENST00000227756,chr11,protein_coding
+ENSG00000107485,GATA3,GATA binding protein 3,ENST00000346208,chr10,protein_coding
+ENSG00000119125,GDA,guanine deaminase,ENST00000436438,chr9,protein_coding
+ENSG00000168546,GFRA2,GDNF family receptor alpha 2,ENST00000518077,chr8,protein_coding
+ENSG00000112164,GLP1R,glucagon like peptide 1 receptor,ENST00000373256,chr6,protein_coding
+ENSG00000145451,GLRA3,glycine receptor alpha 3,ENST00000274093,chr4,protein_coding
+ENSG00000076716,GPC4,glypican 4,ENST00000370828,chrX,protein_coding
+ENSG00000179399,GPC5,glypican 5,ENST00000377067,chr13,protein_coding
+ENSG00000183098,GPC6,glypican 6,ENST00000377047,chr13,protein_coding
+ENSG00000115290,GRB14,growth factor receptor bound protein 14,ENST00000263915,chr2,protein_coding
+ENSG00000171189,GRIK1,glutamate ionotropic receptor kainate type subunit 1,ENST00000389125,chr21,protein_coding
+ENSG00000163873,GRIK3,glutamate ionotropic receptor kainate type subunit 3,ENST00000373091,chr1,protein_coding
+ENSG00000152822,GRM1,glutamate metabotropic receptor 1,ENST00000282753,chr6,protein_coding
+ENSG00000144366,GULP1,GULP PTB domain containing engulfment adaptor 1,ENST00000359135,chr2,protein_coding
+ENSG00000145681,HAPLN1,hyaluronan and proteoglycan link protein 1,ENST00000274341,chr5,protein_coding
+ENSG00000173706,HEG1,heart development protein with EGF like domains 1,ENST00000311127,chr3,protein_coding
+ENSG00000172987,HPSE2,heparanase 2 (inactive),ENST00000404542,chr10,protein_coding
+ENSG00000196639,HRH1,histamine receptor H1,ENST00000431010,chr3,protein_coding
+ENSG00000122254,HS3ST2,heparan sulfate-glucosamine 3-sulfotransferase 2,ENST00000261374,chr16,protein_coding
+ENSG00000182601,HS3ST4,heparan sulfate-glucosamine 3-sulfotransferase 4,ENST00000331351,chr16,protein_coding
+ENSG00000142149,HUNK,hormonally up-regulated Neu-associated kinase,ENST00000270112,chr21,protein_coding
+ENSG00000211895,IGHA1,immunoglobulin heavy constant alpha 1,ENST00000390547,chr14,IG_C_gene
+ENSG00000115594,IL1R1,interleukin 1 receptor type 1,ENST00000410023,chr2,protein_coding
+ENSG00000189108,IL1RAPL2,interleukin 1 receptor accessory protein like 2,ENST00000372582,chrX,protein_coding
+ENSG00000090376,IRAK3,interleukin 1 receptor associated kinase 3,ENST00000261233,chr12,protein_coding
+ENSG00000016082,ISL1,ISL LIM homeobox 1,ENST00000230658,chr5,protein_coding
+ENSG00000077943,ITGA8,integrin subunit alpha 8,ENST00000378076,chr10,protein_coding
+ENSG00000132854,KANK4,KN motif and ankyrin repeat domains 4,ENST00000371153,chr1,protein_coding
+ENSG00000166006,KCNC2,potassium voltage-gated channel subfamily C member 2,ENST00000549446,chr12,protein_coding
+ENSG00000182132,KCNIP1,potassium voltage-gated channel interacting protein 1,ENST00000616807,chr5,protein_coding
+ENSG00000152315,KCNK13,potassium two pore domain channel subfamily K member 13,ENST00000282146,chr14,protein_coding
+ENSG00000170745,KCNS3,potassium voltage-gated channel modifier subfamily S member 3,ENST00000304101,chr2,protein_coding
+ENSG00000162687,KCNT2,potassium sodium-activated channel subfamily T member 2,ENST00000498426,chr1,protein_coding
+ENSG00000178695,KCTD12,potassium channel tetramerization domain containing 12,ENST00000377474,chr13,protein_coding
+ENSG00000118922,KLF12,Kruppel like factor 12,ENST00000377669,chr13,protein_coding
+ENSG00000102554,KLF5,Kruppel like factor 5,ENST00000539231,chr13,protein_coding
+ENSG00000117009,KMO,kynurenine 3-monooxygenase,ENST00000366559,chr1,protein_coding
+ENSG00000154655,L3MBTL4,L3MBTL histone methyl-lysine binding protein 4,ENST00000317931,chr18,protein_coding
+ENSG00000053747,LAMA3,laminin subunit alpha 3,ENST00000588770,chr18,protein_coding
+ENSG00000125869,LAMP5,lysosomal associated membrane protein family member 5,ENST00000246070,chr20,protein_coding
+ENSG00000138795,LEF1,lymphoid enhancer binding factor 1,ENST00000504426,chr4,protein_coding
+ENSG00000153012,LGI2,leucine rich repeat LGI family member 2,ENST00000382114,chr4,protein_coding
+ENSG00000183722,LHFPL6,LHFPL tetraspan subfamily member 6,ENST00000379589,chr13,protein_coding
+ENSG00000273706,LHX1,LIM homeobox 1,ENST00000614239,chr17,protein_coding
+ENSG00000106852,LHX6,LIM homeobox 6,ENST00000373755,chr9,protein_coding
+ENSG00000257585,LINC00609,long intergenic non-protein coding RNA 609,ENST00000546508,chr14,lncRNA
+ENSG00000253877,LINC01608,long intergenic non-protein coding RNA 1608,ENST00000523557,chr8,lncRNA
+ENSG00000286021,LINC02822,long intergenic non-protein coding RNA 2822,ENST00000658113,chr12,lncRNA
+ENSG00000174482,LINGO2,leucine rich repeat and Ig domain containing 2,ENST00000379992,chr9,protein_coding
+ENSG00000162761,LMX1A,LIM homeobox transcription factor 1 alpha,ENST00000294816,chr1,protein_coding
+ENSG00000167210,LOXHD1,lipoxygenase homology domains 1,ENST00000398686,chr18,protein_coding
+ENSG00000175445,LPL,lipoprotein lipase,ENST00000524029,chr8,protein_coding
+ENSG00000081479,LRP2,LDL receptor related protein 2,ENST00000443831,chr2,protein_coding
+ENSG00000150551,LYPD1,LY6/PLAUR domain containing 1,ENST00000397463,chr2,protein_coding
+ENSG00000150556,LYPD6B,LY6/PLAUR domain containing 6B,ENST00000280115,chr2,protein_coding
+ENSG00000184384,MAML2,mastermind like transcriptional coactivator 2,ENST00000524717,chr11,protein_coding
+ENSG00000112893,MAN2A1,mannosidase alpha class 2A member 1,ENST00000261483,chr5,protein_coding
+ENSG00000175130,MARCKSL1,MARCKS like 1,ENST00000329421,chr1,protein_coding
+ENSG00000248309,MEF2C-AS1,MEF2C antisense RNA 1,ENST00000514794,chr5,lncRNA
+ENSG00000143995,MEIS1,Meis homeobox 1,ENST00000495021,chr2,protein_coding
+ENSG00000134138,MEIS2,Meis homeobox 2,ENST00000397624,chr15,protein_coding
+ENSG00000105419,MEIS3,Meis homeobox 3,ENST00000558555,chr19,protein_coding
+ENSG00000182050,MGAT4C,MGAT4 family member C,ENST00000552808,chr12,protein_coding
+ENSG00000224592,MIR3659HG,MIR3659 host gene,ENST00000428151,chr1,lncRNA
+ENSG00000204655,MOG,myelin oligodendrocyte glycoprotein,ENST00000376917,chr6,protein_coding
+ENSG00000079931,MOXD1,monooxygenase DBH like 1,ENST00000367963,chr6,protein_coding
+ENSG00000107186,MPDZ,multiple PDZ domain crumbs cell polarity complex component,ENST00000545857,chr9,protein_coding
+ENSG00000186732,MPPED1,metallophosphoesterase domain containing 1,ENST00000417669,chr22,protein_coding
+ENSG00000156738,MS4A1,membrane spanning 4-domains A1,ENST00000532073,chr11,protein_coding
+ENSG00000169715,MT1E,metallothionein 1E,ENST00000330439,chr16,protein_coding
+ENSG00000187193,MT1X,metallothionein 1X,ENST00000562939,chr16,protein_coding
+ENSG00000101335,MYL9,myosin light chain 9,ENST00000346786,chr20,protein_coding
+ENSG00000148411,NACC2,NACC family member 2,ENST00000371753,chr9,protein_coding
+ENSG00000138653,NDST4,N-deacetylase and N-sulfotransferase 4,ENST00000264363,chr4,protein_coding
+ENSG00000104722,NEFM,neurofilament medium,ENST00000433454,chr8,protein_coding
+ENSG00000197168,NEK5,NIMA related kinase 5,ENST00000355568,chr13,protein_coding
+ENSG00000164600,NEUROD6,neuronal differentiation 6,ENST00000297142,chr7,protein_coding
+ENSG00000147862,NFIB,nuclear factor I B,ENST00000543693,chr9,protein_coding
+ENSG00000185942,NKAIN3,sodium/potassium transporting ATPase interacting 3,ENST00000623646,chr8,protein_coding
+ENSG00000166741,NNMT,nicotinamide N-methyltransferase,ENST00000541754,chr11,protein_coding
+ENSG00000134250,NOTCH2,notch receptor 2,ENST00000256646,chr1,protein_coding
+ENSG00000130751,NPAS1,neuronal PAS domain protein 1,ENST00000439365,chr19,protein_coding
+ENSG00000056291,NPFFR2,neuropeptide FF receptor 2,ENST00000506359,chr4,protein_coding
+ENSG00000168743,NPNT,nephronectin,ENST00000504787,chr4,protein_coding
+ENSG00000113389,NPR3,natriuretic peptide receptor 3,ENST00000326958,chr5,protein_coding
+ENSG00000122585,NPY,neuropeptide Y,ENST00000242152,chr7,protein_coding
+ENSG00000112333,NR2E1,nuclear receptor subfamily 2 group E member 1,ENST00000368986,chr6,protein_coding
+ENSG00000247809,NR2F2-AS1,NR2F2 antisense RNA 1,ENST00000618776,chr15,lncRNA
+ENSG00000185737,NRG3,neuregulin 3,ENST00000545131,chr10,protein_coding
+ENSG00000118257,NRP2,neuropilin 2,ENST00000360409,chr2,protein_coding
+ENSG00000162631,NTNG1,netrin G1,ENST00000370068,chr1,protein_coding
+ENSG00000133636,NTS,neurotensin,ENST00000256010,chr12,protein_coding
+ENSG00000184232,OAF,out at first homolog,ENST00000328965,chr11,protein_coding
+ENSG00000169856,ONECUT1,one cut homeobox 1,ENST00000561401,chr15,protein_coding
+ENSG00000054277,OPN3,opsin 3,ENST00000366554,chr1,protein_coding
+ENSG00000070882,OSBPL3,oxysterol binding protein like 3,ENST00000313367,chr7,protein_coding
+ENSG00000165588,OTX2,orthodenticle homeobox 2,ENST00000339475,chr14,protein_coding
+ENSG00000248550,OTX2-AS1,OTX2 antisense RNA 1 (head to head),ENST00000534909,chr14,lncRNA
+ENSG00000099260,PALMD,palmdelphin,ENST00000263174,chr1,protein_coding
+ENSG00000125618,PAX8,paired box 8,ENST00000348715,chr2,protein_coding
+ENSG00000102290,PCDH11X,protocadherin 11 X-linked,ENST00000373094,chrX,protein_coding
+ENSG00000169851,PCDH7,protocadherin 7,ENST00000511884,chr4,protein_coding
+ENSG00000102109,PCSK1N,proprotein convertase subtilisin/kexin type 1 inhibitor,ENST00000218230,chrX,protein_coding
+ENSG00000112541,PDE10A,phosphodiesterase 10A,ENST00000366882,chr6,protein_coding
+ENSG00000115252,PDE1A,phosphodiesterase 1A,ENST00000435564,chr2,protein_coding
+ENSG00000154678,PDE1C,phosphodiesterase 1C,ENST00000396184,chr7,protein_coding
+ENSG00000172572,PDE3A,phosphodiesterase 3A,ENST00000359062,chr12,protein_coding
+ENSG00000170962,PDGFD,platelet derived growth factor D,ENST00000393158,chr11,protein_coding
+ENSG00000134853,PDGFRA,platelet derived growth factor receptor alpha,ENST00000257290,chr4,protein_coding
+ENSG00000165966,PDZRN4,PDZ domain containing ring finger 4,ENST00000539469,chr12,protein_coding
+ENSG00000261371,PECAM1,platelet and endothelial cell adhesion molecule 1,ENST00000563924,chr17,protein_coding
+ENSG00000153823,PID1,phosphotyrosine interaction domain containing 1,ENST00000392055,chr2,protein_coding
+ENSG00000164093,PITX2,paired like homeodomain 2,ENST00000511837,chr4,protein_coding
+ENSG00000135549,PKIB,cAMP-dependent protein kinase inhibitor beta,ENST00000354275,chr6,protein_coding
+ENSG00000114805,PLCH1,phospholipase C eta 1,ENST00000334686,chr3,protein_coding
+ENSG00000180287,PLD5,phospholipase D family member 5,ENST00000536534,chr1,protein_coding
+ENSG00000131771,PPP1R1B,protein phosphatase 1 regulatory inhibitor subunit 1B,ENST00000394265,chr17,protein_coding
+ENSG00000150722,PPP1R1C,protein phosphatase 1 regulatory inhibitor subunit 1C,ENST00000494189,chr2,protein_coding
+ENSG00000046889,PREX2,"phosphatidylinositol-3,4,5-trisphosphate dependent Rac exchange factor 2",ENST00000288368,chr8,protein_coding
+ENSG00000154229,PRKCA,protein kinase C alpha,ENST00000413366,chr17,protein_coding
+ENSG00000185532,PRKG1,protein kinase cGMP-dependent 1,ENST00000401604,chr10,protein_coding
+ENSG00000117707,PROX1,prospero homeobox 1,ENST00000261454,chr1,protein_coding
+ENSG00000164099,PRSS12,serine protease 12,ENST00000296498,chr4,protein_coding
+ENSG00000233067,PTCHD1-AS,PTCHD1 antisense RNA (head to head),ENST00000669979,chrX,lncRNA
+ENSG00000244694,PTCHD4,patched domain containing 4,ENST00000398738,chr6,protein_coding
+ENSG00000144407,PTH2R,parathyroid hormone 2 receptor,ENST00000272847,chr2,protein_coding
+ENSG00000070159,PTPN3,protein tyrosine phosphatase non-receptor type 3,ENST00000447271,chr9,protein_coding
+ENSG00000152894,PTPRK,protein tyrosine phosphatase receptor type K,ENST00000368226,chr6,protein_coding
+ENSG00000139304,PTPRQ,protein tyrosine phosphatase receptor type Q,ENST00000616559,chr12,protein_coding
+ENSG00000060656,PTPRU,protein tyrosine phosphatase receptor type U,ENST00000428026,chr1,protein_coding
+ENSG00000106278,PTPRZ1,protein tyrosine phosphatase receptor type Z1,ENST00000393386,chr7,protein_coding
+ENSG00000172794,RAB37,"RAB37, member RAS oncogene family",ENST00000402449,chr17,protein_coding
+ENSG00000169213,RAB3B,"RAB3B, member RAS oncogene family",ENST00000371655,chr1,protein_coding
+ENSG00000113319,RASGRF2,Ras protein specific guanine nucleotide releasing factor 2,ENST00000265080,chr5,protein_coding
+ENSG00000136144,RCBTB1,RCC1 and BTB domain containing protein 1,ENST00000258646,chr13,protein_coding
+ENSG00000189056,RELN,reelin,ENST00000429186,chr7,protein_coding
+ENSG00000132554,RGS22,regulator of G protein signaling 22,ENST00000360863,chr8,protein_coding
+ENSG00000117152,RGS4,regulator of G protein signaling 4,ENST00000367909,chr1,protein_coding
+ENSG00000182732,RGS6,regulator of G protein signaling 6,ENST00000402788,chr14,protein_coding
+ENSG00000255794,RMST,rhabdomyosarcoma 2 associated transcript,ENST00000640149,chr12,lncRNA
+ENSG00000137393,RNF144B,ring finger protein 144B,ENST00000259939,chr6,protein_coding
+ENSG00000185483,ROR1,receptor tyrosine kinase like orphan receptor 1,ENST00000545203,chr1,protein_coding
+ENSG00000146374,RSPO3,R-spondin 3,ENST00000356698,chr6,protein_coding
+ENSG00000171509,RXFP1,relaxin family peptide receptor 1,ENST00000307765,chr4,protein_coding
+ENSG00000119042,SATB2,SATB homeobox 2,ENST00000417098,chr2,protein_coding
+ENSG00000006747,SCIN,scinderin,ENST00000519209,chr7,protein_coding
+ENSG00000091490,SEL1L3,SEL1L family member 3,ENST00000264868,chr4,protein_coding
+ENSG00000112902,SEMA5A,semaphorin 5A,ENST00000382496,chr5,protein_coding
+ENSG00000137872,SEMA6D,semaphorin 6D,ENST00000316364,chr15,protein_coding
+ENSG00000180440,SERTM1,serine rich and transmembrane domain containing 1,ENST00000315190,chr13,protein_coding
+ENSG00000104332,SFRP1,secreted frizzled related protein 1,ENST00000379845,chr8,protein_coding
+ENSG00000185053,SGCZ,sarcoglycan zeta,ENST00000382080,chr8,protein_coding
+ENSG00000156463,SH3RF2,SH3 domain containing ring finger 2,ENST00000511217,chr5,protein_coding
+ENSG00000112246,SIM1,SIM bHLH transcription factor 1,ENST00000262901,chr6,protein_coding
+ENSG00000091664,SLC17A6,solute carrier family 17 member 6,ENST00000263160,chr11,protein_coding
+ENSG00000104888,SLC17A7,solute carrier family 17 member 7,ENST00000221485,chr19,protein_coding
+ENSG00000184999,SLC22A10,solute carrier family 22 member 10,ENST00000525620,chr11,protein_coding
+ENSG00000146477,SLC22A3,solute carrier family 22 member 3,ENST00000275300,chr6,protein_coding
+ENSG00000113396,SLC27A6,solute carrier family 27 member 6,ENST00000395266,chr5,protein_coding
+ENSG00000196376,SLC35F1,solute carrier family 35 member F1,ENST00000621341,chr6,protein_coding
+ENSG00000142494,SLC47A1,solute carrier family 47 member 1,ENST00000270570,chr17,protein_coding
+ENSG00000198732,SMOC1,SPARC related modular calcium binding 1,ENST00000381280,chr14,protein_coding
+ENSG00000112562,SMOC2,SPARC related modular calcium binding 2,ENST00000356284,chr6,protein_coding
+ENSG00000156395,SORCS3,sortilin related VPS10 domain containing receptor 3,ENST00000369701,chr10,protein_coding
+ENSG00000181449,SOX2,SRY-box transcription factor 2,ENST00000325404,chr3,protein_coding
+ENSG00000196141,SPATS2L,spermatogenesis associated serine rich 2 like,ENST00000360760,chr2,protein_coding
+ENSG00000144057,ST6GAL2,"ST6 beta-galactoside alpha-2,6-sialyltransferase 2",ENST00000361686,chr2,protein_coding
+ENSG00000152953,STK32B,serine/threonine kinase 32B,ENST00000282908,chr4,protein_coding
+ENSG00000137573,SULF1,sulfatase 1,ENST00000458141,chr8,protein_coding
+ENSG00000196562,SULF2,sulfatase 2,ENST00000484875,chr20,protein_coding
+ENSG00000165124,SVEP1,"sushi, von Willebrand factor type A, EGF and pentraxin domain containing 1",ENST00000374469,chr9,protein_coding
+ENSG00000110975,SYT10,synaptotagmin 10,ENST00000228567,chr12,protein_coding
+ENSG00000006128,TAC1,tachykinin precursor 1,ENST00000319273,chr7,protein_coding
+ENSG00000166863,TAC3,tachykinin 3,ENST00000458521,chr12,protein_coding
+ENSG00000163377,TAFA4,TAFA chemokine like family member 4,ENST00000295569,chr3,protein_coding
+ENSG00000227954,TARID,TCF21 antisense RNA inducing promoter demethylation,ENST00000607033,chr6,lncRNA
+ENSG00000092377,TBL1Y,transducin beta like 1 Y-linked,ENST00000346432,chrY,protein_coding
+ENSG00000176769,TCERG1L,transcription elongation regulator 1 like,ENST00000368642,chr10,protein_coding
+ENSG00000148737,TCF7L2,transcription factor 7 like 2,ENST00000369397,chr10,protein_coding
+ENSG00000135426,TESPA1,"thymocyte expressed, positive selection associated 1",ENST00000524622,chr12,protein_coding
+ENSG00000180176,TH,tyrosine hydroxylase,ENST00000352909,chr11,protein_coding
+ENSG00000095587,TLL2,tolloid like 2,ENST00000357947,chr10,protein_coding
+ENSG00000149488,TMC2,transmembrane channel like 2,ENST00000358864,chr20,protein_coding
+ENSG00000181234,TMEM132C,transmembrane protein 132C,ENST00000435159,chr12,protein_coding
+ENSG00000164484,TMEM200A,transmembrane protein 200A,ENST00000617887,chr6,protein_coding
+ENSG00000048462,TNFRSF17,TNF receptor superfamily member 17,ENST00000053243,chr16,protein_coding
+ENSG00000198846,TOX,thymocyte selection associated high mobility group box,ENST00000361421,chr8,protein_coding
+ENSG00000277734,TRAC,T cell receptor alpha constant,ENST00000611116,chr14,TR_C_gene
+ENSG00000211829,TRDC,T cell receptor delta constant,ENST00000390477,chr14,TR_C_gene
+ENSG00000138741,TRPC3,transient receptor potential cation channel subfamily C member 3,ENST00000379645,chr4,protein_coding
+ENSG00000083067,TRPM3,transient receptor potential cation channel subfamily M member 3,ENST00000377110,chr9,protein_coding
+ENSG00000182463,TSHZ2,teashirt zinc finger homeobox 2,ENST00000626626,chr20,protein_coding
+ENSG00000121297,TSHZ3,teashirt zinc finger homeobox 3,ENST00000240587,chr19,protein_coding
+ENSG00000157570,TSPAN18,tetraspanin 18,ENST00000340160,chr11,protein_coding
+ENSG00000134198,TSPAN2,tetraspanin 2,ENST00000369516,chr1,protein_coding
+ENSG00000250366,TUNAR,TCL1 upstream neural differentiation-associated RNA,ENST00000504119,chr14,protein_coding
+ENSG00000154127,UBASH3B,ubiquitin associated and SH3 domain containing B,ENST00000284273,chr11,protein_coding
+ENSG00000038427,VCAN,versican,ENST00000342785,chr5,protein_coding
+ENSG00000146469,VIP,vasoactive intestinal peptide,ENST00000367244,chr6,protein_coding
+ENSG00000116729,WLS,Wnt ligand secretion mediator,ENST00000262348,chr1,protein_coding
+ENSG00000241743,XACT,X active specific transcript,ENST00000468762,chrX,lncRNA
+ENSG00000229807,XIST,X inactive specific transcript,ENST00000421322,chrX,lncRNA
+ENSG00000169946,ZFPM2,"zinc finger protein, FOG family member 2",ENST00000407775,chr8,protein_coding
+ENSG00000151789,ZNF385D,zinc finger protein 385D,ENST00000281523,chr3,protein_coding

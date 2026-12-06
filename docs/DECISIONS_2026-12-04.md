@@ -377,3 +377,56 @@ focused. It is a 139-gene TCR/BCR add-on that reaches **4 of 7,392** GO:BP sets,
 variable-region genes (TRBV*, IGHV*) are barely annotated in GO. With 7,388 zeros and four small
 values the Gini is degenerate, not informative. `30_pathway_coverage.py` now requires a panel to
 cover at least 25 sets before a focus residual is reported.
+
+---
+
+## 6 Dec — panel expansion continued: Allen Brain Cell Atlas consortium panels
+
+Option 4 from the census — panels designed by labs and consortia rather than sold by a vendor.
+The Allen Brain Cell Atlas S3 bucket is reachable from the workspace and publishes a `gene.csv`
+for each spatial dataset.
+
+| id | panel | targets | mapped | species |
+| --- | --- | --- | --- | --- |
+| `ABC_ZHUANG_MERFISH_1` | Zhuang-ABCA-1 mouse brain MERFISH | 1,122 | 1,087 (97%) | Mouse |
+| `ABC_MERFISH_MOUSE_WB` | ABC mouse whole-brain MERFISH | 550 | 488 (89%) | Mouse |
+| `ABC_XENIUM_SEAAD_CAH` | SEA-AD human caudate Xenium | 464 | 464 (100%) | Human |
+| `ABC_MERSCOPE_MACAQUE_BG` | HMBA macaque basal ganglia MERSCOPE | 300 | 299 (100%) | Macaque |
+| `ABC_XENIUM_MARMOSET_BG` | HMBA marmoset basal ganglia Xenium | 300 | 297 (99%) | Marmoset |
+| `ABC_XENIUM_MARMOSET_SUBCTX` | HMBA marmoset subcortex Xenium | 300 | 297 (99%) | Marmoset |
+| `ABC_MERSCOPE_HUMAN_BG` | HMBA human basal ganglia MERSCOPE | 299 | 299 (100%) | Human |
+
+**31 targeted spatial RNA panels**, and the species axis goes from three to five — macaque and
+marmoset are new.
+
+Three things recorded alongside them, because they limit what the panels can be used for:
+
+1. **Every one is a brain panel.** They are useful as out-of-tissue contrast, which is what the
+   tissue-effect analysis needs, but they cannot speak to gut content. A low interface score for a
+   basal-ganglia panel is not a design criticism — it has no reason to carry mucins.
+2. **Macaque and marmoset symbols are passed through, not orthology-mapped.** `common.to_human`
+   handles human and mouse only. Primate orthologs are largely 1:1 with human HGNC symbols, so
+   passthrough beats dropping the panels, but it is not real orthology. Flagged
+   `symbol_mapping: passthrough` in `panel_meta.csv`.
+3. **One file was transcript-level.** `ABC_XENIUM_MARMOSET_BG` has 541 rows for ~300 genes, the
+   extra rows carrying no `molecular_type`. Counting rows as targets gave that panel a 55%
+   "mapping rate" that was a wrong denominator rather than a mapping failure. Rows without a
+   `molecular_type` are now dropped; it maps at 99%.
+
+### Interface coverage across all 31
+
+Unchanged at the top, and the new panels land exactly where they should:
+
+| Panel | genes | interface genes | % of budget |
+| --- | --- | --- | --- |
+| **Foli-seq hPS2** | 543 | 42 | **7.73** |
+| **Foli-seq mPS3** | 535 | 29 | **5.42** |
+| CosMx Mouse UCC | 985 | 29 | 2.94 |
+| Xenium Human Colon | 322 | 9 | 2.80 |
+| ... | | | |
+| Zhuang mouse brain MERFISH | 1,087 | 3 | 0.28 |
+| ABC mouse whole-brain MERFISH | 488 | 1 | 0.20 |
+| MERSCOPE Brain | 128 | 0 | 0.00 |
+
+First and second of thirty-one. The brain panels at the bottom are a sanity check, not a finding.
+53 of 154 interface genes remain on no targeted panel.

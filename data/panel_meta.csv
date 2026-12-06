@@ -1,37 +1,44 @@
-panel_id,platform,panel_name,species,modality,technology,n_targets,n_human_mapped,mapping_rate,note,assay_type
-AMPLI_COMP_V3,Illumina AmpliSeq,AmpliSeq Comprehensive Panel v3 (DNA),Human,DNA,Bulk targeted sequencing,161,161,1.0,DNA (mutation/CNV) panel - not an expression panel,sequencing panel
-AMPLI_H_TX,Illumina AmpliSeq,AmpliSeq Transcriptome Human Gene Expression,Human,RNA,Bulk targeted sequencing,20800,19786,0.953,,sequencing panel
-COSMX_H6K,NanoString CosMx,CosMx Human 6K Discovery,Human,RNA,"Imaging, in situ",6415,6338,0.988,,spatial
-COSMX_HIO,NanoString CosMx,CosMx Human Immuno-Oncology add-on (100),Human,RNA,"Imaging, in situ",105,104,0.99,,spatial
-COSMX_HUCC,NanoString CosMx,CosMx Human Universal Cell Characterization (1K),Human,RNA,"Imaging, in situ",1117,1108,0.992,,spatial
-COSMX_H_WTX,NanoString CosMx,CosMx Human Whole Transcriptome (WTx),Human,RNA,"Imaging, in situ",18692,18692,1.0,"whole transcriptome; used as the ceiling, not a competitor",spatial
-COSMX_MNEURO,NanoString CosMx,CosMx Mouse Neuroscience (1K),Mouse,RNA,"Imaging, in situ",1027,1001,0.986,,spatial
-COSMX_MNEURO_PROT,NanoString CosMx,CosMx Mouse Neuroscience Protein panel,Mouse,Protein,"Imaging, in situ",57,54,1.0,protein targets mapped to their genes,spatial
-COSMX_MUCC,NanoString CosMx,CosMx Mouse Universal Cell Characterization (1K),Mouse,RNA,"Imaging, in situ",1011,985,0.997,,spatial
-COSMX_M_WTX,NanoString CosMx,CosMx Mouse Whole Transcriptome (WTx),Mouse,RNA,"Imaging, in situ",17491,17491,1.0,"whole transcriptome; used as the ceiling, not a competitor",spatial
-FOLI_hPS2,Foli-seq (Wang Lab),Foli-seq FOLI_hPS2,Human,RNA,Fecal exfoliome targeted multiplex PCR,543,543,1.0,"Foli-seq human panel, Huang et al. 2025 Table S8",spatial
-FOLI_mPS3,Foli-seq (Wang Lab),Foli-seq FOLI_mPS3,Mouse,RNA,Fecal exfoliome targeted multiplex PCR,582,535,0.985,"Foli-seq mouse panel, Huang et al. 2025 Table S2 (ERCC spike-ins removed)",spatial
-GEOMX_DOG_CCA,NanoString GeoMx,GeoMx Canine Cancer Atlas,Dog,RNA,ROI profiling (DSP),1980,1944,0.987,,spatial
-GEOMX_H_CTA,NanoString GeoMx,GeoMx Cancer Transcriptome Atlas,Human,RNA,ROI profiling (DSP),1907,1890,0.991,,spatial
-GEOMX_H_WTA,NanoString GeoMx,GeoMx Human Whole Transcriptome Atlas,Human,RNA,ROI profiling (DSP),19505,19392,0.994,,spatial
-GEOMX_M_WTA,NanoString GeoMx,GeoMx Mouse Whole Transcriptome Atlas v2,Mouse,RNA,ROI profiling (DSP),22151,17551,0.877,,spatial
-GEOMX_TCR,NanoString GeoMx,GeoMx TCR Profiling Add-On (146),Human,RNA,"Imaging, in situ",155,139,0.897,brukerspatialbiology.com gene list,spatial
-IDT_XGEN_PANCANCER,IDT xGen,xGen Pan-Cancer hybridization panel (DNA),Human,DNA,Bulk targeted sequencing,127,126,0.992,DNA (mutation/CNV) panel - not an expression panel,sequencing panel
-MER_H_IO,Vizgen MERSCOPE,MERSCOPE 815 Immuno-Oncology (Human),Human,RNA,"Imaging, in situ (MERFISH)",0,0,,vendor gene-list file shipped empty; NOT in gene_by_panel.csv,unavailable
-MER_M_BRAINTRAIN,Vizgen MERSCOPE,MERSCOPE Mouse Brain Training (128),Mouse,RNA,"Imaging, in situ (MERFISH)",128,128,1.0,,spatial
-MER_M_PAN,Vizgen MERSCOPE,MERSCOPE 815 Pan-Mouse,Mouse,RNA,"Imaging, in situ (MERFISH)",815,805,0.999,,spatial
-MER_M_PANNEURO,Vizgen MERSCOPE,MERSCOPE 815 Mouse PanNeuro,Mouse,RNA,"Imaging, in situ (MERFISH)",815,812,0.998,,spatial
-NCOUNTER_H_CVD,NanoString nCounter,nCounter CVD Pathophysiology (790),Human,RNA,Bulk multiplexed (nCounter),802,797,0.994,brukerspatialbiology.com gene list,bulk multiplexed
-NCOUNTER_M_AD,NanoString nCounter,nCounter Mouse AD Consortium (~770),Mouse,RNA,Bulk multiplexed (nCounter),773,769,0.995,brukerspatialbiology.com gene list,bulk multiplexed
-NCOUNTER_M_CVD,NanoString nCounter,nCounter Mouse CVD Pathophysiology (790),Mouse,RNA,Bulk multiplexed (nCounter),802,786,0.98,brukerspatialbiology.com gene list,bulk multiplexed
-XEN_H5K,10x Xenium,Xenium Prime 5K Pan-Tissue & Pathways (Human),Human,RNA,"Imaging, in situ",5001,5000,1.0,,spatial
-XEN_H_BRAIN,10x Xenium,Xenium Human Brain (266),Human,RNA,"Imaging, in situ",266,266,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial
-XEN_H_BREAST,10x Xenium,Xenium Human Breast (280),Human,RNA,"Imaging, in situ",280,279,0.996,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial
-XEN_H_COLON,10x Xenium,Xenium Human Colon (322),Human,RNA,"Imaging, in situ",322,322,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial
-XEN_H_IO,10x Xenium,Xenium Human Immuno-Oncology (380),Human,RNA,"Imaging, in situ",380,380,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial
-XEN_H_LUNG,10x Xenium,Xenium Human Lung (289),Human,RNA,"Imaging, in situ",289,289,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial
-XEN_H_MULTI,10x Xenium,Xenium Human Multi-Tissue and Cancer (377),Human,RNA,"Imaging, in situ",377,377,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial
-XEN_H_SKIN,10x Xenium,Xenium Human Skin (260),Human,RNA,"Imaging, in situ",260,260,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial
-XEN_M5K,10x Xenium,Xenium Prime 5K Pan-Tissue & Pathways (Mouse),Mouse,RNA,"Imaging, in situ",5006,4949,0.997,,spatial
-XEN_M_BRAIN,10x Xenium,Xenium Mouse Brain (247),Mouse,RNA,"Imaging, in situ",247,246,0.996,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial
-XEN_M_MULTI,10x Xenium,Xenium Mouse Tissue Atlassing (379),Mouse,RNA,"Imaging, in situ",379,368,0.971,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial
+panel_id,platform,panel_name,species,modality,technology,n_targets,n_human_mapped,mapping_rate,note,assay_type,symbol_mapping
+ABC_MERFISH_MOUSE_WB,MERFISH,ABC mouse whole-brain MERFISH (550),Mouse,RNA,"Imaging, in situ",550,488,0.887,Allen Brain Cell Atlas; BRAIN tissue only; consortium panel,spatial,mouse
+ABC_MERSCOPE_HUMAN_BG,Vizgen MERSCOPE,HMBA human basal ganglia MERSCOPE (314),Human,RNA,"Imaging, in situ",299,299,1.0,Allen Brain Cell Atlas; BRAIN tissue only; consortium panel,spatial,human
+ABC_MERSCOPE_MACAQUE_BG,Vizgen MERSCOPE,HMBA macaque basal ganglia MERSCOPE (315),Macaque,RNA,"Imaging, in situ",300,299,0.997,"Allen Brain Cell Atlas; BRAIN tissue only; primate symbols passed through, not orthology-mapped",spatial,passthrough
+ABC_XENIUM_MARMOSET_BG,10x Xenium,HMBA marmoset basal ganglia Xenium (300),Marmoset,RNA,"Imaging, in situ",300,297,0.99,"Allen Brain Cell Atlas; BRAIN tissue only; primate symbols passed through, not orthology-mapped",spatial,passthrough
+ABC_XENIUM_MARMOSET_SUBCTX,10x Xenium,HMBA marmoset subcortex Xenium (300),Marmoset,RNA,"Imaging, in situ",300,297,0.99,"Allen Brain Cell Atlas; BRAIN tissue only; primate symbols passed through, not orthology-mapped",spatial,passthrough
+ABC_XENIUM_SEAAD_CAH,10x Xenium,SEA-AD human caudate Xenium (464),Human,RNA,"Imaging, in situ",464,464,1.0,Allen Brain Cell Atlas; BRAIN tissue only; consortium panel,spatial,human
+ABC_ZHUANG_MERFISH_1,MERFISH,Zhuang-ABCA-1 mouse brain MERFISH (1122),Mouse,RNA,"Imaging, in situ",1122,1087,0.969,Allen Brain Cell Atlas; BRAIN tissue only; consortium panel,spatial,mouse
+AMPLI_COMP_V3,Illumina AmpliSeq,AmpliSeq Comprehensive Panel v3 (DNA),Human,DNA,Bulk targeted sequencing,161,161,1.0,DNA (mutation/CNV) panel - not an expression panel,sequencing panel,human
+AMPLI_H_TX,Illumina AmpliSeq,AmpliSeq Transcriptome Human Gene Expression,Human,RNA,Bulk targeted sequencing,20800,19786,0.953,,sequencing panel,human
+COSMX_H6K,NanoString CosMx,CosMx Human 6K Discovery,Human,RNA,"Imaging, in situ",6415,6338,0.988,,spatial,human
+COSMX_HIO,NanoString CosMx,CosMx Human Immuno-Oncology add-on (100),Human,RNA,"Imaging, in situ",105,104,0.99,,spatial,human
+COSMX_HUCC,NanoString CosMx,CosMx Human Universal Cell Characterization (1K),Human,RNA,"Imaging, in situ",1117,1108,0.992,,spatial,human
+COSMX_H_WTX,NanoString CosMx,CosMx Human Whole Transcriptome (WTx),Human,RNA,"Imaging, in situ",18692,18692,1.0,"whole transcriptome; used as the ceiling, not a competitor",spatial,human
+COSMX_MNEURO,NanoString CosMx,CosMx Mouse Neuroscience (1K),Mouse,RNA,"Imaging, in situ",1027,1001,0.986,,spatial,mouse
+COSMX_MNEURO_PROT,NanoString CosMx,CosMx Mouse Neuroscience Protein panel,Mouse,Protein,"Imaging, in situ",57,54,1.0,protein targets mapped to their genes,spatial,mouse
+COSMX_MUCC,NanoString CosMx,CosMx Mouse Universal Cell Characterization (1K),Mouse,RNA,"Imaging, in situ",1011,985,0.997,,spatial,mouse
+COSMX_M_WTX,NanoString CosMx,CosMx Mouse Whole Transcriptome (WTx),Mouse,RNA,"Imaging, in situ",17491,17491,1.0,"whole transcriptome; used as the ceiling, not a competitor",spatial,mouse
+FOLI_hPS2,Foli-seq (Wang Lab),Foli-seq FOLI_hPS2,Human,RNA,Fecal exfoliome targeted multiplex PCR,543,543,1.0,"Foli-seq human panel, Huang et al. 2025 Table S8",spatial,human
+FOLI_mPS3,Foli-seq (Wang Lab),Foli-seq FOLI_mPS3,Mouse,RNA,Fecal exfoliome targeted multiplex PCR,582,535,0.985,"Foli-seq mouse panel, Huang et al. 2025 Table S2 (ERCC spike-ins removed)",spatial,mouse
+GEOMX_DOG_CCA,NanoString GeoMx,GeoMx Canine Cancer Atlas,Dog,RNA,ROI profiling (DSP),1980,1944,0.987,,spatial,mouse
+GEOMX_H_CTA,NanoString GeoMx,GeoMx Cancer Transcriptome Atlas,Human,RNA,ROI profiling (DSP),1907,1890,0.991,,spatial,human
+GEOMX_H_WTA,NanoString GeoMx,GeoMx Human Whole Transcriptome Atlas,Human,RNA,ROI profiling (DSP),19505,19392,0.994,,spatial,human
+GEOMX_M_WTA,NanoString GeoMx,GeoMx Mouse Whole Transcriptome Atlas v2,Mouse,RNA,ROI profiling (DSP),22151,17551,0.877,,spatial,mouse
+GEOMX_TCR,NanoString GeoMx,GeoMx TCR Profiling Add-On (146),Human,RNA,"Imaging, in situ",155,139,0.897,brukerspatialbiology.com gene list,spatial,human
+IDT_XGEN_PANCANCER,IDT xGen,xGen Pan-Cancer hybridization panel (DNA),Human,DNA,Bulk targeted sequencing,127,126,0.992,DNA (mutation/CNV) panel - not an expression panel,sequencing panel,human
+MER_H_IO,Vizgen MERSCOPE,MERSCOPE 815 Immuno-Oncology (Human),Human,RNA,"Imaging, in situ (MERFISH)",0,0,,vendor gene-list file shipped empty; NOT in gene_by_panel.csv,unavailable,human
+MER_M_BRAINTRAIN,Vizgen MERSCOPE,MERSCOPE Mouse Brain Training (128),Mouse,RNA,"Imaging, in situ (MERFISH)",128,128,1.0,,spatial,mouse
+MER_M_PAN,Vizgen MERSCOPE,MERSCOPE 815 Pan-Mouse,Mouse,RNA,"Imaging, in situ (MERFISH)",815,805,0.999,,spatial,mouse
+MER_M_PANNEURO,Vizgen MERSCOPE,MERSCOPE 815 Mouse PanNeuro,Mouse,RNA,"Imaging, in situ (MERFISH)",815,812,0.998,,spatial,mouse
+NCOUNTER_H_CVD,NanoString nCounter,nCounter CVD Pathophysiology (790),Human,RNA,Bulk multiplexed (nCounter),802,797,0.994,brukerspatialbiology.com gene list,bulk multiplexed,human
+NCOUNTER_M_AD,NanoString nCounter,nCounter Mouse AD Consortium (~770),Mouse,RNA,Bulk multiplexed (nCounter),773,769,0.995,brukerspatialbiology.com gene list,bulk multiplexed,mouse
+NCOUNTER_M_CVD,NanoString nCounter,nCounter Mouse CVD Pathophysiology (790),Mouse,RNA,Bulk multiplexed (nCounter),802,786,0.98,brukerspatialbiology.com gene list,bulk multiplexed,mouse
+XEN_H5K,10x Xenium,Xenium Prime 5K Pan-Tissue & Pathways (Human),Human,RNA,"Imaging, in situ",5001,5000,1.0,,spatial,human
+XEN_H_BRAIN,10x Xenium,Xenium Human Brain (266),Human,RNA,"Imaging, in situ",266,266,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial,human
+XEN_H_BREAST,10x Xenium,Xenium Human Breast (280),Human,RNA,"Imaging, in situ",280,279,0.996,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial,human
+XEN_H_COLON,10x Xenium,Xenium Human Colon (322),Human,RNA,"Imaging, in situ",322,322,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial,human
+XEN_H_IO,10x Xenium,Xenium Human Immuno-Oncology (380),Human,RNA,"Imaging, in situ",380,380,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial,human
+XEN_H_LUNG,10x Xenium,Xenium Human Lung (289),Human,RNA,"Imaging, in situ",289,289,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial,human
+XEN_H_MULTI,10x Xenium,Xenium Human Multi-Tissue and Cancer (377),Human,RNA,"Imaging, in situ",377,377,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial,human
+XEN_H_SKIN,10x Xenium,Xenium Human Skin (260),Human,RNA,"Imaging, in situ",260,260,1.0,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial,human
+XEN_M5K,10x Xenium,Xenium Prime 5K Pan-Tissue & Pathways (Mouse),Mouse,RNA,"Imaging, in situ",5006,4949,0.997,,spatial,mouse
+XEN_M_BRAIN,10x Xenium,Xenium Mouse Brain (247),Mouse,RNA,"Imaging, in situ",247,246,0.996,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial,mouse
+XEN_M_MULTI,10x Xenium,Xenium Mouse Tissue Atlassing (379),Mouse,RNA,"Imaging, in situ",379,368,0.971,"Xenium v1 pre-designed panel, cdn.10xgenomics.com",spatial,mouse
