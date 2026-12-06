@@ -296,3 +296,51 @@ So reaching 40-50 means one of:
 the 40-50 figure is about defending against "you missed modern panels", 27 with a documented census
 of what exists answers that better than padding to 45 with bulk assays. If it is about statistical
 power, then option 2 or 4 is needed and the scope change should be explicit.
+
+---
+
+## 6 Dec — one source of truth for which panels are in the comparison
+
+Six scripts each carried their own hardcoded list of panels to exclude, and the lists had drifted.
+`26_ceiling_analysis.py` named only the two CosMx whole-transcriptome panels and omitted the two
+GeoMx WTAs and the AmpliSeq transcriptome, so three whole-transcriptome panels could have been
+ranked as ordinary competitors. They were not — only because those three had never been run through
+the classifier. That was luck, not correctness.
+
+`common.panel_sets()` and `common.targeted_panels()` now derive membership from `panel_meta.csv`:
+
+| set | n | what it is |
+| --- | --- | --- |
+| `targeted_spatial_rna` | **24** | the comparison set |
+| `whole_transcriptome` | 5 | ceilings and denominators |
+| `non_spatial` | 7 | nCounter, AmpliSeq |
+| `non_rna` | 3 | DNA and protein panels |
+
+Centralising it immediately exposed three bookkeeping errors that had been invisible:
+
+1. **`COSMX_H_WTX` and `COSMX_M_WTX` had no metadata rows at all.** `23_add_cosmx_wtx.py` added the
+   matrix columns and never added the meta rows, so every selector reading `panel_meta.csv` was
+   blind to the two panels that define the ceiling. Added.
+2. **`MER_H_IO` had a metadata row but no matrix column** — the vendor's gene-list file shipped
+   empty. The row is kept, because it documents a panel that was sought and could not be obtained,
+   but `assay_type` is now `unavailable` so it cannot be mistaken for an analysed panel.
+3. `modality` and `assay_type` were conflated, as recorded above.
+
+### The interface result across all 24 targeted panels
+
+| Panel | genes | interface genes | % of budget |
+| --- | --- | --- | --- |
+| **Foli-seq hPS2** | 543 | 42 | **7.73** |
+| **Foli-seq mPS3** | 535 | 29 | **5.42** |
+| CosMx Mouse UCC | 985 | 29 | 2.94 |
+| Xenium Human Colon | 322 | 9 | 2.80 |
+| CosMx Human UCC | 1,108 | 28 | 2.53 |
+| Xenium Mouse Atlassing | 368 | 9 | 2.45 |
+
+**The Foli-seq panels rank first and second of twenty-four, at roughly double the next panel.**
+With nine more panels in the comparison than when this was first computed — including the
+dedicated colon panel — the conclusion is unchanged. 53 of 154 interface genes are still carried by
+no targeted panel, including MUC3A, MUC13 and MUC17.
+
+This is the strongest statement in the project that does not depend on a reference, a classifier or
+a normalisation choice: it is gene counting.

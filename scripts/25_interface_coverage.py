@@ -32,16 +32,17 @@ INTERFACE = {
 # Every targeted expression panel in the matrix, rather than a hardcoded list, so panels added
 # later are scored automatically. Whole-transcriptome and DNA panels are excluded: the former is
 # the denominator, the latter are not expression panels.
-_EXCLUDE = {"COSMX_H_WTX", "COSMX_M_WTX", "GEOMX_H_WTA", "GEOMX_M_WTA", "AMPLI_H_TX",
-            "AMPLI_COMP_V3", "IDT_XGEN_PANCANCER"}
-PANELS = None   # filled in main() from gene_by_panel.csv
+PANELS = None   # filled in main() via common.targeted_panels
 CEILING = "COSMX_H_WTX"
 
 
 def main():
     M = pd.read_csv(D + "gene_by_panel.csv", index_col=0)
     global PANELS
-    PANELS = [c for c in M.columns if c not in _EXCLUDE]
+    # Single source of truth: panel_meta.csv, via common.targeted_panels. Six scripts used to keep
+    # their own exclusion lists and they had drifted apart.
+    from common import targeted_panels
+    PANELS = targeted_panels(M.columns)
     assert CEILING in M.columns, f"{CEILING} missing; run 23_add_cosmx_wtx.py first"
     wtx = set(M.index[M[CEILING] == 1])
     cat_genes = {c: sorted(g for g in wtx if f(g)) for c, f in INTERFACE.items()}

@@ -100,3 +100,53 @@ def top_pcs(Xc, k):
     order = _np.argsort(w)[::-1][:k]
     w, U = _np.clip(w[order], 1e-12, None), U[:, order]
     return (Xc.T @ U / _np.sqrt(w)).T  # k x features, rows orthonormal
+
+
+# ---------------------------------------------------------------------------
+# Panel set selection
+#
+# Six scripts each carried their own hardcoded list of panels to exclude, and they had drifted:
+# 26_ceiling_analysis.py listed only the two CosMx whole-transcriptome panels and omitted the two
+# GeoMx WTAs and the AmpliSeq transcriptome, so three whole-transcriptome panels would have been
+# ranked as ordinary competitors. That did not actually happen, only because those three had never
+# been run through the classifier -- it was luck, not correctness.
+#
+# These selectors read panel_meta.csv instead, so adding a panel updates every script at once.
+def panel_sets(meta_path=None):
+    """Return a dict of panel-id sets derived from panel_meta.csv.
+
+    targeted_spatial_rna : the comparison set -- spatial RNA panels that are not whole-transcriptome
+    whole_transcriptome  : the ceilings / denominators
+    non_spatial          : nCounter and other bulk or sequencing panels
+    non_rna              : DNA and protein panels
+    """
+    import pandas as _pd
+    from paths import PROJ as _P
+    m = _pd.read_csv(meta_path or (_P + "data/panel_meta.csv"))
+    name = m.panel_name.fillna("") + " " + m.get("note", _pd.Series("", index=m.index)).fillna("")
+    is_wt = (name.str.contains("whole transcriptome|Whole Transcriptome|WTA|WTx", regex=True)
+             | m.panel_id.str.contains("_WTX$|_WTA$|^AMPLI_H_TX$", regex=True))
+    assay = m.get("assay_type", _pd.Series("spatial", index=m.index)).fillna("spatial")
+    modality = m.get("modality", _pd.Series("RNA", index=m.index)).fillna("RNA")
+    spatial_rna = (assay == "spatial") & (modality == "RNA")
+    return {
+        "targeted_spatial_rna": set(m.panel_id[spatial_rna & ~is_wt]),
+        "whole_transcriptome": set(m.panel_id[is_wt]),
+        "non_spatial": set(m.panel_id[assay != "spatial"]),
+        "non_rna": set(m.panel_id[modality != "RNA"]),
+        "all": set(m.panel_id),
+    }
+
+
+def targeted_panels(matrix_columns, meta_path=None):
+    """Filter a gene_by_panel column list down to the targeted spatial RNA comparison set.
+
+    Falls back to returning the columns unchanged if panel_meta.csv cannot be read, so a script
+    never silently analyses an empty panel list.
+    """
+    try:
+        S = panel_sets(meta_path)
+    except Exception:                                        # noqa: BLE001
+        return list(matrix_columns)
+    keep = [c for c in matrix_columns if c in S["targeted_spatial_rna"]]
+    return keep or list(matrix_columns)

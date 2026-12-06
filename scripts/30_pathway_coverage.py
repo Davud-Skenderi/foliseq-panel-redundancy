@@ -33,15 +33,18 @@ D, O = PROJ + "data/", PROJ + "results/v2/"
 
 # Whole-transcriptome panels are ceilings, not competitors: they cover nearly every set by
 # construction, so they are scored and reported separately rather than ranked against the rest.
-WTX = ["COSMX_H_WTX", "COSMX_M_WTX", "GEOMX_H_WTA", "GEOMX_M_WTA", "AMPLI_H_TX"]
-# DNA mutation panels are not expression panels; panel_meta.csv flags them. Excluded.
-DNA = ["AMPLI_COMP_V3", "IDT_XGEN_PANCANCER"]
+# Panel membership comes from panel_meta.csv through common.panel_sets, not from lists kept here.
 
 
 def main():
+    from common import panel_sets
+    S = panel_sets()
+    WTX = sorted(S["whole_transcriptome"])
     M = pd.read_csv(D + "gene_by_panel.csv", index_col=0)
     gs = pd.read_pickle(D + "genesets.pkl")
-    panels = [c for c in M.columns if c not in DNA]
+    # Keep whole-transcriptome panels in the scoring (they are the reference point) but drop DNA
+    # and protein panels, which are not expression panels at all.
+    panels = [c for c in M.columns if c not in S["non_rna"]]
 
     # Background = genes annotated anywhere in the collections used. A panel gene that MSigDB has
     # never annotated cannot hit any set, so counting it in the denominator would deflate every
