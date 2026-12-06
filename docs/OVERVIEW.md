@@ -1,3 +1,6 @@
+> **Superseded by [`STATUS.md`](STATUS.md)** (6 Dec 2026), which consolidates
+> current findings, confidence levels and open questions. Kept as history.
+
 # Foli-seq panel design: what this project is, and everything in it
 
 This document assumes no prior context. It starts from why the project exists and builds up to what

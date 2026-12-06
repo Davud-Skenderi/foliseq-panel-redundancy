@@ -1,0 +1,198 @@
+# Foli-seq panel redundancy — project status
+
+Current as of 6 December 2026. This is the single consolidated view; the other documents are
+history. `DECISIONS_2026-12-04.md` records the 4 Dec meeting and everything since.
+`METHODS_v3.md` holds the technical detail. `SCRIPT_for_meeting.md` is superseded.
+
+---
+
+## 1. What the project is for
+
+Some spatial transcriptomics instruments photograph individual mRNA molecules inside intact tissue.
+Each gene needs its own probe and its own optical barcode, and the instrument has a fixed number of
+distinguishable barcodes. **Genes left off the panel are never measured and cannot be recovered**,
+which makes panel design one of the few irreversible decisions in genomics.
+
+Foli-seq is the Wang Lab's method for reading cells the gut lining sheds into stool — a gut readout
+without a biopsy. The exfoliome is **epithelium**. If Foli-seq becomes a targeted assay, someone
+picks its gene list, and this project asks what the commercial panels can teach that choice: where
+vendors converge, and what nobody targets.
+
+---
+
+## 2. What exists now
+
+### Panels — 31 targeted spatial RNA, 42 columns total
+
+| Platform | n |
+| --- | --- |
+| 10x Xenium | 14 |
+| NanoString CosMx | 5 |
+| Vizgen MERSCOPE | 5 |
+| NanoString GeoMx | 3 |
+| MERFISH (consortium) | 2 |
+| **Foli-seq (Wang Lab)** | **2** |
+
+Species: Human 16, Mouse 11, Marmoset 2, Dog 1, Macaque 1. Gene universe 21,337 human symbols.
+
+Also held but **excluded by default**: 5 whole-transcriptome panels (the ceilings), 3 nCounter bulk
+panels, 2 DNA mutation panels, 1 protein panel. `common.panel_sets()` is the single source of truth;
+membership comes from `panel_meta.csv`.
+
+### References — 7
+
+| Tag | Tissue | Species | Compartment | Cell types |
+| --- | --- | --- | --- | --- |
+| `MM_SLN` | spleen + lymph node | Mouse | immune | 26 |
+| `HUMAN_IMMUNE` | blood | Human | immune | 37 |
+| `GUT_HEALTHY` | gut, healthy | Human | whole tissue | 72 |
+| `GUT_IBD` | gut, inflamed | Human | whole tissue | 54 |
+| `GUT_CRC` | gut, cancer | Human | whole tissue | 45 |
+| `GUT_HEALTHY_EPI` | gut epithelium | Human | epithelium | 12 |
+| `HABER_GUT` | small intestine | Mouse | epithelium | 15 |
+
+### Metrics
+
+**Reference-free** (gene counting only — nothing can undo these):
+`q1` vendor consensus · `q2a/b` signature coverage · `q11` interface coverage ·
+`q16` GO:BP / Reactome / KEGG / C8 cell-type signatures / Hallmark
+
+**Expression, no annotations** (immune to the annotation-granularity confound):
+`q17` detectability, including by disease state · kNN overlap with the full transcriptome
+
+**Reference-based** (deprioritised 4 Dec, kept for the record):
+`q3` redundancy · `q4` XGBoost identifiability · `q12` ceiling fraction ·
+`q7` cross-reference robustness · `q14` species × compartment · `q9` cell-type-count control
+
+---
+
+## 3. Findings, by how much they can be trusted
+
+### Essentially certain — gene counting, no reference, no model
+
+**Foli-seq spends far more of its budget on host-microbiome interface biology than anything else
+does.** hPS2 7.73% of its 543 genes, mPS3 5.42% of 535 — **first and second of thirty-one**. Next
+best is CosMx Mouse UCC at 2.94%. The dedicated **Xenium Human Colon** panel is at 2.80% and
+carries **zero** tight junction genes and **zero** pattern-recognition receptors.
+
+**53 of 154 interface genes are on no targeted panel at all**, including the brush-border mucins
+MUC3A, MUC13, MUC17.
+
+**hPS2 carries 1 of 34 tight junction genes** (mPS3: 4; Xenium Mouse 5K: 20). This is a gap in
+Foli-seq, not a strength — flag it.
+
+**The two colon panels barely overlap.** hPS2 and Xenium Human Colon share 62 genes; 481 unique to
+hPS2, 260 to the colon panel. 88% disjoint, and the fingerprints say why: the commercial panel's top
+GO terms are T cell differentiation and humoral immune response, Foli-seq's are cytokine-mediated
+signalling and chemotaxis. One resolves **immune cell identity** in colon tissue; the other reads
+**epithelial and cytokine signalling state**.
+
+**Both Foli-seq panels are inflammation panels.** hPS2 covers 72.4% of Hallmark IL6/JAK/STAT3
+(63 of 87 genes, q = 2.5e-81). Top five Hallmark sets for both panels are inflammatory signalling.
+Their worst coverage is metabolic and proliferative: oxidative phosphorylation 1%, MYC targets 1.7%,
+DNA repair 2%.
+
+### Strong — large effects, survive every check applied
+
+**Foli-seq's genes switch on in inflamed gut; the dedicated colon panel's switch off.** Detectability
+across healthy / inflamed / cancerous gut, with the whole-transcriptome shift subtracted as the
+dataset baseline: mPS3 **+6.3**, hPS2 **+5.7**, CosMx 6K +0.4, Xenium 5K 0.0, **Xenium Human Colon
+−3.2** — the worst in the set. Both rise in cancer, so the effect is specific to inflammation.
+No annotations, no classifier, no labels. `v3_fig12`.
+
+**hPS2 is the best panel per gene by a wide margin.** Against a random gene set *of its own size* on
+human gut epithelium: hPS2 **+22.0** points, mPS3 +15.0, CosMx Mouse UCC +12.2 — and CosMx 6K only
++5.0, Xenium Mouse 5K +2.5, Xenium Human 5K **+1.9**. At five thousand genes, curation adds almost
+nothing over drawing five thousand genes at random. Every panel above +7 sits between 124 and 1,863
+genes, which is the regime Foli-seq is designed in.
+
+**hPS2 reaches 90.3% of the whole-transcriptome ceiling with 543 genes**, beating both Xenium 5K
+panels in raw accuracy with a seventh of the content. Only CosMx 6K is ahead, by 0.8 points with
+twelve times the genes.
+
+**Panel ranking is reproducible within a tissue compartment and degrades across compartments.**
+Same-compartment reference pairs mean ρ 0.903, across-compartment 0.784 (Mann-Whitney one-sided
+p = 0.008). The lowest cell is human gut **epithelium** vs human **blood**, ρ 0.48. At n = 9 panels
+a single cell is weak — 0.48 has a 95% CI of [−0.27, +0.87] — so the claim rests on the pattern
+across 21 pairs. **This is the justification for having built an epithelial reference at all.**
+
+**Curation beats random.** 330 random genes score 43–47% on gut; mPS3 scores 70–78%.
+
+### Real with a stated caveat
+
+**Panels built for other tissues lose power on gut epithelium; the Foli-seq panels do not.**
+Survives the cell-type-count control, but 23% of the original magnitude was artifact and both
+Foli-seq panels now sit at or above zero rather than clearly positive.
+
+**The Foli-seq species swing is real for those two panels and does not generalise.** mPS3 does
+better on mouse epithelium, hPS2 on human, and the ceiling figure shows it on an absolute scale. But
+across nine panels the two independent species estimates correlate **r = −0.29** (sign agreeing 5 of
+9, which is chance). Tissue replicates at r = +0.97, sign agreeing 7 of 9.
+
+### Not a Foli-seq result — present it as a sanity check
+
+**Breadth vs focus.** The size-normalised focus residual on GO:BP ranks mPS3 5th and hPS2 12th of
+30. The top is brain: Zhuang MERFISH +0.084, MERSCOPE PanNeuro +0.070, ABC mouse whole-brain +0.057.
+The metric detects **how tissue-specialised a panel is**, and brain panels are the most specialised
+of all. It separates specialised from pan-tissue panels; it says nothing particular about Foli-seq.
+
+### Retracted
+
+- "The 5K and 6K panels are no better than random." The null was drawn from the union of commercial
+  panel genes, and CosMx 6K is 64% of that pool — it was competing against itself.
+- "Panel ordering is robust across references, ρ 0.92–0.97." Computed on four references, three of
+  which were the same tissue and compartment. With all seven it is 0.48–0.97.
+- "CosMx IO and MERSCOPE Brain score below random on gut epithelium." They score below *random-535*.
+  Against a null of their own size CosMx IO is +3.0.
+
+---
+
+## 4. Every error found, and where it came from
+
+Six of the seven were in the **comparison baseline**, never in the measurement. That is the pattern
+worth stating out loud.
+
+| # | Error | How it was caught |
+| --- | --- | --- |
+| 1 | Random baseline drawn from the union of panel genes, so large panels competed against themselves | self-caught before it was acted on |
+| 2 | fig4 ranked panels by raw redundant-pair count, which grows as n² | Yiming asked for the histogram |
+| 3 | Robustness computed on four references, three of them near-replicates | figure audit |
+| 4 | Lift never size-matched — RANDOM_535 subtracted from every panel regardless of size | checking quoted numbers against figures |
+| 5 | fig5h drew one pooled grey null behind every panel while calling it size-matched | **Davud spotted it in the picture** |
+| 6 | Gini reported as size-normalised when ρ = −0.97 against log size | checked before publishing |
+| 7 | GEOMX_TCR scored Gini 1.000 on 4 of 7,392 GO sets — degenerate, not focused | sanity-reading the output |
+
+Plus bookkeeping: two whole-transcriptome panels had no metadata rows; one panel had a metadata row
+and no data; `modality` and `assay_type` were conflated; one Allen file was transcript-level and
+gave a panel a false 55% mapping rate; gene counts parsed from logs picked up other references'
+lines. All fixed, all recorded.
+
+Two pre-existing bugs in the repo as inherited: `12_spapros_eval.py` cached without the reference in
+the key, so a second reference would silently reload the first's results; and it discarded the
+Spapros standard-deviation matrix, which is why nothing had error bars.
+
+---
+
+## 5. What is left
+
+**Needs a decision from Yiming:**
+- **Panel count.** 31 targeted spatial RNA panels. Reaching 40–50 needs a Vizgen account (their
+  pre-designed list is behind a registration form), or widening to bulk/protein panels, or more
+  consortium mining. Each changes what is being compared. 31 plus a documented census may answer
+  "you missed modern panels" better than padding.
+- **The 154-gene interface set is mine.** Every interface number depends on it. This is the highest-
+  value question to ask.
+- **Gene budget.** Everything changes depending on whether the target is 300, 1,000 or 5,000.
+
+**Known gaps:**
+- Only 3 of 7 references carry error bars. The whole-transcriptome ceiling is a single run and the
+  ceiling fraction divides by it.
+- The Allen consortium panels are all brain, and macaque/marmoset symbols are passed through rather
+  than orthology-mapped.
+- The new 14 Xenium and 7 Allen panels have not been run through the classifier — deliberate, since
+  reference-based metrics are deprioritised.
+- A panel separating cell types in a clean single-cell reference may not behave the same on stool,
+  where cells are shed, partly degraded and mixed. No way to check this without Foli-seq data.
+
+**Dropped:** CellGemma. Its premise was that cell state needs a metric of its own; Yiming's answer
+is that state is cell type at finer granularity.

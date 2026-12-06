@@ -1,3 +1,6 @@
+> **Superseded by [`STATUS.md`](STATUS.md)** (6 Dec 2026), which consolidates
+> current findings, confidence levels and open questions. Kept as history.
+
 # Panel comparison — full brief
 
 Written to be read before presenting. Sections 1–3 are the concepts; section 4 walks every figure
