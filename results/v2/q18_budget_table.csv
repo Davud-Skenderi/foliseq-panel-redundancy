@@ -1,0 +1,8 @@
+budget,random_acc,best_panel,best_panel_genes,best_acc,curation_gain,pct_of_ceiling
+150,43.7,MER_M_BRAINTRAIN,124,51.0,7.3,16.6
+300,54.1,MER_M_BRAINTRAIN,124,51.0,-3.1,-9.1
+500,62.0,FOLI_mPS3,492,78.2,16.2,62.8
+750,65.6,FOLI_hPS2,503,85.2,19.6,88.1
+1000,68.3,FOLI_hPS2,503,85.2,16.9,86.4
+2000,72.6,FOLI_hPS2,503,85.2,12.5,82.5
+5000,81.0,FOLI_hPS2,503,85.2,4.2,61.3

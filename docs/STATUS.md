@@ -196,3 +196,66 @@ Spapros standard-deviation matrix, which is why nothing had error bars.
 
 **Dropped:** CellGemma. Its premise was that cell state needs a metric of its own; Yiming's answer
 is that state is cell type at finer granularity.
+
+---
+
+## 6. The gene budget question, answered from the data
+
+Asked what budget Foli-seq should design against, the honest answer was "I don't know". It is
+answerable rather than guessable: `scripts/36_budget_curve.py`, `v3_fig13`.
+
+Random gene sets at eight sizes give the floor as a function of budget. Fourteen real panels
+spanning 101 to 6,032 measured genes give what curation actually achieved. The whole transcriptome
+gives the ceiling, 87.8%.
+
+### What a budget buys, on human gut epithelium
+
+| budget | random genes | best real panel at that size | its accuracy | % of ceiling reached |
+| --- | --- | --- | --- | --- |
+| 150 | 43.7% | MERSCOPE Brain (124) | 51.0% | 16.6 |
+| 500 | 62.0% | **Foli-seq mPS3 (492)** | 78.2% | 62.8 |
+| 750 | 65.6% | **Foli-seq hPS2 (503)** | 85.2% | **88.1** |
+| 1,000 | 68.3% | Foli-seq hPS2 (503) | 85.2% | 86.4 |
+| 2,000 | 72.6% | Foli-seq hPS2 (503) | 85.2% | 82.5 |
+| 5,000 | 81.0% | Foli-seq hPS2 (503) | 85.2% | 61.3 |
+
+**hPS2 holds the frontier from 500 genes all the way to 5,000.** Nothing between 503 and 6,032
+genes beats it, and CosMx 6K at 6,032 beats it by 0.8 points. Only five of fourteen panels are on
+the frontier at all: CosMx IO (101), MERSCOPE Brain (124), mPS3 (492), hPS2 (503), CosMx 6K (6,032).
+
+**The single most useful line for a panel designer: 5,000 random genes score 81.0%; 503 curated
+genes score 85.2%.** Curation is worth roughly a tenfold budget.
+
+### Marginal return on the next hundred random genes
+
+| size | points gained per +100 genes |
+| --- | --- |
+| 70 → 110 | 16.1 |
+| 130 → 330 | 6.9 |
+| 330 → 535 | 3.5 |
+| 535 → 1,000 | 1.1 |
+| 1,000 → 3,200 | 0.4 |
+| 3,200 → 4,700 | 0.2 |
+
+Returns collapse by about a thousand genes. Past that the budget is buying coverage, not
+discrimination.
+
+### Two honest limits on this
+
+**It is one reference and one metric** — human gut epithelium, 12 cell types, cell-type
+identifiability. A budget chosen for state detection or another compartment could differ. The
+*shape* is the useful part, not the exact crossover.
+
+**The panel collection has gaps.** The frontier jumps 124 → 492 genes and 503 → 6,032, because no
+panels exist in between. That is why `v3_fig13b` plots the marginal return for random selection
+only: the frontier's finite differences across a 5,529-gene gap reflect where panels happen to
+exist, not anything about panel size. The 150-to-300 row in the table above shows the same gap —
+the "best panel at 300 genes" is still the 124-gene one, which is why its curation gain reads
+negative.
+
+### What this supports saying
+
+If the budget question is open, the data says **a few hundred to about a thousand genes is where
+curation pays**, and that a well-chosen panel of ~500 genes reaches ~88% of what measuring
+everything would achieve on this task. Going to 5,000 buys very little unless those genes are
+chosen as carefully as the first 500 — and the evidence from the 5K panels is that they were not.
