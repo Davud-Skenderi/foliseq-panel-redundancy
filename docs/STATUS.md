@@ -329,3 +329,62 @@ lift gaps (+22.0 vs +1.9) are far outside the noise and are unaffected.
 - CosMx IO and MERSCOPE Brain far below everything on gut epithelium: 43.8% and 51.0% vs 85.5%
 - Marginal return on random genes collapsing past ~1,000: eight evenly spaced sizes, monotone
 - The compartment-transfer result, which already carried its own n = 9 caveat
+
+---
+
+## 8. Yiming's 4 Dec advice, item by item
+
+| # | Advice | Status |
+| --- | --- | --- |
+| 1 | Redundancy metric = % of genes with an \|r\| ≥ 0.8 partner, replacing raw pair count | **done** — `v3_fig4c` |
+| 2 | Keep 0.8, cite the literature, no sensitivity analysis | **done** — settled, not revisited |
+| 3 | Histogram of per-cell-type accuracy, not a single mean | **done** — `v3_fig5h` |
+| 4 | Grey baseline = random set of the same size | **done** — the bug he predicted was real, fixed in `0ef5d0e` |
+| 5 | Report the shift of the panel distribution against grey | **done** |
+| 6 | Add single-cell references; healthy-only is insufficient | **done** — 7 references |
+| 7 | Heatmap restructure with unrelated tissues to expose block structure | **deliberately not done** — he said deprioritise unless it shows something non-obvious |
+| 8 | Treat cell state as cell type at finer granularity, not a separate metric family | **done** — recorded; CellGemma dropped on this basis |
+| 9 | Deprioritise single-cell reference-based metrics | **done** |
+| 10 | Pathway coverage — GO and Hallmark | **done** — `q16`, GO:BP 7,392 sets + Reactome, KEGG, WikiPathways, BioCarta, PID, Hallmark |
+| 11 | Cell-type marker coverage without a single-cell dataset | **done** — MSigDB C8, 659 curated signatures |
+| 12 | Detectability and global variation capture, from Spapros | **done 6 Dec** — see below |
+| 13 | Where a dataset is unavoidable, use a broad reference, not a tissue-specific one | **done 6 Dec** — see below |
+| 14 | Expand to 40–50 panels | **partial** — 31 targeted spatial RNA |
+
+Items 12 and 13 were only half-done until this audit, and both are now closed.
+
+### 12 — `cluster_similarity` was named but never computed
+
+`31_unsupervised_metrics.py` described both halves of Spapros' global variation capture in its
+docstring and computed only `knn_overlap`. `39_global_variation_broad.py` computes both:
+kNN neighbourhood overlap (local structure) and Leiden/NMI partition similarity (global structure).
+Neither reads a cell-type label.
+
+### 13 — and running them on a gut reference was the wrong choice
+
+`31_` ran on `GUT_HEALTHY`, the Gut Cell Atlas, which is exactly the tissue-specific reference the
+advice warned against. These metrics ask whether a panel preserves *global* expression structure;
+measured on one tissue, "global" means "global within the gut", which flatters a gut panel by
+construction.
+
+`38_build_broad_ref.py` builds `broad_human.h5ad` from Tabula Sapiens across the Census —
+**14,941 cells, 30 tissues, 169 cell types**, capped per tissue × cell type so no organ dominates.
+
+**The reference choice changes the answer, which is the point.** On the broad reference, with panel
+size regressed out (raw ρ vs log size is +0.91 for kNN and +0.80 for NMI, so the residual is the
+only comparable number):
+
+| Panel | genes | kNN AUC | residual rank | NMI AUC | residual rank |
+| --- | --- | --- | --- | --- | --- |
+| Foli-seq hPS2 | 494 | 0.324 | **15 / 30** | 0.679 | **24 / 30** |
+| Foli-seq mPS3 | 474 | 0.299 | **18 / 30** | 0.684 | **23 / 30** |
+
+**Both Foli-seq panels are middling to poor at preserving pan-tissue structure**, and that is the
+correct result rather than a problem. A panel optimised for gut epithelium and inflammation should
+*not* preserve the global structure of thirty tissues well; the universal-cell-characterisation
+panels (CosMx Mouse and Human UCC) top the NMI residual, which is what they are built for.
+
+The honest summary is a trade-off, stated in both directions: Foli-seq buys interface coverage and
+gut-epithelium discrimination, and pays for it in general-purpose structure capture. Had this been
+run on the gut reference it would have read as a Foli-seq strength. That is exactly the failure
+mode the advice was aimed at.
