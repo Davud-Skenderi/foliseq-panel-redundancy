@@ -80,8 +80,17 @@ def main():
     # Hallmark, so pooling them would let the large collection set the correction for the small one.
     C["q_value_BH"] = C.groupby(["panel_id", "collection"]).p_value.transform(
         lambda s: multipletests(s, method="fdr_bh")[1])
-    C.to_csv(O + "q16_geneset_coverage.csv", index=False)
-    print(f"\nwrote results/v2/q16_geneset_coverage.csv  ({len(C):,} rows)")
+    # Parquet, not CSV. This table is 7392 GO sets x 31 panels plus the other collections -- 430k
+    # rows, 55 MB as CSV, which is over GitHub's 50 MB warning threshold and heading for the 100 MB
+    # hard limit as panels are added. Typed and zstd-compressed it is 4 MB. Nothing reads it by eye.
+    for c in ("coverage_pct", "expected_by_chance", "p_value", "q_value_BH"):
+        C[c] = C[c].astype("float32")
+    for c in ("set_size", "genes_on_panel"):
+        C[c] = C[c].astype("int32")
+    for c in ("panel_id", "collection", "gene_set"):
+        C[c] = C[c].astype("category")
+    C.to_parquet(O + "q16_geneset_coverage.parquet", compression="zstd", index=False)
+    print(f"\nwrote results/v2/q16_geneset_coverage.parquet  ({len(C):,} rows)")
 
     # ---- per-panel summary
     S = (C.groupby(["panel_id", "collection"])
