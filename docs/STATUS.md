@@ -429,3 +429,68 @@ tested the pre-filter count and let it through; fixed.
 log panel size. The raw pair count that this replaced ran at roughly +0.9, so the normalisation
 does most of the work — but a large panel is still mildly favoured, and that should be said rather
 than claiming the correction is complete.
+
+---
+
+## 10. Inference on the headline result (for publication)
+
+The interface claim had been a ranking with no null, no interval and no multiplicity correction.
+`41_interface_inference.py` supplies all three.
+
+**The null is exact, not simulated.** Drawing n genes without replacement from a universe of
+18,692 measurable genes of which 154 are interface genes is a hypergeometric experiment, so the
+null needs no Monte Carlo. Simulation would only add sampling error and impose a p-value floor of
+1/(N+1) — at N = 4,000 that floored every BH q-value at 0.00125, hiding the actual effect size.
+A permutation check is retained and agrees to three decimals (0.829% vs 0.824%, sd 0.389% vs
+0.384%).
+
+### Interface enrichment, size-matched null, BH-corrected across 30 panels
+
+| Panel | genes | observed | 95% CI | null | z | q |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Foli-seq hPS2** | 537 | **7.82%** | 5.59–10.06 | 0.82% | **+18.2** | **6×10⁻²⁸** |
+| **Foli-seq mPS3** | 521 | **5.57%** | 3.65–7.68 | 0.82% | **+12.2** | **4×10⁻¹⁵** |
+| CosMx Mouse UCC | 971 | 2.99% | 1.96–4.12 | 0.82% | +7.7 | 1×10⁻⁸ |
+| CosMx Human UCC | 1,018 | 2.75% | 1.77–3.83 | 0.82% | +7.0 | 1×10⁻⁷ |
+| GeoMx Canine | 1,925 | 1.92% | 1.35–2.55 | 0.82% | +5.6 | 4×10⁻⁶ |
+| GeoMx CTA | 1,816 | 1.87% | 1.27–2.53 | 0.82% | +5.2 | 2×10⁻⁵ |
+| **Xenium Human Colon** | 317 | **2.84%** | 1.26–4.73 | 0.82% | +4.0 | 5×10⁻³ |
+
+**Ten of thirty panels are significantly enriched**, so interface targeting is not unique to
+Foli-seq — but the magnitude is. hPS2's z is 2.4× the next panel's.
+
+### What the intervals do and do not establish
+
+Bootstrap 95% CIs on the observed share, so these are statements about overlap, not z-scores:
+
+- **hPS2 > CosMx Mouse UCC** — intervals disjoint (5.59–10.06 vs 1.96–4.12). Established.
+- **hPS2 > Xenium Human Colon** — disjoint (5.59–10.06 vs 1.26–4.73). Established.
+- **hPS2 > mPS3** — intervals overlap (5.59–10.06 vs 3.65–7.68). **Not established.** The two
+  Foli-seq panels should be reported together, not ranked against each other.
+- **mPS3 > Xenium Human Colon** — intervals overlap. **Not established.**
+
+### Robustness to how the gene set was built
+
+The set splits into 121 prefix-matched genes (mechanical: `DEFA*`, `DEFB*`, `MUC*`, `TLR*`, `NLR*`,
+`NOD*`, `CLDN*`, `TJP*`, `TFF*`) and 33 hand-listed genes. Both halves are independently
+significant for both panels:
+
+| Panel | prefix-only z | q | hand-listed z | q |
+| --- | --- | --- | --- | --- |
+| Foli-seq hPS2 | +13.4 | 2×10⁻¹⁶ | +13.6 | 3×10⁻¹² |
+| Foli-seq mPS3 | +7.0 | 4×10⁻⁶ | +12.8 | 3×10⁻¹¹ |
+
+The mechanical half — which cannot have been cherry-picked — carries the effect on its own.
+
+### Still needed before submission
+
+- **The interface set needs external provenance.** It is defensible and robust to splitting, but it
+  is still a set I defined. A published gut-barrier signature would turn this from "robust to my
+  choices" into "independent of my choices".
+- **Accuracy comparisons remain underpowered**, as §7 records: 12 cell types gives pooled SEs of
+  3.1–3.7 points, and more seeds do not help. Any accuracy claim in a paper needs either a
+  reference with more cell types or an explicitly interval-based framing.
+- **Selective reporting.** Many metrics were computed across many panels. The interface result is
+  now corrected across panels, but not across *metrics*. A paper should state which analyses were
+  planned and which were exploratory — on the record, the interface and redundancy analyses were
+  planned, and the detectability, budget-curve and focus analyses were exploratory.
