@@ -494,3 +494,70 @@ The mechanical half — which cannot have been cherry-picked — carries the eff
   now corrected across panels, but not across *metrics*. A paper should state which analyses were
   planned and which were exploratory — on the record, the interface and redundancy analyses were
   planned, and the detectability, budget-curve and focus analyses were exploratory.
+
+---
+
+## 11. External validation of the interface set — and a boundary on the claim
+
+`42_external_interface_set.py` rebuilds the interface set from named GO:BP and Reactome terms. The
+only judgement left is which terms to name; gene membership comes from the Gene Ontology and
+Reactome. A reviewer can disagree with a term and check what changes, which is not true of a gene
+list.
+
+Two versions, because breadth is itself a judgement:
+
+- **NARROW** — 13 terms, 366 measurable genes. Specific processes: antimicrobial peptide production,
+  mucus secretion, O-linked glycosylation of mucins, tight junction organisation, apical junction
+  assembly, PRR and MyD88 signalling, transcytosis, symbiont adhesion, gastrointestinal epithelium
+  maintenance.
+- **BROAD** — adds 4 umbrella terms (defense response to bacterium, defense response to symbiont,
+  biological process involved in symbiotic interaction, antimicrobial humoral response), 984 genes.
+  These are large and full of generic innate-immune genes, so BROAD is the **conservative** test.
+
+### A methodological correction first: do not rank panels by z
+
+z correlates with log panel size at **ρ = +0.47 (p ≈ 0.01)** under both sets. Observed percentage
+does not (ρ = +0.08 and −0.00, p > 0.66). z answers "how surprising is this count given this panel's
+size", which legitimately scales with size; the quantity that answers "how much of its budget does
+this panel spend" is the percentage. **Effect sizes and CIs rank panels; z and q say only whether a
+panel is enriched at all.** This is the eighth size artifact caught in this project and the second
+one I introduced myself while fixing another.
+
+### Narrow external set — the claim holds, strongly
+
+| Panel | genes | observed | 95% CI | null | q |
+| --- | --- | --- | --- | --- | --- |
+| **Foli-seq hPS2** | 537 | **13.59%** | 10.80–16.57 | 1.96% | 5×10⁻³⁹ |
+| **Foli-seq mPS3** | 521 | **9.98%** | 7.49–12.67 | 1.96% | 1×10⁻²¹ |
+| Xenium Human Lung | 288 | 7.29% | 4.51–10.42 | 1.96% | <10⁻³ |
+| CosMx Human UCC | 1,018 | 7.27% | 5.70–8.84 | 1.96% | 3×10⁻²² |
+| Xenium Human Colon | 317 | 4.73% | — | 1.96% | <0.05 (rank 13/30) |
+
+hPS2 and mPS3 are first and second of thirty, with 18 of 30 panels enriched. **The result does not
+depend on my gene list.**
+
+### Broad external set — Foli-seq ties with the immuno-oncology panels
+
+| Panel | genes | observed | 95% CI |
+| --- | --- | --- | --- |
+| CosMx IO | 98 | 30.61% | 21.43–39.80 |
+| **Foli-seq hPS2** | 537 | **29.24%** | 25.51–33.15 |
+| **Foli-seq mPS3** | 521 | **25.72%** | 22.07–29.56 |
+| Xenium Human IO | 372 | 25.54% | 21.24–29.84 |
+
+Under the broad definition hPS2 is **second, and indistinguishable from first** — the CIs overlap
+heavily. This is not a failure of the analysis; it is the boundary of the claim, and it makes
+mechanistic sense. The umbrella terms are dominated by generic innate-immune genes, which
+immuno-oncology panels carry by design.
+
+### The honest statement for a paper
+
+> Foli-seq's panels devote an exceptional share of their gene budget to **gut-barrier-specific**
+> interface biology — antimicrobial peptides, mucins, tight junctions, IgA transport — leading all
+> 30 commercial and consortium panels under both a hand-curated set and an independent
+> GO/Reactome-derived set. Under a broader definition that includes general antibacterial defence,
+> Foli-seq is statistically indistinguishable from dedicated immuno-oncology panels, which carry
+> those genes for unrelated reasons.
+
+That is a narrower claim than "Foli-seq targets interface biology more than anything else", and it
+is the one the data supports across all three definitions of the gene set.
