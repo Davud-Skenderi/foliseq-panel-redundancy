@@ -4,6 +4,11 @@
 > 6 Dec 2026: what exists, every finding with its confidence, every error found and where
 > it came from, and what is left. The other documents are history.
 
+> **Before quoting any number:** `python3 scripts/99_verify_claims.py` re-derives every
+> checkable claim in `docs/STATUS.md` from the result files and exits non-zero if any has
+> drifted. 48 assertions. This exists because numbers in this project have drifted from
+> their sources more than once.
+
 This repo compares the gene panels of commercial spatial transcriptomics platforms (10x Xenium, NanoString CosMx and
 GeoMx, Vizgen MERSCOPE) with the current Foli-seq panels (mouse mPS3, human hPS2; Huang et al., *Nature
 Biotechnology* 2025) to inform which genes future Foli-seq panels should target.
