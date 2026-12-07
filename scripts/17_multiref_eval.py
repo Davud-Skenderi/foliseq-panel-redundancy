@@ -69,7 +69,15 @@ def lognorm(a):
     return a
 
 
-def sample_per_type(a, key, n=200, min_cells=40, seed=0):
+# Cells per cell type for the classifier. Configurable because the whole-tissue references have
+# 45-72 cell types against GUT_HEALTHY_EPI's 12, and the standard error of the mean per-cell-type
+# accuracy scales as 1/sqrt(n_types) -- so those references are where the underpowered comparisons
+# in docs/STATUS.md section 7 can actually be resolved. Lowering the per-type cap trades per-type
+# precision (which averages out) for runtime, keeping the class count that drives the power.
+PER_TYPE = int(os.environ.get("PER_TYPE", "200"))
+
+
+def sample_per_type(a, key, n=PER_TYPE, min_cells=40, seed=0):
     rng = np.random.default_rng(seed)
     vc = a.obs[key].value_counts()
     idx = []
@@ -137,9 +145,13 @@ def run(ref_tag, spec):
         if len(genes) < 10:
             print(f"  {p}: only {len(genes)} genes measured, skipped", flush=True); continue
         t0 = time.time()
-        # cache key carries the seed count as well as the dataset: a 5-seed result is a different
-        # quantity from a 1-seed result and must not silently overwrite or reload it
+        # cache key carries the seed count AND the per-type cell cap as well as the dataset: each
+        # is a different quantity and must not silently overwrite or reload another. Omitting
+        # PER_TYPE here would reproduce the bug found in 12_spapros_eval.py, which cached without
+        # the reference in the key so a second reference reloaded the first one's numbers.
         suffix = "" if N_SEEDS == 1 else f"_s{N_SEEDS}"
+        if PER_TYPE != 200:
+            suffix += f"_pt{PER_TYPE}"
         cached = O + f"q4_confusion{suffix}_{ref_tag}__{p}.csv"
         if os.path.exists(cached):
             cm = pd.read_csv(cached, index_col=0)

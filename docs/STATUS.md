@@ -298,9 +298,10 @@ the standard error of the mean is 2.1–2.9 points per panel, so pooled SEs are 
 | hPS2 vs Xenium Mouse 5K | −2.0 | 3.7 | **no** |
 | hPS2 vs Xenium Human 5K | −2.5 | 3.3 | **no** |
 
-**"hPS2 beats both Xenium 5K panels outright" is retracted.** The supported claim is that hPS2
-matches them within noise using a tenth of the genes, which is the more interesting statement
-anyway.
+**"hPS2 beats both Xenium 5K panels outright" is retracted** — but see §12, which shows this
+retraction was itself over-conservative. The test above is unpaired, and the correct test is
+paired, because the same cell types are scored by both panels. Under the paired test hPS2 **does**
+beat Xenium Human 5K (+2.27 ± 0.98); it still does not beat CosMx 6K or Xenium Mouse 5K.
 
 Adding seeds would not fix this. hPS2 at 1 seed is 85.20% and at 5 seeds 85.45% — seed-to-seed
 variation is negligible. The uncertainty is **across cell types**, and with 12 of them it is
@@ -561,3 +562,80 @@ immuno-oncology panels carry by design.
 
 That is a narrower claim than "Foli-seq targets interface biology more than anything else", and it
 is the one the data supports across all three definitions of the gene set.
+
+---
+
+## 12. Power analysis — and an over-retraction corrected
+
+`43_power_analysis.py`. §7 retracted an accuracy claim on the grounds that the differences were
+smaller than the uncertainty. That was right in direction and wrong in method.
+
+### The test in §7 was unpaired; it should be paired
+
+Both panels are scored on **the same cell types**, so the difference is a paired quantity and its
+standard error is the SD of the per-cell-type differences — not the pooled SE of two independent
+means. Pairing removes the variance that comes from some cell types simply being harder, which is
+shared between the panels and should cancel.
+
+On human gut epithelium:
+
+| comparison | difference | §7 unpaired SE | **paired SE** | resolvable? |
+| --- | --- | --- | --- | --- |
+| hPS2 vs Xenium Human 5K | +2.27 | 3.3 | **0.98** | **yes** |
+| hPS2 vs Xenium Mouse 5K | +1.71 | 3.7 | 1.04 | no |
+| hPS2 vs CosMx 6K | −0.82 | 3.1 | 0.91 | no |
+| hPS2 vs CosMx Human UCC | +5.24 | — | 1.60 | yes |
+
+**So the retraction is partially reversed.** hPS2 does beat Xenium Human 5K, with ~500 genes against
+~4,600 — that claim stands under the correct test. It does **not** beat CosMx 6K or Xenium Mouse 5K;
+those remain indistinguishable. §7's conclusion was over-conservative because the test was wrong,
+not because the data were weak.
+
+### How much power more cell types buy
+
+| reference | cell types | median SE | 1/√n prediction from the 12-type SE | pairs resolvable |
+| --- | --- | --- | --- | --- |
+| GUT_HEALTHY_EPI | 12 | 3.09 | 3.09 | 72.5% |
+| HABER_GUT | 15 | 4.59 | 2.76 | 75.0% |
+| GUT_CRC | 45 | 1.93 | 1.60 | 80.6% |
+| GUT_IBD | 54 | 2.22 | 1.46 | 86.1% |
+| GUT_HEALTHY | 72 | **1.65** | 1.26 | **88.9%** |
+
+The SE falls with cell-type count roughly as predicted but not exactly — Haber is well above its
+prediction, so reference difficulty contributes too and cell-type count is not the whole story.
+Still, a 72-type reference roughly halves the SE and takes the share of resolvable panel pairs from
+73% to 89%.
+
+### A negative result that has to be reported
+
+On `GUT_HEALTHY` — 72 cell types, whole tissue, the best-powered reference available — hPS2 is
+**resolvably worse** than the two CosMx universal-cell-characterisation panels:
+
+| hPS2 vs | difference | paired SE | resolvable |
+| --- | --- | --- | --- |
+| MERSCOPE Brain | **+18.28** | 1.75 | yes |
+| CosMx IO | **+12.79** | 2.24 | yes |
+| MERSCOPE PanNeuro | +4.67 | 1.56 | yes |
+| Foli-seq mPS3 | +1.32 | 0.92 | no |
+| CosMx Mouse Neuro | −2.17 | 1.37 | no |
+| MERSCOPE Pan-Mouse | **−6.02** | 1.22 | yes |
+| CosMx Mouse UCC | **−8.32** | 1.06 | yes |
+| CosMx Human UCC | **−8.63** | 1.10 | yes |
+
+On whole-tissue gut with 72 annotated cell types, the ~1,000-gene universal panels beat hPS2 by
+8–9 points. That is consistent with everything else here — hPS2 was built for epithelium, and §3
+already records that panel ranking does not transfer across compartments — but it is a real
+limitation and a paper must state it. **The Foli-seq advantage is compartment-specific: it holds on
+gut epithelium, which is what Foli-seq reads, and reverses on whole tissue.**
+
+It also means the 5K/6K comparison cannot be settled on the best-powered reference, because those
+panels have never been run on it. That run is the single most valuable piece of remaining compute,
+and it does not fit this environment's limits for a 72-class problem.
+
+### A bug introduced and caught while doing this
+
+Making the per-type cell cap configurable (`PER_TYPE`) without putting it in the cache key would
+have reproduced exactly the bug found in the inherited `12_spapros_eval.py` — which cached without
+the reference in the key, so a second reference silently reloaded the first one's numbers. A
+`PER_TYPE=60` run would have reloaded 200-cell caches and reported them as 60-cell results. Fixed
+before any such run completed.
