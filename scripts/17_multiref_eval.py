@@ -45,7 +45,11 @@ PANELS = ["FOLI_mPS3", "FOLI_hPS2", "COSMX_HIO", "MER_M_BRAINTRAIN", "MER_M_PAN"
 # contributes 4,686 and only had to beat the same 535. The small panels were penalised and the
 # large ones flattered. These extra sizes make a genuinely size-matched null available.
 RANDOM_SIZES = [70, 110, 130, 330, 535, 1000, 3200, 4700]
-CORR_MAX_GENES = 8000          # above this the n x n correlation matrix exhausts memory; see run()
+# Above this the n x n correlation matrix exhausts memory; see run(). Settable to 0 to skip the
+# redundancy step entirely, which is what you want when only accuracy is needed -- redundancy for
+# every panel now lives in 40_redundancy_all_panels.py, and the correlation on a 6000-gene panel
+# dominates the runtime on a high-cell-type reference.
+CORR_MAX_GENES = int(os.environ.get("CORR_MAX_GENES", "8000"))
 N_SEEDS = int(os.environ.get("N_SEEDS", "1"))   # Spapros default is 5; v2 used 1 for compute.
                                                 # With 1 seed no accuracy carries a spread, so a 2-point
                                                 # difference cannot be told from run-to-run noise.

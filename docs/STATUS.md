@@ -629,8 +629,19 @@ limitation and a paper must state it. **The Foli-seq advantage is compartment-sp
 gut epithelium, which is what Foli-seq reads, and reverses on whole tissue.**
 
 It also means the 5K/6K comparison cannot be settled on the best-powered reference, because those
-panels have never been run on it. That run is the single most valuable piece of remaining compute,
-and it does not fit this environment's limits for a 72-class problem.
+panels have never been run on it. That is the single most valuable piece of remaining compute.
+
+**It does not fit this environment, and that was tested rather than assumed.** Two runs were killed
+at 560s and 575s with the correlation step disabled (`CORR_MAX_GENES=0`) and the per-type cell cap
+already cut to 60. The machine has 2 CPUs and 7 GB, `n_jobs` is already at the core count, and a
+72-class XGBoost over 6,032 genes with 5-fold CV is simply larger than a ~9-minute ceiling allows.
+
+`scripts/RUN_REMAINING.sh` packages it: 23 runs (5 large panels + 6 random sizes × 3 draws),
+roughly 8–16 CPU-hours, comfortable on 8 cores and 32 GB. It caches per panel so it is safe to
+interrupt and resume, runs the two analyses that consume the output, and ends by naming the three
+questions the results answer. Two enabling changes were made for it: `CORR_MAX_GENES` is now
+settable to 0 to skip redundancy (which `40_redundancy_all_panels.py` already computes for every
+panel), and `PER_TYPE` is in the cache key so a reduced-cap run cannot be mistaken for a full one.
 
 ### A bug introduced and caught while doing this
 
