@@ -19,11 +19,16 @@
 # already reduced to 60. n_jobs is already at the core count. The limit is the problem size, not
 # the configuration.
 #
-# WHAT IT NEEDS
-# 23 runs: 5 large panels + 6 random sizes x 3 draws. Estimate from the 12-type timings scaled by
-# cells and classes: roughly 20-40 min per large panel at PER_TYPE=200, so budget 8-16 CPU-hours.
-# 8+ cores and 32 GB makes it comfortable. Everything caches per panel, so it is safe to interrupt
-# and resume -- rerunning skips what exists.
+# WHAT IT NEEDS -- updated 12 Dec, after four more foreground attempts
+# 11 runs remain, down from 23. Landed since: random 70, 110, 130 (3 draws each) and random-1000
+# draw 0. Still missing: 5 large panels, random-1000 draws 1-2, random-3200 and random-4700
+# (3 draws each) -- so 5 panels + 8 random draws.
+#
+# MEASURED, not estimated: a single 1000-gene draw on the 72-type reference took 541 s, and three
+# attempts at the next draw were killed at 575-590 s, each restarting from zero because there is no
+# within-run checkpoint. Scaling that by gene count puts a 3200-gene draw near 30 min and a
+# 6000-gene panel near an hour. Budget 6-12 CPU-hours; 8+ cores and 32 GB makes it comfortable.
+# Everything caches per panel, so it is safe to interrupt and resume -- rerunning skips what exists.
 #
 # USAGE
 #   bash scripts/RUN_REMAINING.sh            # full 72-type reference, PER_TYPE=200
@@ -52,6 +57,7 @@ done
 echo "== re-run the analyses that consume these results =="
 python3 scripts/33_size_matched_null.py
 python3 scripts/43_power_analysis.py
+python3 scripts/44_compartment_control.py
 python3 scripts/99_verify_claims.py || echo "NOTE: verifier failures are expected until STATUS.md
 is updated with the new 72-type numbers -- read them, do not just re-baseline them."
 

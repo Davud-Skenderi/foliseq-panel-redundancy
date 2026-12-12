@@ -120,6 +120,71 @@ def main():
     chk("best panel at 5000 is hPS2", B.loc[5000, "best_panel"], "FOLI_hPS2", src="q18")
     chk("hPS2 accuracy", B.loc[5000, "best_acc"], 85.2, 0.4, "q18")
 
+    print("\n--- compartment decomposition, 12-type vs 72-type gut (q23) ---")
+    K = pd.read_csv(O + "q23_compartment_decomposition.csv").set_index("panel_id")
+    chk("all 9 panels share 12 cell types", int(K.n_shared.nunique()), 1, tol=0, src="q23")
+    chk("shared cell types = 12", int(K.n_shared.iloc[0]), 12, tol=0, src="q23")
+    # Adding 60 competing classes must make the SAME epithelial types harder, never easier.
+    # If this ever flips sign the decomposition is not measuring what it claims.
+    chk("difficulty tax negative for every panel",
+        int((K.effect_harder_problem < 0).sum()), len(K), tol=0, src="q23")
+    chk("difficulty tax median", float(K.effect_harder_problem.median()), -5.8, 0.3, "q23")
+    # hPS2 is the most epithelium-specialised panel: the added immune/stromal classes drag its
+    # mean down further than any other panel's. This is the project's central claim.
+    chk("hPS2 has the most negative composition term",
+        K.effect_denominator.idxmin(), "FOLI_hPS2", src="q23")
+    chk("CosMx IO has the most positive composition term",
+        K.effect_denominator.idxmax(), "COSMX_HIO", src="q23")
+    chk("hPS2 composition term", float(K.loc["FOLI_hPS2", "effect_denominator"]), -10.5, 0.3, "q23")
+    chk("CosMx IO composition term", float(K.loc["COSMX_HIO", "effect_denominator"]), 21.8, 0.3,
+        "q23")
+
+    print("\n--- epithelial-subset paired test (q23) ---")
+    P = pd.read_csv(O + "q23_epithelial_subset_paired.csv").set_index("other")
+    chk("hPS2 beats every other panel on epithelium",
+        int((P.diff_pts > 0).sum()), len(P), tol=0, src="q23")
+    chk("every epithelial comparison resolved", int(P.resolvable.sum()), len(P), tol=0, src="q23")
+    chk("hPS2 vs CosMx HUCC on epithelium", float(P.loc["COSMX_HUCC", "diff_pts"]), 5.9, 0.3, "q23")
+    chk("hPS2 vs CosMx HUCC paired SE", float(P.loc["COSMX_HUCC", "se_paired"]), 1.71, 0.1, "q23")
+    # THE SIGN FLIP. Same reference, same classifier. Averaged over all 72 cell types hPS2 loses
+    # to CosMx HUCC; restricted to the 12 epithelial types it wins. Both are resolved at 2 paired
+    # SE, so this is composition, not noise -- and the exfoliome is epithelium.
+    W = pd.read_csv(O + "q22_pairwise_resolvable.csv")
+    g = W[W.reference == "GUT_HEALTHY"]
+    w = g[(g.a == "FOLI_hPS2") & (g.b == "COSMX_HUCC")]
+    sign = 1.0
+    if w.empty:
+        w = g[(g.a == "COSMX_HUCC") & (g.b == "FOLI_hPS2")]
+        sign = -1.0
+    chk("hPS2 LOSES to CosMx HUCC over all 72 types",
+        bool(sign * float(w["diff"].iloc[0]) < 0), True, src="q22")
+    chk("that loss is resolved", bool(w.resolvable.iloc[0]), True, src="q22")
+
+    print("\n--- size-matched null carries its uncertainty (q15) ---")
+    for ref, exp in (("GUT_HEALTHY_EPI", 8), ("GUT_HEALTHY", 6)):
+        S = pd.read_csv(O + f"q15_size_matched_{ref}.csv")
+        chk(f"{ref}: every row has a null draw count",
+            int(S.null_draws.notna().sum()), len(S), tol=0, src="q15")
+        chk(f"{ref}: single-draw nulls carry a borrowed SD",
+            int(((S.null_draws == 1) & S.null_sd.isna()).sum()), 0, tol=0, src="q15")
+    S = pd.read_csv(O + "q15_size_matched_GUT_HEALTHY.csv")
+    chk("72-type: 5K/6K panels absent (compute ceiling, not mismatched null)",
+        int(S.panel_id.isin(["COSMX_H6K", "XEN_H5K", "XEN_M5K"]).sum()), 0, tol=0, src="q15")
+    chk("72-type: hPS2 lift vs size-matched null",
+        float(S.loc[S.panel_id == "FOLI_hPS2", "lift_vs_matched"].iloc[0]), 22.8, 0.3, "q15")
+
+    print("\n--- power rises with cell-type count (q22) ---")
+    # More cell types means a smaller paired SE for the same accuracy gap, so a larger share of
+    # panel pairs becomes separable. This is why the 72-type reference was built at all.
+    f = (W.groupby(["reference", "n_celltypes"], as_index=False)
+          .resolvable.mean().sort_values("n_celltypes"))
+    chk("frac_resolvable rises monotonically with cell-type count",
+        bool((f.resolvable.diff().dropna() > 0).all()), True, src="q22")
+    chk("12-type reference resolves fewest pairs",
+        f.iloc[0].reference, "GUT_HEALTHY_EPI", src="q22")
+    chk("72-type reference resolves most pairs",
+        f.iloc[-1].reference, "GUT_HEALTHY", src="q22")
+
     print("\n" + ("ALL CHECKS PASSED" if not FAIL else f"{len(FAIL)} FAILED: {FAIL}"))
     return 1 if FAIL else 0
 

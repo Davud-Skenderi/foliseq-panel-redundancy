@@ -19,3 +19,16 @@ expression matrix, not parsed from run logs.
   COSMX_HIO             101   43.7%    -19.5   random-110 (40.7%)       +3.0
   XEN_M5K              4511   83.5%    +20.2  random-4700 (81.0%)       +2.5
   XEN_H5K              4639   82.9%    +19.7  random-4700 (81.0%)       +1.9
+
+=== GUT_HEALTHY (20,620 genes measured) ===
+  random null by size: n=70:16.5%  n=110:25.3%  n=130:30.6%  n=330:43.2%  n=535:48.2%  n=1000:63.0%
+  panel               genes     acc   vs r535         matched null  vs matched
+  COSMX_HIO             101   58.2%    +10.0   random-110 (25.3%)      +32.9
+  FOLI_hPS2             503   71.0%    +22.8   random-535 (48.2%)      +22.8
+  MER_M_BRAINTRAIN      124   52.8%     +4.5   random-130 (30.6%)      +22.1
+  FOLI_mPS3             492   69.7%    +21.5   random-535 (48.2%)      +21.5
+  MER_M_PANNEURO        708   66.4%    +18.2   random-535 (48.2%)      +18.2
+  COSMX_HUCC           1022   79.7%    +31.5  random-1000 (63.0%)      +16.6   [null = 1 draw, +/-3.4]
+  COSMX_MUCC            959   79.4%    +31.1  random-1000 (63.0%)      +16.3   [null = 1 draw, +/-3.4]
+  MER_M_PAN             779   77.1%    +28.8  random-1000 (63.0%)      +14.0   [null = 1 draw, +/-3.4]
+  COSMX_MNEURO          969   73.2%    +25.0  random-1000 (63.0%)      +10.2   [null = 1 draw, +/-3.4]

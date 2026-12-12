@@ -1,0 +1,9 @@
+other,hPS2,other_acc,diff_pts,se_paired,types_won,n_types,resolvable
+COSMX_HIO,81.6,36.4,45.1,4.11,12,12,True
+MER_M_BRAINTRAIN,81.6,43.2,38.4,4.41,12,12,True
+MER_M_PANNEURO,81.6,65.8,15.8,3.46,11,12,True
+COSMX_MNEURO,81.6,70.5,11.0,2.92,10,12,True
+FOLI_mPS3,81.6,70.6,11.0,2.58,12,12,True
+MER_M_PAN,81.6,71.8,9.8,2.74,11,12,True
+COSMX_HUCC,81.6,75.7,5.9,1.71,9,12,True
+COSMX_MUCC,81.6,76.0,5.6,1.72,8,12,True

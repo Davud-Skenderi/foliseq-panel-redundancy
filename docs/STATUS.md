@@ -650,3 +650,114 @@ have reproduced exactly the bug found in the inherited `12_spapros_eval.py` — 
 the reference in the key, so a second reference silently reloaded the first one's numbers. A
 `PER_TYPE=60` run would have reloaded 200-cell caches and reported them as 60-cell results. Fixed
 before any such run completed.
+
+## 13. The 72-type negative result, decomposed — composition, not panel quality
+
+`33_size_matched_null.py` (extended to the 72-type reference), `44_compartment_control.py`.
+
+§12 ended on a negative result: on `GUT_HEALTHY` — 72 cell types, the best-powered reference —
+hPS2 is resolvably **worse** than the CosMx universal panels by 8–9 points. That result stands. This
+section explains where it comes from, and the explanation changes which number matters for Foli-seq.
+
+### Enabling step: a size-matched null now exists on the 72-type reference
+
+Random baselines were only ever complete on `GUT_HEALTHY_EPI`. Sizes 70, 110, 130 and 1000 have now
+been added on `GUT_HEALTHY`, giving 70 / 110 / 130 / 330 / 535 / 1000 — which covers every panel
+that has been scored on it, so no panel is compared against a mismatched null.
+
+| random null | 12 types (EPI) | 72 types (FULL) |
+| --- | --- | --- |
+| n=70 | 34.3% | 16.5% |
+| n=110 | 40.7% | 25.3% |
+| n=130 | 42.3% | 30.6% |
+| n=330 | 56.1% | 43.2% |
+| n=535 | 63.2% | 48.2% |
+| n=1000 | 68.3% | 63.0% |
+
+**Two honest limits.** The n=1000 entry on the 72-type reference rests on **one draw, not three**.
+Draw-to-draw SD at that size is 3.4 points, so rows matched to it carry about ±3.4 rather than the
+±2.0 a three-draw mean would; `null_draws` and `null_sd` are columns in
+`q15_size_matched_GUT_HEALTHY.csv` so the uncertainty travels with the number. And the 3200/4700
+draws needed by the 5K/6K panels still do not finish — a single 1000-gene draw took **541 s**, and
+three further attempts at the next draw were killed at 575–590 s, restarting from zero each time
+because there is no within-run checkpoint. Those five panels are therefore **absent** from the
+72-type table rather than compared against a mismatched null.
+
+### The thing that looked like a headline result and was not
+
+On the 72-type reference, CosMx IO — 101 measured genes, immuno-oncology — clears its size-matched
+null by **+32.9 points**. On the epithelial reference the same panel clears its null by **+3.0**.
+Read carelessly that says a tiny panel beats curation-free gene sets by thirty points once the
+problem gets hard. It does not.
+
+All 12 epithelial cell types are a **strict subset** of the 72, so the two references can be
+separated exactly rather than argued about. The aggregate can move for two reasons that mean
+opposite things:
+
+- **(A) the average's denominator changed** — 60 immune and stromal classes were added, and a panel
+  that resolves those well gets pulled up without any epithelial cell being called better;
+- **(B) the epithelial cells themselves got harder** — more classes to be confused with.
+
+| panel | 12 types on EPI | same 12 on FULL | added 60 on FULL | all 72 | **(B) harder** | **(A) composition** |
+| --- | --- | --- | --- | --- | --- | --- |
+| CosMx IO | 43.7% | 36.4% | 62.6% | 58.2% | −7.3 | **+21.8** |
+| MERSCOPE BrainTrain | 51.0% | 43.2% | 54.7% | 52.8% | −7.8 | +9.6 |
+| MERSCOPE Pan-Mouse | 76.1% | 71.8% | 78.1% | 77.1% | −4.3 | +5.3 |
+| CosMx Human UCC | 80.0% | 75.7% | 80.5% | 79.7% | −4.2 | +3.9 |
+| CosMx Mouse UCC | 80.6% | 76.0% | 80.0% | 79.4% | −4.5 | +3.3 |
+| CosMx Mouse Neuro | 76.4% | 70.5% | 73.7% | 73.2% | −5.8 | +2.7 |
+| MERSCOPE PanNeuro | 72.2% | 65.8% | 66.5% | 66.4% | −6.4 | +0.6 |
+| Foli-seq mPS3 | 78.2% | 70.6% | 69.6% | 69.7% | −7.7 | −0.9 |
+| **Foli-seq hPS2** | **85.2%** | **81.6%** | 68.9% | 71.0% | −3.6 | **−10.5** |
+
+**(B) is a uniform tax.** Every panel loses 3.6–7.8 points (median −5.8) on the same 12 epithelial
+types when 60 competing classes are added. No panel is exempt, and the spread is narrow — this is
+the problem getting harder, not panels differing.
+
+**(A) is where panels diverge, and it is pure composition** — −10.5 to +21.8. CosMx IO gains because
+the added cells are immune: it calls mast cell 94%, interstitial cell of Cajal 88%, lymphatic
+endothelium 87%, NK cell 86%, macrophage 83%. Its four worst calls are the *same* epithelial types
+it failed on the epithelial reference, at the same rates (goblet 22%, type I EEC 20%, EEC 19%,
+M cell 18%). **The panel did not improve; the question changed.**
+
+And hPS2 is the only panel with a large negative composition term. The added classes drag it down by
+10.5 points because it is **the most epithelium-specialised panel in the comparison set** — which is
+exactly the property Foli-seq needs, and it now shows up as a measured quantity rather than an
+assertion.
+
+### The sign flip, under the correct paired test
+
+Rank the panels on the 72-type reference but score only the 12 epithelial types — same reference,
+same classifier, same cell types for every panel, so differences are paired:
+
+| hPS2 vs | all 72 types | **12 epithelial types** | paired SE | types won |
+| --- | --- | --- | --- | --- |
+| CosMx Human UCC | **−8.63** (resolved) | **+5.9** (resolved) | 1.71 | 9/12 |
+| CosMx Mouse UCC | **−8.32** (resolved) | **+5.6** (resolved) | 1.72 | 8/12 |
+| MERSCOPE Pan-Mouse | −6.02 (resolved) | +9.8 (resolved) | 2.74 | 11/12 |
+| CosMx Mouse Neuro | −2.17 (not resolved) | +11.0 (resolved) | 2.92 | 10/12 |
+| Foli-seq mPS3 | +1.32 (not resolved) | +11.0 (resolved) | 2.58 | 12/12 |
+| CosMx IO | +12.79 (resolved) | +45.1 (resolved) | 4.11 | 12/12 |
+
+hPS2 beats **all eight** other panels on the epithelial subset, every comparison resolved at 2
+paired SE — including its own sibling mPS3 by 11.0 points on 12 of 12 cell types.
+
+**Both columns are true.** Averaged over all 72 cell types, hPS2 is worse than the ~1,000-gene
+universal panels, and a paper should say so: it is not a general-purpose panel. Restricted to
+epithelium — which is what the fecal exfoliome sheds — hPS2 out-recalls CosMx Human UCC by 5.9 ± 1.71
+points using **503 measured genes against 1,022**. The §12 negative result is explained, not erased:
+it is a statement about what the 72-type average contains, not about how well hPS2 reads epithelium.
+
+### Why the 72-type reference was worth building
+
+Share of panel pairs separable at 2 paired SE rises monotonically with cell-type count — 72.5% at 12
+types, 88.9% at 72 — so the harder reference is also the more discriminating one. The decomposition
+above is what makes its ranking interpretable rather than misleading.
+
+### Checks
+
+`99_verify_claims.py` is now **71 assertions, all passing**, including: the difficulty tax is
+negative for all 9 panels; hPS2 has the most negative and CosMx IO the most positive composition
+term; hPS2 beats all 8 panels on epithelium with every comparison resolved; hPS2 nonetheless loses
+to CosMx Human UCC over all 72 types; every size-matched row carries a null draw count; and the 5K/6K
+panels are absent from the 72-type table rather than mismatched.
