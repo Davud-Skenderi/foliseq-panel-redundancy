@@ -754,6 +754,15 @@ Share of panel pairs separable at 2 paired SE rises monotonically with cell-type
 types, 88.9% at 72 — so the harder reference is also the more discriminating one. The decomposition
 above is what makes its ranking interpretable rather than misleading.
 
+### The figure
+
+`45_fig_compartment.py` -> **`v3_fig15_compartment_decomposition.png`**, three panels:
+**(a)** the exact split of the 12-type to 72-type shift into the uniform difficulty tax and the
+composition term, per panel; **(b)** hPS2 minus each other panel over all 72 types and over the 12
+epithelial types, with 2-paired-SE bars, showing four comparisons change sign; **(c)** CosMx IO's
+per-cell-type recall on the 72-type reference, with its best five (all immune or stromal) and worst
+four (all epithelial) named. Every value cited in this section is printed on the figure.
+
 ### Checks
 
 `99_verify_claims.py` is now **71 assertions, all passing**, including: the difficulty tax is
