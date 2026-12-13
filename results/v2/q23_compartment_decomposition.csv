@@ -1,0 +1,10 @@
+panel_id,n_shared,epi_mean_12,full_mean_same_12,full_mean_all,effect_harder_problem,added_classes_mean,effect_denominator,total_shift
+COSMX_HIO,12,43.7,36.4,58.2,-7.3,62.6,21.8,14.5
+MER_M_BRAINTRAIN,12,51.0,43.2,52.8,-7.8,54.7,9.6,1.7
+MER_M_PAN,12,76.1,71.8,77.1,-4.3,78.1,5.3,1.0
+COSMX_HUCC,12,80.0,75.7,79.7,-4.2,80.5,3.9,-0.3
+COSMX_MUCC,12,80.6,76.0,79.4,-4.5,80.0,3.3,-1.2
+COSMX_MNEURO,12,76.4,70.5,73.2,-5.8,73.7,2.7,-3.1
+MER_M_PANNEURO,12,72.2,65.8,66.4,-6.4,66.5,0.6,-5.8
+FOLI_mPS3,12,78.2,70.6,69.7,-7.7,69.6,-0.9,-8.5
+FOLI_hPS2,12,85.2,81.6,71.0,-3.6,68.9,-10.5,-14.2

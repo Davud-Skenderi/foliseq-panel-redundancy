@@ -1,0 +1,316 @@
+gene_identifier,gene_symbol,description,molecular_type,ensembl_gene_identifier,ncbi_gene_identifier,ncbi_gene_symbol,ncbi_description,match_method,is_transcript
+ENSMMUG00000015100,ABO,"ABO, alpha 1-3-N-acetylgalactosaminyltransferase and alpha 1-3-galactosyltransferase",protein_coding,ENSEMBL:ENSMMUG00000015100,NCBIGene:722252,ABO,"ABO, alpha 1-3-N-acetylgalactosaminyltransferase and alpha 1-3-galactosyltransferase",ensembl_biomart,True
+ENSMMUG00000009661,ADAM12,ADAM metallopeptidase domain 12,protein_coding,ENSEMBL:ENSMMUG00000009661,NCBIGene:696405,ADAM12,ADAM metallopeptidase domain 12,ensembl_biomart,True
+ENSMMUG00000000824,ADAMTS18,ADAM metallopeptidase with thrombospondin type 1 motif 18,protein_coding,ENSEMBL:ENSMMUG00000000824,NCBIGene:712710,ADAMTS18,ADAM metallopeptidase with thrombospondin type 1 motif 18,ensembl_biomart,True
+ENSMMUG00000044658,ADAMTSL1,ADAMTS like 1,protein_coding,ENSEMBL:ENSMMUG00000044658,NCBIGene:712844,ADAMTSL1,ADAMTS like 1,ensembl_biomart,True
+ENSMMUG00000017120,ADARB2,adenosine deaminase RNA specific B2 (inactive),protein_coding,ENSEMBL:ENSMMUG00000017120,NCBIGene:722075,ADARB2,adenosine deaminase RNA specific B2 (inactive),ensembl_biomart,True
+ENSMMUG00000018742,ADCY2,adenylate cyclase 2,protein_coding,ENSEMBL:ENSMMUG00000018742,NCBIGene:695328,ADCY2,adenylate cyclase 2,ensembl_biomart,True
+ENSMMUG00000062768,ADCYAP1,adenylate cyclase activating polypeptide 1,protein_coding,ENSEMBL:ENSMMUG00000062768,NCBIGene:100424113,ADCYAP1,adenylate cyclase activating polypeptide 1,gene_symbol_match,True
+ENSMMUG00000023345,ADGRL4,adhesion G protein-coupled receptor L4,protein_coding,ENSEMBL:ENSMMUG00000023345,NCBIGene:711589,ADGRL4,adhesion G protein-coupled receptor L4,ensembl_biomart,True
+ENSMMUG00000018976,ADGRV1,adhesion G protein-coupled receptor V1,protein_coding,ENSEMBL:ENSMMUG00000018976,NCBIGene:697794,ADGRV1,adhesion G protein-coupled receptor V1,ensembl_biomart,True
+ENSMMUG00000009107,ALCAM,activated leukocyte cell adhesion molecule,protein_coding,ENSEMBL:ENSMMUG00000009107,NCBIGene:703777,ALCAM,activated leukocyte cell adhesion molecule,ensembl_biomart,True
+ENSMMUG00000017745,ANGPT1,angiopoietin 1,protein_coding,ENSEMBL:ENSMMUG00000017745,NCBIGene:697017,ANGPT1,angiopoietin 1,ensembl_biomart,True
+ENSMMUG00000019734,ANO1,anoctamin 1,protein_coding,ENSEMBL:ENSMMUG00000019734,NCBIGene:708723,ANO1,anoctamin 1,ensembl_biomart,True
+ENSMMUG00000008341,ARHGAP24,Rho GTPase activating protein 24,protein_coding,ENSEMBL:ENSMMUG00000008341,NCBIGene:699614,ARHGAP24,Rho GTPase activating protein 24,ensembl_biomart,True
+ENSMMUG00000015959,ARPP21,cAMP regulated phosphoprotein 21,protein_coding,ENSEMBL:ENSMMUG00000015959,NCBIGene:707139,ARPP21,cAMP regulated phosphoprotein 21,ensembl_biomart,True
+ENSMMUG00000013244,ASIC4,acid sensing ion channel subunit family member 4,protein_coding,ENSEMBL:ENSMMUG00000013244,NCBIGene:703972,ASIC4,acid sensing ion channel subunit family member 4,ensembl_biomart,True
+ENSMMUG00000060797,B2M,beta-2-microglobulin,protein_coding,ENSEMBL:ENSMMUG00000060797,NCBIGene:712428,B2M,beta-2-microglobulin,ensembl_biomart,True
+ENSMMUG00000058487,B3GAT2,"beta-1,3-glucuronyltransferase 2",protein_coding,ENSEMBL:ENSMMUG00000058487,NCBIGene:717157,B3GAT2,"beta-1,3-glucuronyltransferase 2",ensembl_biomart,True
+ENSMMUG00000009736,BACH2,BTB domain and CNC homolog 2,protein_coding,ENSEMBL:ENSMMUG00000009736,NCBIGene:702740,BACH2,BTB domain and CNC homolog 2,ensembl_biomart,True
+ENSMMUG00000021600,BMP6,bone morphotic protein 6,protein_coding,ENSEMBL:ENSMMUG00000021600,NCBIGene:695091,BMP6,bone morphogenetic protein 6,ensembl_biomart,True
+ENSMMUG00000006702,BMPR1B,bone morphotic protein receptor type 1B,protein_coding,ENSEMBL:ENSMMUG00000006702,NCBIGene:705474,BMPR1B,bone morphogenetic protein receptor type 1B,ensembl_biomart,True
+ENSMMUG00000001141,BNC2,basonuclin 2,protein_coding,ENSEMBL:ENSMMUG00000001141,NCBIGene:713291,BNC2,basonuclin zinc finger protein 2,ensembl_biomart,True
+ENSMMUG00000010110,BRINP3,BMP/retinoic acid inducible neural specific 3,protein_coding,ENSEMBL:ENSMMUG00000010110,NCBIGene:713093,BRINP3,BMP/retinoic acid inducible neural specific 3,ensembl_biomart,True
+Blank-0,Blank-0,,,Blank-0,,Blank-0,,,False
+Blank-1,Blank-1,,,Blank-1,,Blank-1,,,False
+Blank-10,Blank-10,,,Blank-10,,Blank-10,,,False
+Blank-11,Blank-11,,,Blank-11,,Blank-11,,,False
+Blank-12,Blank-12,,,Blank-12,,Blank-12,,,False
+Blank-13,Blank-13,,,Blank-13,,Blank-13,,,False
+Blank-14,Blank-14,,,Blank-14,,Blank-14,,,False
+Blank-2,Blank-2,,,Blank-2,,Blank-2,,,False
+Blank-3,Blank-3,,,Blank-3,,Blank-3,,,False
+Blank-4,Blank-4,,,Blank-4,,Blank-4,,,False
+Blank-5,Blank-5,,,Blank-5,,Blank-5,,,False
+Blank-6,Blank-6,,,Blank-6,,Blank-6,,,False
+Blank-7,Blank-7,,,Blank-7,,Blank-7,,,False
+Blank-8,Blank-8,,,Blank-8,,Blank-8,,,False
+Blank-9,Blank-9,,,Blank-9,,Blank-9,,,False
+ENSMMUG00000016545,C1QL2,complement C1q like 2,protein_coding,ENSEMBL:ENSMMUG00000016545,NCBIGene:697776,C1QL2,complement C1q like 2,ensembl_biomart,True
+ENSMMUG00000008693,C3,complement C3,protein_coding,ENSEMBL:ENSMMUG00000008693,NCBIGene:703613,C3,complement C3,ensembl_biomart,True
+ENSMMUG00000009663,C9H10orf90,chromosome 9 C10orf90 homolog,protein_coding,ENSEMBL:ENSMMUG00000009663,NCBIGene:696655,C9H10orf90,chromosome 9 C10orf90 homolog,ensembl_biomart,True
+ENSMMUG00000013737,CA10,carbonic anhydrase 10,protein_coding,ENSEMBL:ENSMMUG00000013737,NCBIGene:704971,CA10,carbonic anhydrase 10,ensembl_biomart,True
+ENSMMUG00000003555,CACNA1A,calcium voltage-gated channel subunit alpha1 A,protein_coding,ENSEMBL:ENSMMUG00000003555,NCBIGene:718291,CACNA1A,calcium voltage-gated channel subunit alpha1 A,ensembl_biomart,True
+ENSMMUG00000017256,CACNA1G,calcium voltage-gated channel subunit alpha1 G,protein_coding,ENSEMBL:ENSMMUG00000017256,NCBIGene:706230,CACNA1G,calcium voltage-gated channel subunit alpha1 G,ensembl_biomart,True
+ENSMMUG00000021543,CADPS2,calcium dependent secretion activator 2,protein_coding,ENSEMBL:ENSMMUG00000021543,NCBIGene:694857,CADPS2,calcium dependent secretion activator 2,ensembl_biomart,True
+ENSMMUG00000006664,CALB1,calbindin 1,protein_coding,ENSEMBL:ENSMMUG00000006664,NCBIGene:677721,CALB1,calbindin 1,ensembl_biomart,True
+ENSMMUG00000008403,CALB2,calbindin 2,protein_coding,ENSEMBL:ENSMMUG00000008403,NCBIGene:106996403,CALB2,calbindin 2,ensembl_biomart,True
+ENSMMUG00000014319,CALCR,calcitonin receptor,protein_coding,ENSEMBL:ENSMMUG00000014319,NCBIGene:701093,CALCR,calcitonin receptor,ensembl_biomart,True
+ENSMMUG00000009447,CALCRL,calcitonin receptor like receptor,protein_coding,ENSEMBL:ENSMMUG00000009447,NCBIGene:708187,CALCRL,calcitonin receptor like receptor,ensembl_biomart,True
+ENSMMUG00000023038,CALY,calcyon neuron specific vesicular protein,protein_coding,ENSEMBL:ENSMMUG00000023038,NCBIGene:702415,CALY,calcyon neuron specific vesicular protein,ensembl_biomart,True
+ENSMMUG00000004328,CCDC178,coiled-coil domain containing 178,protein_coding,ENSEMBL:ENSMMUG00000004328,NCBIGene:707566,CCDC178,coiled-coil domain containing 178,ensembl_biomart,True
+ENSMMUG00000058290,CCDC3,coiled-coil domain containing 3,protein_coding,ENSEMBL:ENSMMUG00000058290,NCBIGene:694884,CCDC3,coiled-coil domain containing 3,ensembl_biomart,True
+ENSMMUG00000000688,CD96,CD96 molecule,protein_coding,ENSEMBL:ENSMMUG00000000688,NCBIGene:706836,CD96,CD96 molecule,ensembl_biomart,True
+ENSMMUG00000005520,CDH11,cadherin 11,protein_coding,ENSEMBL:ENSMMUG00000005520,NCBIGene:708826,CDH11,cadherin 11,ensembl_biomart,True
+ENSMMUG00000020114,CDH13,cadherin 13,protein_coding,ENSEMBL:ENSMMUG00000020114,NCBIGene:718038,CDH13,cadherin 13,ensembl_biomart,True
+ENSMMUG00000012314,CDH4,cadherin 4,protein_coding,ENSEMBL:ENSMMUG00000012314,NCBIGene:720209,CDH4,cadherin 4,ensembl_biomart,True
+ENSMMUG00000004692,CHAT,choline O-acetyltransferase,protein_coding,ENSEMBL:ENSMMUG00000004692,NCBIGene:709977,CHAT,choline O-acetyltransferase,ensembl_biomart,True
+ENSMMUG00000021858,CHODL,chondrolectin,protein_coding,ENSEMBL:ENSMMUG00000021858,NCBIGene:716237,CHODL,chondrolectin,ensembl_biomart,True
+ENSMMUG00000021442,CHRM3,cholinergic receptor muscarinic 3,protein_coding,ENSEMBL:ENSMMUG00000021442,NCBIGene:708901,CHRM3,cholinergic receptor muscarinic 3,ensembl_biomart,True
+ENSMMUG00000011801,CHST9,carbohydrate sulfotransferase 9,protein_coding,ENSEMBL:ENSMMUG00000011801,NCBIGene:703877,CHST9,carbohydrate sulfotransferase 9,ensembl_biomart,True
+ENSMMUG00000060434,CLDN5,claudin 5,protein_coding,ENSEMBL:ENSMMUG00000060434,NCBIGene:711884,CLDN5,claudin 5,gene_symbol_match,True
+ENSMMUG00000000763,CNR1,cannabinoid receptor 1,protein_coding,ENSEMBL:ENSMMUG00000000763,NCBIGene:574142,CNR1,cannabinoid receptor 1,ensembl_biomart,True
+ENSMMUG00000021241,CNTN3,contactin 3,protein_coding,ENSEMBL:ENSMMUG00000021241,NCBIGene:705574,CNTN3,contactin 3,ensembl_biomart,True
+ENSMMUG00000011514,COCH,cochlin,protein_coding,ENSEMBL:ENSMMUG00000011514,NCBIGene:717114,COCH,cochlin,ensembl_biomart,True
+ENSMMUG00000019261,COL12A1,collagen type XII alpha 1 chain,protein_coding,ENSEMBL:ENSMMUG00000019261,NCBIGene:717820,COL12A1,collagen type XII alpha 1 chain,ensembl_biomart,True
+ENSMMUG00000056386,COL24A1,collagen type XXIV alpha 1 chain,protein_coding,ENSEMBL:ENSMMUG00000056386,NCBIGene:711713,COL24A1,collagen type XXIV alpha 1 chain,ensembl_biomart,True
+ENSMMUG00000017703,COL25A1,collagen type XXV alpha 1 chain,protein_coding,ENSEMBL:ENSMMUG00000017703,NCBIGene:697122,COL25A1,collagen type XXV alpha 1 chain,ensembl_biomart,True
+ENSMMUG00000021290,COL5A2,collagen type V alpha 2 chain,protein_coding,ENSEMBL:ENSMMUG00000021290,NCBIGene:712935,COL5A2,collagen type V alpha 2 chain,ensembl_biomart,True
+ENSMMUG00000003277,CPNE4,copine 4,protein_coding,ENSEMBL:ENSMMUG00000003277,NCBIGene:719231,CPNE4,copine 4,ensembl_biomart,True
+ENSMMUG00000013666,CPNE8,copine 8,protein_coding,ENSEMBL:ENSMMUG00000013666,NCBIGene:114669741,CPNE8,copine 8,ensembl_biomart,True
+ENSMMUG00000000130,CSGALNACT1,chondroitin sulfate N-acetylgalactosaminyltransferase 1,protein_coding,ENSEMBL:ENSMMUG00000000130,NCBIGene:704901,CSGALNACT1,chondroitin sulfate N-acetylgalactosaminyltransferase 1,ensembl_biomart,True
+ENSMMUG00000001909,CUX2,cut like homeobox 2,protein_coding,ENSEMBL:ENSMMUG00000001909,NCBIGene:712795,CUX2,cut like homeobox 2,ensembl_biomart,True
+ENSMMUG00000004771,CXCL14,C-X-C motif chemokine ligand 14,protein_coding,ENSEMBL:ENSMMUG00000004771,NCBIGene:712076,CXCL14,C-X-C motif chemokine ligand 14,ensembl_biomart,True
+ENSMMUG00000013412,CYB561,cytochrome b561,protein_coding,ENSEMBL:ENSMMUG00000013412,NCBIGene:717700,CYB561,cytochrome b561,ensembl_biomart,True
+ENSMMUG00000016777,DACH2,dachshund family transcription factor 2,protein_coding,ENSEMBL:ENSMMUG00000016777,NCBIGene:694923,DACH2,dachshund family transcription factor 2,ensembl_biomart,True
+ENSMMUG00000013999,DCC,DCC netrin 1 receptor,protein_coding,ENSEMBL:ENSMMUG00000013999,NCBIGene:693352,DCC,DCC netrin 1 receptor,ensembl_biomart,True
+ENSMMUG00000043966,DDX3Y,DEAD-box helicase 3 Y-linked,protein_coding,ENSEMBL:ENSMMUG00000043966,NCBIGene:100270694,DDX3Y,DEAD-box helicase 3 Y-linked,ensembl_biomart,True
+ENSMMUG00000021972,DGKG,diacylglycerol kinase gamma,protein_coding,ENSEMBL:ENSMMUG00000021972,NCBIGene:699967,DGKG,diacylglycerol kinase gamma,ensembl_biomart,True
+ENSMMUG00000019345,DMD,dystrophin,protein_coding,ENSEMBL:ENSMMUG00000019345,NCBIGene:708073,DMD,dystrophin,ensembl_biomart,True
+ENSMMUG00000018139,DOCK10,dedicator of cytokinesis 10,protein_coding,ENSEMBL:ENSMMUG00000018139,NCBIGene:707649,DOCK10,dedicator of cytokinesis 10,ensembl_biomart,True
+ENSMMUG00000016351,DPF3,double PHD fingers 3,protein_coding,ENSEMBL:ENSMMUG00000016351,NCBIGene:714778,DPF3,double PHD fingers 3,gene_symbol_match,True
+ENSMMUG00000021403,DPP10,dipeptidyl peptidase like 10,protein_coding,ENSEMBL:ENSMMUG00000021403,NCBIGene:714671,DPP10,dipeptidyl peptidase like 10,ensembl_biomart,True
+ENSMMUG00000020726,DPYD,dihydropyrimidine dehydrogenase,protein_coding,ENSEMBL:ENSMMUG00000020726,NCBIGene:715672,DPYD,dihydropyrimidine dehydrogenase,ensembl_biomart,True
+ENSMMUG00000005147,DRD1,dopamine receptor D1,protein_coding,ENSEMBL:ENSMMUG00000005147,NCBIGene:697796,DRD1,dopamine receptor D1,ensembl_biomart,True
+ENSMMUG00000014334,DRD2,dopamine receptor D2,protein_coding,ENSEMBL:ENSMMUG00000014334,NCBIGene:694181,DRD2,dopamine receptor D2,ensembl_biomart,True
+ENSMMUG00000005174,DSCAM,DS cell adhesion molecule,protein_coding,ENSEMBL:ENSMMUG00000005174,NCBIGene:722556,DSCAM,DS cell adhesion molecule,ensembl_biomart,True
+ENSMMUG00000021696,EBF1,EBF transcription factor 1,protein_coding,ENSEMBL:ENSMMUG00000021696,NCBIGene:694086,EBF1,EBF transcription factor 1,ensembl_biomart,True
+ENSMMUG00000011447,EBF3,EBF transcription factor 3,protein_coding,ENSEMBL:ENSMMUG00000011447,NCBIGene:713536,EBF3,EBF transcription factor 3,ensembl_biomart,True
+ENSMMUG00000007661,EDIL3,EGF like repeats and discoidin domains 3,protein_coding,ENSEMBL:ENSMMUG00000007661,NCBIGene:693315,EDIL3,EGF like repeats and discoidin domains 3,ensembl_biomart,True
+ENSMMUG00000010038,ELAVL2,ELAV like RNA binding protein 2,protein_coding,ENSEMBL:ENSMMUG00000010038,NCBIGene:708195,ELAVL2,ELAV like RNA binding protein 2,ensembl_biomart,True
+ENSMMUG00000008242,EPHA3,EPH receptor A3,protein_coding,ENSEMBL:ENSMMUG00000008242,NCBIGene:694583,EPHA3,EPH receptor A3,ensembl_biomart,True
+ENSMMUG00000011300,EPYC,epiphycan,protein_coding,ENSEMBL:ENSMMUG00000011300,NCBIGene:709645,EPYC,epiphycan,ensembl_biomart,True
+ENSMMUG00000001674,ERBB4,erb-b2 receptor tyrosine kinase 4,protein_coding,ENSEMBL:ENSMMUG00000001674,NCBIGene:693341,ERBB4,erb-b2 receptor tyrosine kinase 4,ensembl_biomart,True
+ENSMMUG00000014167,ESRRG,estrogen related receptor gamma,protein_coding,ENSEMBL:ENSMMUG00000014167,NCBIGene:106992350,ESRRG,estrogen related receptor gamma,ensembl_biomart,True
+ENSMMUG00000011903,ETNPPL,ethanolamine-phosphate phospho-lyase,protein_coding,ENSEMBL:ENSMMUG00000011903,NCBIGene:696880,ETNPPL,ethanolamine-phosphate phospho-lyase,ensembl_biomart,True
+ENSMMUG00000039167,ETV1,ETS variant transcription factor 1,protein_coding,ENSEMBL:ENSMMUG00000039167,NCBIGene:106997505,ETV1,ETS variant transcription factor 1,ensembl_biomart,True
+ENSMMUG00000013610,ETV5,ETS variant transcription factor 5,protein_coding,ENSEMBL:ENSMMUG00000013610,NCBIGene:700907,ETV5,ETS variant transcription factor 5,ensembl_biomart,True
+ENSMMUG00000005745,EYA4,EYA transcriptional coactivator and phosphatase 4,protein_coding,ENSEMBL:ENSMMUG00000005745,NCBIGene:707904,EYA4,EYA transcriptional coactivator and phosphatase 4,ensembl_biomart,True
+ENSMMUG00000001248,F13A1,coagulation factor XIII A chain,protein_coding,ENSEMBL:ENSMMUG00000001248,NCBIGene:711264,F13A1,coagulation factor XIII A chain,ensembl_biomart,True
+ENSMMUG00000011810,FAT4,FAT atypical cadherin 4,protein_coding,ENSEMBL:ENSMMUG00000011810,NCBIGene:711867,FAT4,FAT atypical cadherin 4,ensembl_biomart,True
+ENSMMUG00000010682,FBN2,fibrillin 2,protein_coding,ENSEMBL:ENSMMUG00000010682,NCBIGene:704896,FBN2,fibrillin 2,ensembl_biomart,True
+ENSMMUG00000013364,FBXL7,F-box and leucine rich repeat protein 7,protein_coding,ENSEMBL:ENSMMUG00000013364,NCBIGene:699367,FBXL7,F-box and leucine rich repeat protein 7,ensembl_biomart,True
+ENSMMUG00000009594,FGFR2,fibroblast growth factor receptor 2,protein_coding,ENSEMBL:ENSMMUG00000009594,NCBIGene:715949,FGFR2,fibroblast growth factor receptor 2,ensembl_biomart,True
+ENSMMUG00000012832,FHIT,fragile histidine triad diadenosine triphosphatase,protein_coding,ENSEMBL:ENSMMUG00000012832,NCBIGene:700974,FHIT,fragile histidine triad diadenosine triphosphatase,ensembl_biomart,True
+ENSMMUG00000023611,FIGN,"fidgetin, microtubule severing factor",protein_coding,ENSEMBL:ENSMMUG00000023611,NCBIGene:702456,FIGN,"fidgetin, microtubule severing factor",ensembl_biomart,True
+ENSMMUG00000012596,FOLH1,folate hydrolase 1,protein_coding,ENSEMBL:ENSMMUG00000012596,NCBIGene:707714,FOLH1B,Putative N-acetylated-alpha-linked acidic dipeptidase,ensembl_biomart,True
+ENSMMUG00000008005,FOXP2,forkhead box P2,protein_coding,ENSEMBL:ENSMMUG00000008005,NCBIGene:613237,FOXP2,forkhead box P2,ensembl_biomart,True
+ENSMMUG00000012233,GAD2,glutamate decarboxylase 2,protein_coding,ENSEMBL:ENSMMUG00000012233,NCBIGene:613029,GAD2,glutamate decarboxylase 2,ensembl_biomart,True
+ENSMMUG00000004777,GALNT18,polypeptide N-acetylgalactosaminyltransferase 18,protein_coding,ENSEMBL:ENSMMUG00000004777,NCBIGene:701790,GALNT18,polypeptide N-acetylgalactosaminyltransferase 18,ensembl_biomart,True
+ENSMMUG00000016767,GALNTL6,polypeptide N-acetylgalactosaminyltransferase like 6,protein_coding,ENSEMBL:ENSMMUG00000016767,NCBIGene:695898,GALNTL6,polypeptide N-acetylgalactosaminyltransferase like 6,ensembl_biomart,True
+ENSMMUG00000006944,GATA3,GATA binding protein 3,protein_coding,ENSEMBL:ENSMMUG00000006944,NCBIGene:713840,GATA3,GATA binding protein 3,ensembl_biomart,True
+ENSMMUG00000043445,GBX1,gastrulation brain homeobox 1,protein_coding,ENSEMBL:ENSMMUG00000043445,NCBIGene:714193,GBX1,gastrulation brain homeobox 1,ensembl_biomart,True
+ENSMMUG00000019196,GDA,guanine deaminase,protein_coding,ENSEMBL:ENSMMUG00000019196,NCBIGene:701796,GDA,guanine deaminase,ensembl_biomart,True
+ENSMMUG00000013115,GFAP,glial fibrillary acidic protein,protein_coding,ENSEMBL:ENSMMUG00000013115,NCBIGene:712941,GFAP,glial fibrillary acidic protein,ensembl_biomart,True
+ENSMMUG00000001803,GJA5,gap junction protein alpha 5,protein_coding,ENSEMBL:ENSMMUG00000001803,NCBIGene:701163,GJA5,gap junction protein alpha 5,ensembl_biomart,True
+ENSMMUG00000013614,GLI3,GLI family zinc finger 3,protein_coding,ENSEMBL:ENSMMUG00000013614,NCBIGene:702494,GLI3,GLI family zinc finger 3,ensembl_biomart,True
+ENSMMUG00000057568,GLIS3,GLIS family zinc finger 3,protein_coding,ENSEMBL:ENSMMUG00000057568,NCBIGene:694900,GLIS3,GLIS family zinc finger 3,ensembl_biomart,True
+ENSMMUG00000008868,GLRA3,glycine receptor alpha 3,protein_coding,ENSEMBL:ENSMMUG00000008868,NCBIGene:697984,GLRA3,glycine receptor alpha 3,ensembl_biomart,True
+ENSMMUG00000011376,GPC5,glypican 5,protein_coding,ENSEMBL:ENSMMUG00000011376,NCBIGene:100428701,GPC5,glypican 5,ensembl_biomart,True
+ENSMMUG00000000529,GPC6,glypican 6,protein_coding,ENSEMBL:ENSMMUG00000000529,NCBIGene:695367,GPC6,glypican 6,ensembl_biomart,True
+ENSMMUG00000004886,GRIK1,glutamate ionotropic receptor kainate type subunit 1,protein_coding,ENSEMBL:ENSMMUG00000004886,NCBIGene:705699,GRIK1,glutamate ionotropic receptor kainate type subunit 1,ensembl_biomart,True
+ENSMMUG00000009679,GRIK3,glutamate ionotropic receptor kainate type subunit 3,protein_coding,ENSEMBL:ENSMMUG00000009679,NCBIGene:713545,GRIK3,glutamate ionotropic receptor kainate type subunit 3,ensembl_biomart,True
+ENSMMUG00000016675,GRIN3A,glutamate ionotropic receptor NMDA type subunit 3A,protein_coding,ENSEMBL:ENSMMUG00000016675,NCBIGene:716892,GRIN3A,glutamate ionotropic receptor NMDA type subunit 3A,ensembl_biomart,True
+ENSMMUG00000020592,GSE1,Gse1 coiled-coil protein,protein_coding,ENSEMBL:ENSMMUG00000020592,NCBIGene:693298,GSE1,Gse1 coiled-coil protein,ensembl_biomart,True
+ENSMMUG00000008265,GULP1,GULP PTB domain containing engulfment adaptor 1,protein_coding,ENSEMBL:ENSMMUG00000008265,NCBIGene:708601,GULP1,GULP PTB domain containing engulfment adaptor 1,ensembl_biomart,True
+ENSMMUG00000061282,HAPLN1,hyaluronan and proteoglycan link protein 1,protein_coding,ENSEMBL:ENSMMUG00000061282,NCBIGene:712501,HAPLN1,hyaluronan and proteoglycan link protein 1,ensembl_biomart,True
+ENSMMUG00000059786,HCN1,hyperpolarization activated cyclic nucleotide gated potassium channel 1,protein_coding,ENSEMBL:ENSMMUG00000059786,NCBIGene:704286,HCN1,hyperpolarization activated cyclic nucleotide gated potassium channel 1,ensembl_biomart,True
+ENSMMUG00000001395,HCRTR2,hypocretin receptor 2,protein_coding,ENSEMBL:ENSMMUG00000001395,NCBIGene:711662,HCRTR2,hypocretin receptor 2,ensembl_biomart,True
+ENSMMUG00000017302,HPCA,hippocalcin,protein_coding,ENSEMBL:ENSMMUG00000017302,NCBIGene:710249,HPCA,hippocalcin,ensembl_biomart,True
+ENSMMUG00000020440,HPCAL1,hippocalcin like 1,protein_coding,ENSEMBL:ENSMMUG00000020440,NCBIGene:695395,HPCAL1,hippocalcin like 1,ensembl_biomart,True
+ENSMMUG00000057856,HS3ST4,heparan sulfate-glucosamine 3-sulfotransferase 4,protein_coding,ENSEMBL:ENSMMUG00000057856,NCBIGene:703383,HS3ST4,heparan sulfate-glucosamine 3-sulfotransferase 4,ensembl_biomart,True
+ENSMMUG00000050295,HS3ST5,heparan sulfate-glucosamine 3-sulfotransferase 5,protein_coding,ENSEMBL:ENSMMUG00000050295,NCBIGene:693684,HS3ST5,heparan sulfate-glucosamine 3-sulfotransferase 5,ensembl_biomart,True
+ENSMMUG00000005847,HS6ST3,heparan sulfate 6-O-sulfotransferase 3,protein_coding,ENSEMBL:ENSMMUG00000005847,NCBIGene:698535,HS6ST3,heparan sulfate 6-O-sulfotransferase 3,ensembl_biomart,True
+ENSMMUG00000009607,HTR2C,5-hydroxytryptamine receptor 2C,protein_coding,ENSEMBL:ENSMMUG00000009607,NCBIGene:708141,HTR2C,5-hydroxytryptamine receptor 2C,ensembl_biomart,True
+ENSMMUG00000020737,IL1R1,interleukin 1 receptor type 1,protein_coding,ENSEMBL:ENSMMUG00000020737,NCBIGene:711726,IL1R1,interleukin 1 receptor type 1,ensembl_biomart,True
+ENSMMUG00000006683,IL1RAPL2,interleukin 1 receptor accessory protein like 2,protein_coding,ENSEMBL:ENSMMUG00000006683,NCBIGene:699765,IL1RAPL2,interleukin 1 receptor accessory protein like 2,ensembl_biomart,True
+ENSMMUG00000005802,IRX2,iroquois homeobox 2,protein_coding,ENSEMBL:ENSMMUG00000005802,NCBIGene:695599,IRX2,iroquois homeobox 2,ensembl_biomart,True
+ENSMMUG00000000300,ITGA4,integrin subunit alpha 4,protein_coding,ENSEMBL:ENSMMUG00000000300,NCBIGene:704745,ITGA4,integrin subunit alpha 4,ensembl_biomart,True
+ENSMMUG00000021927,ITGA9,integrin subunit alpha 9,protein_coding,ENSEMBL:ENSMMUG00000021927,NCBIGene:106992270,ITGA9,integrin subunit alpha 9,ensembl_biomart,True
+ENSMMUG00000013770,KCNB2,potassium voltage-gated channel subfamily B member 2,protein_coding,ENSEMBL:ENSMMUG00000013770,NCBIGene:695006,KCNB2,potassium voltage-gated channel subfamily B member 2,ensembl_biomart,True
+ENSMMUG00000050825,KCND3,potassium voltage-gated channel subfamily D member 3,protein_coding,ENSEMBL:ENSMMUG00000050825,NCBIGene:641437,KCND3,potassium voltage-gated channel subfamily D member 3,ensembl_biomart,True
+ENSMMUG00000019591,KCNH7,potassium voltage-gated channel subfamily H member 7,protein_coding,ENSEMBL:ENSMMUG00000019591,NCBIGene:702259,KCNH7,potassium voltage-gated channel subfamily H member 7,ensembl_biomart,True
+ENSMMUG00000005370,KCNH8,potassium voltage-gated channel subfamily H member 8,protein_coding,ENSEMBL:ENSMMUG00000005370,NCBIGene:697225,KCNH8,potassium voltage-gated channel subfamily H member 8,ensembl_biomart,True
+ENSMMUG00000009171,KCNIP1,potassium voltage-gated channel interacting protein 1,protein_coding,ENSEMBL:ENSMMUG00000009171,NCBIGene:706021,KCNIP1,potassium voltage-gated channel interacting protein 1,ensembl_biomart,True
+ENSMMUG00000007096,KCNJ3,potassium inwardly rectifying channel subfamily J member 3,protein_coding,ENSEMBL:ENSMMUG00000007096,NCBIGene:696473,KCNJ3,potassium inwardly rectifying channel subfamily J member 3,ensembl_biomart,True
+ENSMMUG00000021496,KCNT1,potassium sodium-activated channel subfamily T member 1,protein_coding,ENSEMBL:ENSMMUG00000021496,NCBIGene:721830,KCNT1,potassium sodium-activated channel subfamily T member 1,ensembl_biomart,True
+ENSMMUG00000021082,KCNT2,potassium sodium-activated channel subfamily T member 2,protein_coding,ENSEMBL:ENSMMUG00000021082,NCBIGene:711399,KCNT2,potassium sodium-activated channel subfamily T member 2,ensembl_biomart,True
+ENSMMUG00000000149,KCTD17,potassium channel tetramerization domain containing 17,protein_coding,ENSEMBL:ENSMMUG00000000149,NCBIGene:696210,KCTD17,potassium channel tetramerization domain containing 17,ensembl_biomart,True
+ENSMMUG00000017912,KCTD8,potassium channel tetramerization domain containing 8,protein_coding,ENSEMBL:ENSMMUG00000017912,NCBIGene:703107,KCTD8,potassium channel tetramerization domain containing 8,ensembl_biomart,True
+ENSMMUG00000064741,KHDRBS2,"KH RNA binding domain containing, signal transduction associated 2",protein_coding,ENSEMBL:ENSMMUG00000064741,NCBIGene:713180,KHDRBS2,"KH RNA binding domain containing, signal transduction associated 2",ensembl_biomart,True
+ENSMMUG00000008376,KIAA1217,KIAA1217,protein_coding,ENSEMBL:ENSMMUG00000008376,NCBIGene:705851,KIAA1217,KIAA1217,ensembl_biomart,True
+ENSMMUG00000006931,KIRREL3,kirre like nephrin family adhesion molecule 3,protein_coding,ENSEMBL:ENSMMUG00000006931,NCBIGene:714534,KIRREL3,kirre like nephrin family adhesion molecule 3,ensembl_biomart,True
+ENSMMUG00000016030,KLHL29,kelch like family member 29,protein_coding,ENSEMBL:ENSMMUG00000016030,NCBIGene:718309,KLHL29,kelch like family member 29,ensembl_biomart,True
+ENSMMUG00000016302,L3MBTL4,L3MBTL histone methyl-lysine binding protein 4,protein_coding,ENSEMBL:ENSMMUG00000016302,NCBIGene:707460,L3MBTL4,L3MBTL histone methyl-lysine binding protein 4,ensembl_biomart,True
+ENSMMUG00000003276,LAMP5,lysosomal associated membrane protein family member 5,protein_coding,ENSEMBL:ENSMMUG00000003276,NCBIGene:718433,LAMP5,lysosomal associated membrane protein family member 5,ensembl_biomart,True
+ENSMMUG00000007093,LDLRAD3,low density lipoprotein receptor class A domain containing 3,protein_coding,ENSEMBL:ENSMMUG00000007093,NCBIGene:717748,LDLRAD3,low density lipoprotein receptor class A domain containing 3,ensembl_biomart,True
+ENSMMUG00000011453,LHX6,LIM homeobox 6,protein_coding,ENSEMBL:ENSMMUG00000011453,NCBIGene:698587,LHX6,LIM homeobox 6,ensembl_biomart,True
+ENSMMUG00000005287,LHX8,LIM homeobox 8,protein_coding,ENSEMBL:ENSMMUG00000005287,NCBIGene:709153,LHX8,LIM homeobox 8,ensembl_biomart,True
+ENSMMUG00000017383,LMO4,LIM domain only 4,protein_coding,ENSEMBL:ENSMMUG00000017383,NCBIGene:712752,LMO4,LIM domain only 4,ensembl_biomart,True
+ENSMMUG00000023415,LRMDA,leucine rich melanocyte differentiation associated,protein_coding,ENSEMBL:ENSMMUG00000023415,NCBIGene:703805,LRMDA,leucine rich melanocyte differentiation associated,ensembl_biomart,True
+ENSMMUG00000017143,LRP2,LDL receptor related protein 2,protein_coding,ENSEMBL:ENSMMUG00000017143,NCBIGene:705786,LRP2,LDL receptor related protein 2,ensembl_biomart,True
+ENSMMUG00000020430,LUZP2,leucine zipper protein 2,protein_coding,ENSEMBL:ENSMMUG00000020430,NCBIGene:702894,LUZP2,leucine zipper protein 2,ensembl_biomart,True
+ENSMMUG00000014806,MAML2,mastermind like transcriptional coactivator 2,protein_coding,ENSEMBL:ENSMMUG00000014806,NCBIGene:700074,MAML2,mastermind like transcriptional coactivator 2,ensembl_biomart,True
+ENSMMUG00000021998,MAML3,mastermind like transcriptional coactivator 3,protein_coding,ENSEMBL:ENSMMUG00000021998,NCBIGene:697863,MAML3,mastermind like transcriptional coactivator 3,ensembl_biomart,True
+ENSMMUG00000000808,MCHR2,melanin concentrating hormone receptor 2,protein_coding,ENSEMBL:ENSMMUG00000000808,NCBIGene:574369,MCHR2,melanin concentrating hormone receptor 2,ensembl_biomart,True
+ENSMMUG00000003725,MDGA1,MAM domain containing glycosylphosphatidylinositol anchor 1,protein_coding,ENSEMBL:ENSMMUG00000003725,NCBIGene:719423,MDGA1,MAM domain containing glycosylphosphatidylinositol anchor 1,ensembl_biomart,True
+ENSMMUG00000018827,MEGF10,multiple EGF like domains 10,protein_coding,ENSEMBL:ENSMMUG00000018827,NCBIGene:703899,MEGF10,multiple EGF like domains 10,ensembl_biomart,True
+ENSMMUG00000011216,MEIS1,Meis homeobox 1,protein_coding,ENSEMBL:ENSMMUG00000011216,NCBIGene:697685,MEIS1,Meis homeobox 1,ensembl_biomart,True
+ENSMMUG00000006840,MEIS2,Meis homeobox 2,protein_coding,ENSEMBL:ENSMMUG00000006840,NCBIGene:699748,MEIS2,Meis homeobox 2,ensembl_biomart,True
+ENSMMUG00000006662,MME,membrane metalloendopeptidase,protein_coding,ENSEMBL:ENSMMUG00000006662,NCBIGene:707667,MME,membrane metalloendopeptidase,ensembl_biomart,True
+ENSMMUG00000059107,MORN5,MORN repeat containing 5,protein_coding,ENSEMBL:ENSMMUG00000059107,NCBIGene:106993614,MORN5,MORN repeat containing 5,ensembl_biomart,True
+ENSMMUG00000004996,MOXD1,monooxygenase DBH like 1,protein_coding,ENSEMBL:ENSMMUG00000004996,NCBIGene:709771,MOXD1,monooxygenase DBH like 1,ensembl_biomart,True
+ENSMMUG00000022590,MPPED1,metallophosphoesterase domain containing 1,protein_coding,ENSEMBL:ENSMMUG00000022590,NCBIGene:715021,MPPED1,metallophosphoesterase domain containing 1,ensembl_biomart,True
+ENSMMUG00000021231,MYO16,myosin XVI,protein_coding,ENSEMBL:ENSMMUG00000021231,NCBIGene:696674,MYO16,myosin XVI,ensembl_biomart,True
+ENSMMUG00000001761,MYO1B,myosin IB,protein_coding,ENSEMBL:ENSMMUG00000001761,NCBIGene:694510,MYO1B,myosin IB,ensembl_biomart,True
+ENSMMUG00000004300,NCAM2,neural cell adhesion molecule 2,protein_coding,ENSEMBL:ENSMMUG00000004300,NCBIGene:709322,NCAM2,neural cell adhesion molecule 2,ensembl_biomart,True
+ENSMMUG00000045491,NCKAP5,NCK associated protein 5,protein_coding,ENSEMBL:ENSMMUG00000045491,NCBIGene:713453,NCKAP5,NCK associated protein 5,ensembl_biomart,True
+ENSMMUG00000002883,NDST4,N-deacetylase and N-sulfotransferase 4,protein_coding,ENSEMBL:ENSMMUG00000002883,NCBIGene:703224,NDST4,N-deacetylase and N-sulfotransferase 4,ensembl_biomart,True
+ENSMMUG00000009055,NELL1,neural EGFL like 1,protein_coding,ENSEMBL:ENSMMUG00000009055,NCBIGene:701438,NELL1,neural EGFL like 1,ensembl_biomart,True
+ENSMMUG00000014697,NFIB,nuclear factor I B,protein_coding,ENSEMBL:ENSMMUG00000014697,NCBIGene:714098,NFIB,nuclear factor I B,ensembl_biomart,True
+ENSMMUG00000009144,NKAIN3,sodium/potassium transporting ATPase interacting 3,protein_coding,ENSEMBL:ENSMMUG00000009144,NCBIGene:106999785,NKAIN3,sodium/potassium transporting ATPase interacting 3,ensembl_biomart,True
+ENSMMUG00000009818,NPY,neuropeptide Y,protein_coding,ENSEMBL:ENSMMUG00000009818,NCBIGene:574114,NPY,neuropeptide Y,ensembl_biomart,True
+ENSMMUG00000005430,NR2F2,nuclear receptor subfamily 2 group F member 2,protein_coding,ENSEMBL:ENSMMUG00000005430,NCBIGene:707483,NR2F2,nuclear receptor subfamily 2 group F member 2,ensembl_biomart,True
+ENSMMUG00000017380,NRG3,neuregulin 3,protein_coding,ENSEMBL:ENSMMUG00000017380,NCBIGene:699268,NRG3,neuregulin 3,ensembl_biomart,True
+ENSMMUG00000017588,NRP1,neuropilin 1,protein_coding,ENSEMBL:ENSMMUG00000017588,NCBIGene:697755,NRP1,neuropilin 1,ensembl_biomart,True
+ENSMMUG00000055290,NTN1,netrin 1,protein_coding,ENSEMBL:ENSMMUG00000055290,NCBIGene:717645,NTN1,netrin 1,ensembl_biomart,True
+ENSMMUG00000003676,NWD2,NACHT and WD repeat domain containing 2,protein_coding,ENSEMBL:ENSMMUG00000003676,NCBIGene:702906,NWD2,NACHT and WD repeat domain containing 2,ensembl_biomart,True
+ENSMMUG00000009711,NXPH1,neurexophilin 1,protein_coding,ENSEMBL:ENSMMUG00000009711,NCBIGene:574215,NXPH1,neurexophilin 1,ensembl_biomart,True
+ENSMMUG00000006780,OLFM3,olfactomedin 3,protein_coding,ENSEMBL:ENSMMUG00000006780,NCBIGene:712685,OLFM3,olfactomedin 3,ensembl_biomart,True
+ENSMMUG00000001425,ONECUT1,one cut homeobox 1,protein_coding,ENSEMBL:ENSMMUG00000001425,NCBIGene:696311,ONECUT1,one cut homeobox 1,ensembl_biomart,True
+ENSMMUG00000016939,OSBPL3,oxysterol binding protein like 3,protein_coding,ENSEMBL:ENSMMUG00000016939,NCBIGene:703212,OSBPL3,oxysterol binding protein like 3,ensembl_biomart,True
+ENSMMUG00000038006,OTX2,orthodenticle homeobox 2,protein_coding,ENSEMBL:ENSMMUG00000038006,NCBIGene:698501,OTX2,orthodenticle homeobox 2,ensembl_biomart,True
+ENSMMUG00000002361,PALM2AKAP2,PALM2 and AKAP2 fusion,protein_coding,ENSEMBL:ENSMMUG00000002361,NCBIGene:709841,PALM2AKAP2,PALM2 and AKAP2 fusion,ensembl_biomart,True
+ENSMMUG00000014814,PARD3B,par-3 family cell polarity regulator beta,protein_coding,ENSEMBL:ENSMMUG00000014814,NCBIGene:707941,PARD3B,par-3 family cell polarity regulator beta,ensembl_biomart,True
+ENSMMUG00000016810,PAX6,paired box 6,protein_coding,ENSEMBL:ENSMMUG00000016810,NCBIGene:695746,PAX6,paired box 6,ensembl_biomart,True
+ENSMMUG00000011578,PAX8,paired box 8,protein_coding,ENSEMBL:ENSMMUG00000011578,NCBIGene:701906,PAX8,paired box 8,ensembl_biomart,True
+ENSMMUG00000022272,PCDH17,protocadherin 17,protein_coding,ENSEMBL:ENSMMUG00000022272,NCBIGene:695637,PCDH17,protocadherin 17,ensembl_biomart,True
+ENSMMUG00000011078,PCDH19,protocadherin 19,protein_coding,ENSEMBL:ENSMMUG00000011078,NCBIGene:703042,PCDH19,protocadherin 19,ensembl_biomart,True
+ENSMMUG00000005134,PCSK1,proprotein convertase subtilisin/kexin type 1,protein_coding,ENSEMBL:ENSMMUG00000005134,NCBIGene:699742,PCSK1,proprotein convertase subtilisin/kexin type 1,ensembl_biomart,True
+ENSMMUG00000016469,PCSK1N,proprotein convertase subtilisin/kexin type 1 inhibitor,protein_coding,ENSEMBL:ENSMMUG00000016469,NCBIGene:714789,PCSK1N,proprotein convertase subtilisin/kexin type 1 inhibitor,ensembl_biomart,True
+ENSMMUG00000022023,PCSK5,proprotein convertase subtilisin/kexin type 5,protein_coding,ENSEMBL:ENSMMUG00000022023,NCBIGene:704428,PCSK5,proprotein convertase subtilisin/kexin type 5,ensembl_biomart,True
+ENSMMUG00000001625,PDE1C,phosphodiesterase 1C,protein_coding,ENSEMBL:ENSMMUG00000001625,NCBIGene:693937,PDE1C,phosphodiesterase 1C,ensembl_biomart,True
+ENSMMUG00000008269,PDE3A,phosphodiesterase 3A,protein_coding,ENSEMBL:ENSMMUG00000008269,NCBIGene:704524,PDE3A,phosphodiesterase 3A,ensembl_biomart,True
+ENSMMUG00000007490,PDE4B,phosphodiesterase 4B,protein_coding,ENSEMBL:ENSMMUG00000007490,NCBIGene:699309,PDE4B,phosphodiesterase 4B,ensembl_biomart,True
+ENSMMUG00000012132,PDE4D,phosphodiesterase 4D,protein_coding,ENSEMBL:ENSMMUG00000012132,NCBIGene:712180,PDE4D,phosphodiesterase 4D,ensembl_biomart,True
+ENSMMUG00000005353,PDGFD,platelet derived growth factor D,protein_coding,ENSEMBL:ENSMMUG00000005353,NCBIGene:704310,PDGFD,platelet derived growth factor D,ensembl_biomart,True
+ENSMMUG00000022246,PDLIM5,PDZ and LIM domain 5,protein_coding,ENSEMBL:ENSMMUG00000022246,NCBIGene:705358,PDLIM5,PDZ and LIM domain 5,ensembl_biomart,True
+ENSMMUG00000002641,PDZRN4,PDZ domain containing ring finger 4,protein_coding,ENSEMBL:ENSMMUG00000002641,NCBIGene:698816,PDZRN4,PDZ domain containing ring finger 4,ensembl_biomart,True
+ENSMMUG00000011809,PECAM1,platelet and endothelial cell adhesion molecule 1,protein_coding,ENSEMBL:ENSMMUG00000011809,NCBIGene:718302,PECAM1,platelet and endothelial cell adhesion molecule 1,ensembl_biomart,True
+ENSMMUG00000006775,PENK,proenkephalin,protein_coding,ENSEMBL:ENSMMUG00000006775,NCBIGene:696649,PENK,proenkephalin,ensembl_biomart,True
+ENSMMUG00000011322,PITX2,paired like homeodomain 2,protein_coding,ENSEMBL:ENSMMUG00000011322,NCBIGene:699737,PITX2,paired like homeodomain 2,ensembl_biomart,True
+ENSMMUG00000051450,PLA2R1,phospholipase A2 receptor 1,protein_coding,ENSEMBL:ENSMMUG00000051450,NCBIGene:700191,PLA2R1,phospholipase A2 receptor 1,ensembl_biomart,True
+ENSMMUG00000001608,PLCE1,phospholipase C epsilon 1,protein_coding,ENSEMBL:ENSMMUG00000001608,NCBIGene:701758,PLCE1,phospholipase C epsilon 1,ensembl_biomart,True
+ENSMMUG00000023289,PLD1,phospholipase D1,protein_coding,ENSEMBL:ENSMMUG00000023289,NCBIGene:694963,PLD1,phospholipase D1,ensembl_biomart,True
+ENSMMUG00000000388,PLEC,plectin,protein_coding,ENSEMBL:ENSMMUG00000000388,NCBIGene:699517,PLEC,plectin,ensembl_biomart,True
+ENSMMUG00000015370,PLXDC2,plexin domain containing 2,protein_coding,ENSEMBL:ENSMMUG00000015370,NCBIGene:702523,PLXDC2,plexin domain containing 2,ensembl_biomart,True
+ENSMMUG00000000680,PMFBP1,polyamine modulated factor 1 binding protein 1,protein_coding,ENSEMBL:ENSMMUG00000000680,NCBIGene:706402,PMFBP1,polyamine modulated factor 1 binding protein 1,ensembl_biomart,True
+ENSMMUG00000017461,PNO1,partner of NOB1 homolog,protein_coding,ENSEMBL:ENSMMUG00000017461,NCBIGene:100337566,PNO1,partner of NOB1 homolog,ensembl_biomart,True
+ENSMMUG00000017106,POU6F2,POU class 6 homeobox 2,protein_coding,ENSEMBL:ENSMMUG00000017106,NCBIGene:712105,POU6F2,POU class 6 homeobox 2,ensembl_biomart,True
+ENSMMUG00000001405,PPP1R1B,protein phosphatase 1 regulatory inhibitor subunit 1B,protein_coding,ENSEMBL:ENSMMUG00000001405,NCBIGene:574203,PPP1R1B,protein phosphatase 1 regulatory inhibitor subunit 1B,ensembl_biomart,True
+ENSMMUG00000016023,PREX2,"phosphatidylinositol-3,4,5-trisphosphate dependent Rac exchange factor 2",protein_coding,ENSEMBL:ENSMMUG00000016023,NCBIGene:705243,PREX2,"phosphatidylinositol-3,4,5-trisphosphate dependent Rac exchange factor 2",ensembl_biomart,True
+ENSMMUG00000042148,PRIMA1,proline rich membrane anchor 1,protein_coding,ENSEMBL:ENSMMUG00000042148,NCBIGene:100426274,PRIMA1,proline rich membrane anchor 1,ensembl_biomart,True
+ENSMMUG00000018378,PRKCA,protein kinase C alpha,protein_coding,ENSEMBL:ENSMMUG00000018378,NCBIGene:718412,PRKCA,protein kinase C alpha,ensembl_biomart,True
+ENSMMUG00000022550,PRKD1,protein kinase D1,protein_coding,ENSEMBL:ENSMMUG00000022550,NCBIGene:716937,PRKD1,protein kinase D1,ensembl_biomart,True
+ENSMMUG00000010844,PRKG1,protein kinase cGMP-dependent 1,protein_coding,ENSEMBL:ENSMMUG00000010844,NCBIGene:703356,PRKG1,protein kinase cGMP-dependent 1,ensembl_biomart,True
+ENSMMUG00000011914,PROX1,prospero homeobox 1,protein_coding,ENSEMBL:ENSMMUG00000011914,NCBIGene:709465,PROX1,prospero homeobox 1,ensembl_biomart,True
+ENSMMUG00000052688,PTGDS,prostaglandin D2 synthase,protein_coding,ENSEMBL:ENSMMUG00000052688,NCBIGene:707990,PTGDS,prostaglandin D2 synthase,ensembl_biomart,True
+ENSMMUG00000000768,PTPRM,protein tyrosine phosphatase receptor type M,protein_coding,ENSEMBL:ENSMMUG00000000768,NCBIGene:722426,PTPRM,protein tyrosine phosphatase receptor type M,ensembl_biomart,True
+ENSMMUG00000011962,PTPRS,protein tyrosine phosphatase receptor type S,protein_coding,ENSEMBL:ENSMMUG00000011962,NCBIGene:574274,PTPRS,protein tyrosine phosphatase receptor type S,ensembl_biomart,True
+ENSMMUG00000001108,PTPRT,protein tyrosine phosphatase receptor type T,protein_coding,ENSEMBL:ENSMMUG00000001108,NCBIGene:696796,PTPRT,protein tyrosine phosphatase receptor type T,ensembl_biomart,True
+ENSMMUG00000012418,PTPRZ1,protein tyrosine phosphatase receptor type Z1,protein_coding,ENSEMBL:ENSMMUG00000012418,NCBIGene:574174,PTPRZ1,protein tyrosine phosphatase receptor type Z1,ensembl_biomart,True
+ENSMMUG00000007293,RAB34,"RAB34, member RAS onco family",protein_coding,ENSEMBL:ENSMMUG00000007293,NCBIGene:709951,RAB34,"RAB34, member RAS oncogene family",ensembl_biomart,True
+ENSMMUG00000039944,RASGRF2,Ras protein specific guanine nucleotide releasing factor 2,protein_coding,ENSEMBL:ENSMMUG00000039944,NCBIGene:711350,RASGRF2,Ras protein specific guanine nucleotide releasing factor 2,ensembl_biomart,True
+ENSMMUG00000019883,RBM20,RNA binding motif protein 20,protein_coding,ENSEMBL:ENSMMUG00000019883,NCBIGene:698677,RBM20,RNA binding motif protein 20,ensembl_biomart,True
+ENSMMUG00000004404,RBMS3,RNA binding motif single stranded interacting protein 3,protein_coding,ENSEMBL:ENSMMUG00000004404,NCBIGene:702852,RBMS3,RNA binding motif single stranded interacting protein 3,ensembl_biomart,True
+ENSMMUG00000009048,RIMBP2,RIMS binding protein 2,protein_coding,ENSEMBL:ENSMMUG00000009048,NCBIGene:718140,RIMBP2,RIMS binding protein 2,ensembl_biomart,True
+ENSMMUG00000062089,RNF144B,ring finger protein 144B,protein_coding,ENSEMBL:ENSMMUG00000062089,NCBIGene:705099,RNF144B,ring finger protein 144B,ensembl_biomart,True
+ENSMMUG00000023784,RNF220,ring finger protein 220,protein_coding,ENSEMBL:ENSMMUG00000023784,NCBIGene:100428142,RNF220,ring finger protein 220,ensembl_biomart,True
+ENSMMUG00000004668,ROR1,receptor tyrosine kinase like orphan receptor 1,protein_coding,ENSEMBL:ENSMMUG00000004668,NCBIGene:700760,ROR1,receptor tyrosine kinase like orphan receptor 1,ensembl_biomart,True
+ENSMMUG00000012571,RORB,RAR related orphan receptor B,protein_coding,ENSEMBL:ENSMMUG00000012571,NCBIGene:703310,RORB,RAR related orphan receptor B,ensembl_biomart,True
+ENSMMUG00000054660,RSPO2,R-spondin 2,protein_coding,ENSEMBL:ENSMMUG00000054660,NCBIGene:697376,RSPO2,R-spondin 2,ensembl_biomart,True
+ENSMMUG00000015355,RSPO3,R-spondin 3,protein_coding,ENSEMBL:ENSMMUG00000015355,NCBIGene:712288,RSPO3,R-spondin 3,ensembl_biomart,True
+ENSMMUG00000004647,RXFP1,relaxin family peptide receptor 1,protein_coding,ENSEMBL:ENSMMUG00000004647,NCBIGene:701107,RXFP1,relaxin family peptide receptor 1,ensembl_biomart,True
+ENSMMUG00000019009,SATB1,SATB homeobox 1,protein_coding,ENSEMBL:ENSMMUG00000019009,NCBIGene:696862,SATB1,SATB homeobox 1,ensembl_biomart,True
+ENSMMUG00000046254,SATB2,SATB homeobox 2,protein_coding,ENSEMBL:ENSMMUG00000046254,NCBIGene:699151,SATB2,SATB homeobox 2,ensembl_biomart,True
+ENSMMUG00000011785,SEMA3C,semaphorin 3C,protein_coding,ENSEMBL:ENSMMUG00000011785,NCBIGene:708633,SEMA3C,semaphorin 3C,ensembl_biomart,True
+ENSMMUG00000001979,SEMA3E,semaphorin 3E,protein_coding,ENSEMBL:ENSMMUG00000001979,NCBIGene:707673,SEMA3E,semaphorin 3E,ensembl_biomart,True
+ENSMMUG00000006980,SEPTIN7,septin 7,protein_coding,ENSEMBL:ENSMMUG00000006980,NCBIGene:677666,SEPTIN7,septin 7,ensembl_biomart,True
+ENSMMUG00000006710,SGCZ,sarcoglycan zeta,protein_coding,ENSEMBL:ENSMMUG00000006710,NCBIGene:100430474,SGCZ,sarcoglycan zeta,ensembl_biomart,True
+ENSMMUG00000011704,SH3GL2,"SH3 domain containing GRB2 like 2, endophilin A1",protein_coding,ENSEMBL:ENSMMUG00000011704,NCBIGene:713393,SH3GL2,"SH3 domain containing GRB2 like 2, endophilin A1",ensembl_biomart,True
+ENSMMUG00000017175,SH3RF3,SH3 domain containing ring finger 3,protein_coding,ENSEMBL:ENSMMUG00000017175,NCBIGene:695289,SH3RF3,SH3 domain containing ring finger 3,ensembl_biomart,True
+ENSMMUG00000039355,SHC3,SHC adaptor protein 3,protein_coding,ENSEMBL:ENSMMUG00000039355,NCBIGene:574275,SHC3,SHC adaptor protein 3,ensembl_biomart,True
+ENSMMUG00000020368,SLC17A6,solute carrier family 17 member 6,protein_coding,ENSEMBL:ENSMMUG00000020368,NCBIGene:100425977,SLC17A6,solute carrier family 17 member 6,ensembl_biomart,True
+ENSMMUG00000014800,SLC17A7,solute carrier family 17 member 7,protein_coding,ENSEMBL:ENSMMUG00000014800,NCBIGene:574349,SLC17A7,solute carrier family 17 member 7,ensembl_biomart,True
+ENSMMUG00000017646,SLC17A8,solute carrier family 17 member 8,protein_coding,ENSEMBL:ENSMMUG00000017646,NCBIGene:695508,SLC17A8,solute carrier family 17 member 8,ensembl_biomart,True
+ENSMMUG00000014817,SLC18A2,solute carrier family 18 member A2,protein_coding,ENSEMBL:ENSMMUG00000014817,NCBIGene:701133,SLC18A2,solute carrier family 18 member A2,ensembl_biomart,True
+ENSMMUG00000020651,SLC24A2,solute carrier family 24 member 2,protein_coding,ENSEMBL:ENSMMUG00000020651,NCBIGene:711896,SLC24A2,solute carrier family 24 member 2,ensembl_biomart,True
+ENSMMUG00000022354,SLC35F1,solute carrier family 35 member F1,protein_coding,ENSEMBL:ENSMMUG00000022354,NCBIGene:714965,SLC35F1,solute carrier family 35 member F1,ensembl_biomart,True
+ENSMMUG00000007646,SLC35F4,solute carrier family 35 member F4,protein_coding,ENSEMBL:ENSMMUG00000007646,NCBIGene:701521,SLC35F4,solute carrier family 35 member F4,ensembl_biomart,True
+ENSMMUG00000011206,SLC9B1,solute carrier family 9 member B1,protein_coding,ENSEMBL:ENSMMUG00000011206,NCBIGene:710949,SLC9B1,solute carrier family 9 member B1,ensembl_biomart,True
+ENSMMUG00000014474,SMOC2,SPARC related modular calcium binding 2,protein_coding,ENSEMBL:ENSMMUG00000014474,NCBIGene:722569,SMOC2,SPARC related modular calcium binding 2,ensembl_biomart,True
+ENSMMUG00000002607,SNTB1,syntrophin beta 1,protein_coding,ENSEMBL:ENSMMUG00000002607,NCBIGene:703245,SNTB1,syntrophin beta 1,ensembl_biomart,True
+ENSMMUG00000009660,SNTG2,syntrophin gamma 2,protein_coding,ENSEMBL:ENSMMUG00000009660,NCBIGene:706376,SNTG2,syntrophin gamma 2,ensembl_biomart,True
+ENSMMUG00000022416,SORCS2,sortilin related VPS10 domain containing receptor 2,protein_coding,ENSEMBL:ENSMMUG00000022416,NCBIGene:100423846,SORCS2,sortilin related VPS10 domain containing receptor 2,ensembl_biomart,True
+ENSMMUG00000002753,SOX6,SRY-box transcription factor 6,protein_coding,ENSEMBL:ENSMMUG00000002753,NCBIGene:697831,SOX6,SRY-box transcription factor 6,ensembl_biomart,True
+ENSMMUG00000008519,SPAG17,sperm associated antigen 17,protein_coding,ENSEMBL:ENSMMUG00000008519,NCBIGene:711878,SPAG17,sperm associated antigen 17,ensembl_biomart,True
+ENSMMUG00000053367,SPARC,secreted protein acidic and cysteine rich,protein_coding,ENSEMBL:ENSMMUG00000053367,NCBIGene:712388,SPARC,secreted protein acidic and cysteine rich,ensembl_biomart,True
+ENSMMUG00000013254,SPHKAP,"SPHK1 interactor, AKAP domain containing",protein_coding,ENSEMBL:ENSMMUG00000013254,NCBIGene:710116,SPHKAP,"SPHK1 interactor, AKAP domain containing",ensembl_biomart,True
+ENSMMUG00000021914,SPON1,spondin 1,protein_coding,ENSEMBL:ENSMMUG00000021914,NCBIGene:699833,SPON1,spondin 1,ensembl_biomart,True
+ENSMMUG00000010704,SPRED1,sprouty related EVH1 domain containing 1,protein_coding,ENSEMBL:ENSMMUG00000010704,NCBIGene:100430739,SPRED1,sprouty related EVH1 domain containing 1,ensembl_biomart,True
+ENSMMUG00000005990,ST6GALNAC3,"ST6 N-acetylgalactosaminide alpha-2,6-sialyltransferase 3",protein_coding,ENSEMBL:ENSMMUG00000005990,NCBIGene:709779,ST6GALNAC3,"ST6 N-acetylgalactosaminide alpha-2,6-sialyltransferase 3",ensembl_biomart,True
+ENSMMUG00000005994,ST6GALNAC5,"ST6 N-acetylgalactosaminide alpha-2,6-sialyltransferase 5",protein_coding,ENSEMBL:ENSMMUG00000005994,NCBIGene:705908,ST6GALNAC5,"ST6 N-acetylgalactosaminide alpha-2,6-sialyltransferase 5",ensembl_biomart,True
+ENSMMUG00000009614,STAC,SH3 and cysteine rich domain,protein_coding,ENSEMBL:ENSMMUG00000009614,NCBIGene:707350,STAC,SH3 and cysteine rich domain,ensembl_biomart,True
+ENSMMUG00000016922,STK32B,serine/threonine kinase 32B,protein_coding,ENSEMBL:ENSMMUG00000016922,NCBIGene:711509,STK32B,serine/threonine kinase 32B,ensembl_biomart,True
+ENSMMUG00000015442,STXBP6,syntaxin binding protein 6,protein_coding,ENSEMBL:ENSMMUG00000015442,NCBIGene:715357,STXBP6,syntaxin binding protein 6,ensembl_biomart,True
+ENSMMUG00000023274,SULF1,sulfatase 1,protein_coding,ENSEMBL:ENSMMUG00000023274,NCBIGene:705606,SULF1,sulfatase 1,ensembl_biomart,True
+ENSMMUG00000023718,SYNPR,synaptoporin,protein_coding,ENSEMBL:ENSMMUG00000023718,NCBIGene:699098,SYNPR,synaptoporin,ensembl_biomart,True
+ENSMMUG00000010712,SYT10,synaptotagmin 10,protein_coding,ENSEMBL:ENSMMUG00000010712,NCBIGene:697640,SYT10,synaptotagmin 10,ensembl_biomart,True
+ENSMMUG00000004001,SYT2,synaptotagmin 2,protein_coding,ENSEMBL:ENSMMUG00000004001,NCBIGene:706962,SYT2,synaptotagmin 2,ensembl_biomart,True
+ENSMMUG00000004267,SYT9,synaptotagmin 9,protein_coding,ENSEMBL:ENSMMUG00000004267,NCBIGene:710800,SYT9,synaptotagmin 9,ensembl_biomart,True
+ENSMMUG00000014823,TAC1,tachykinin 1,protein_coding,ENSEMBL:ENSMMUG00000014823,NCBIGene:697350,TAC1,tachykinin precursor 1,ensembl_biomart,True
+ENSMMUG00000003203,TAC3,tachykinin 3,protein_coding,ENSEMBL:ENSMMUG00000003203,NCBIGene:713978,TAC3,tachykinin precursor 3,ensembl_biomart,True
+ENSMMUG00000001846,TACR1,tachykinin receptor 1,protein_coding,ENSEMBL:ENSMMUG00000001846,NCBIGene:653008,TACR1,tachykinin receptor 1,ensembl_biomart,True
+ENSMMUG00000013847,TAFA1,TAFA chemokine like family member 1,protein_coding,ENSEMBL:ENSMMUG00000013847,NCBIGene:697220,TAFA1,TAFA chemokine like family member 1,ensembl_biomart,True
+ENSMMUG00000050069,TAFA4,TAFA chemokine like family member 4,protein_coding,ENSEMBL:ENSMMUG00000050069,NCBIGene:696987,TAFA4,TAFA chemokine like family member 4,ensembl_biomart,True
+ENSMMUG00000011911,TBR1,T-box brain transcription factor 1,protein_coding,ENSEMBL:ENSMMUG00000011911,NCBIGene:701176,TBR1,T-box brain transcription factor 1,ensembl_biomart,True
+ENSMMUG00000022799,TCF7L2,transcription factor 7 like 2,protein_coding,ENSEMBL:ENSMMUG00000022799,NCBIGene:701759,TCF7L2,transcription factor 7 like 2,ensembl_biomart,True
+ENSMMUG00000016203,TESPA1,"thymocyte expressed, positive selection associated 1",protein_coding,ENSEMBL:ENSMMUG00000016203,NCBIGene:704597,TESPA1,"thymocyte expressed, positive selection associated 1",ensembl_biomart,True
+ENSMMUG00000012694,THSD7A,thrombospondin type 1 domain containing 7A,protein_coding,ENSEMBL:ENSMMUG00000012694,NCBIGene:694787,THSD7A,thrombospondin type 1 domain containing 7A,ensembl_biomart,True
+ENSMMUG00000015799,TLL1,tolloid like 1,protein_coding,ENSEMBL:ENSMMUG00000015799,NCBIGene:705831,TLL1,tolloid like 1,ensembl_biomart,True
+ENSMMUG00000000031,TMEM132C,transmembrane protein 132C,protein_coding,ENSEMBL:ENSMMUG00000000031,NCBIGene:716106,TMEM132C,transmembrane protein 132C,ensembl_biomart,True
+ENSMMUG00000003356,TNC,tenascin C,protein_coding,ENSEMBL:ENSMMUG00000003356,NCBIGene:702720,TNC,tenascin C,ensembl_biomart,True
+ENSMMUG00000013785,TNS1,tensin 1,protein_coding,ENSEMBL:ENSMMUG00000013785,NCBIGene:696960,TNS1,tensin 1,ensembl_biomart,True
+ENSMMUG00000010971,TOX,thymocyte selection associated high mobility group box,protein_coding,ENSEMBL:ENSMMUG00000010971,NCBIGene:698759,TOX,thymocyte selection associated high mobility group box,ensembl_biomart,True
+ENSMMUG00000014775,TRHDE,thyrotropin releasing hormone degrading enzyme,protein_coding,ENSEMBL:ENSMMUG00000014775,NCBIGene:717653,TRHDE,thyrotropin releasing hormone degrading enzyme,ensembl_biomart,True
+ENSMMUG00000030786,TRPC4,transient receptor potential cation channel subfamily C member 4,protein_coding,ENSEMBL:ENSMMUG00000030786,NCBIGene:695636,TRPC4,transient receptor potential cation channel subfamily C member 4,ensembl_biomart,True
+ENSMMUG00000010424,TRPC5,transient receptor potential cation channel subfamily C member 5,protein_coding,ENSEMBL:ENSMMUG00000010424,NCBIGene:707171,TRPC5,transient receptor potential cation channel subfamily C member 5,ensembl_biomart,True
+ENSMMUG00000014916,TSHZ1,teashirt zinc finger homeobox 1,protein_coding,ENSEMBL:ENSMMUG00000014916,NCBIGene:703018,TSHZ1,teashirt zinc finger homeobox 1,ensembl_biomart,True
+ENSMMUG00000013035,TSHZ2,teashirt zinc finger homeobox 2,protein_coding,ENSEMBL:ENSMMUG00000013035,NCBIGene:709155,TSHZ2,teashirt zinc finger homeobox 2,gene_symbol_match,True
+ENSMMUG00000009038,TTN,titin,protein_coding,ENSEMBL:ENSMMUG00000009038,NCBIGene:703527,TTN,titin,ensembl_biomart,True
+ENSMMUG00000006309,UNC5C,unc-5 netrin receptor C,protein_coding,ENSEMBL:ENSMMUG00000006309,NCBIGene:705591,UNC5C,unc-5 netrin receptor C,ensembl_biomart,True
+ENSMMUG00000010638,UNC5D,unc-5 netrin receptor D,protein_coding,ENSEMBL:ENSMMUG00000010638,NCBIGene:697619,UNC5D,unc-5 netrin receptor D,ensembl_biomart,True
+ENSMMUG00000019438,UTRN,utrophin,protein_coding,ENSEMBL:ENSMMUG00000019438,NCBIGene:699498,UTRN,utrophin,ensembl_biomart,True
+ENSMMUG00000011513,VCAN,versican,protein_coding,ENSEMBL:ENSMMUG00000011513,NCBIGene:712365,VCAN,versican,ensembl_biomart,True
+ENSMMUG00000003748,VEGFC,vascular endothelial growth factor C,protein_coding,ENSEMBL:ENSMMUG00000003748,NCBIGene:699502,VEGFC,vascular endothelial growth factor C,ensembl_biomart,True
+ENSMMUG00000019074,VIP,vasoactive intestinal peptide,protein_coding,ENSEMBL:ENSMMUG00000019074,NCBIGene:703566,VIP,vasoactive intestinal peptide,ensembl_biomart,True
+ENSMMUG00000030278,VWDE,von Willebrand factor D and EGF domains,protein_coding,ENSEMBL:ENSMMUG00000030278,NCBIGene:694004,LOC694004,von Willebrand factor D and EGF domain-containing protein,ensembl_biomart,True
+ENSMMUG00000013836,WDFY4,WDFY family member 4,protein_coding,ENSEMBL:ENSMMUG00000013836,NCBIGene:719472,WDFY4,WDFY family member 4,ensembl_biomart,True
+ENSMMUG00000022925,WDR49,WD repeat domain 49,protein_coding,ENSEMBL:ENSMMUG00000022925,NCBIGene:699853,WDR49,WD repeat domain 49,ensembl_biomart,True
+ENSMMUG00000017131,XYLT1,xylosyltransferase 1,protein_coding,ENSEMBL:ENSMMUG00000017131,NCBIGene:718187,XYLT1,xylosyltransferase 1,ensembl_biomart,True
+ENSMMUG00000016845,ZEB2,zinc finger E-box binding homeobox 2,protein_coding,ENSEMBL:ENSMMUG00000016845,NCBIGene:705439,ZEB2,zinc finger E-box binding homeobox 2,ensembl_biomart,True
+ENSMMUG00000019414,ZFHX4,zinc finger homeobox 4,protein_coding,ENSEMBL:ENSMMUG00000019414,NCBIGene:701524,ZFHX4,zinc finger homeobox 4,ensembl_biomart,True
+ENSMMUG00000007721,ZFPM2,"zinc finger protein, FOG family member 2",protein_coding,ENSEMBL:ENSMMUG00000007721,NCBIGene:696568,ZFPM2,"zinc finger protein, FOG family member 2",ensembl_biomart,True
+ENSMMUG00000000776,ZMAT4,zinc finger matrin-type 4,protein_coding,ENSEMBL:ENSMMUG00000000776,NCBIGene:708069,ZMAT4,zinc finger matrin-type 4,ensembl_biomart,True
+ENSMMUG00000045427,ZNF429,zinc finger protein 429,protein_coding,ENSEMBL:ENSMMUG00000045427,NCBIGene:693665,LOC693665,zinc finger protein 429,ensembl_biomart,True
+ENSMMUG00000063586,ZNF536,zinc finger protein 536,protein_coding,ENSEMBL:ENSMMUG00000063586,NCBIGene:713142,ZNF536,zinc finger protein 536,ensembl_biomart,True

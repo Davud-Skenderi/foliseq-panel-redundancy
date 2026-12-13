@@ -9,3 +9,6 @@ data/consensus_corr.npy
 data/consensus_cnt.npy
 .DS_Store
 results/log*.txt
+
+# large intermediate results: see q16_geneset_coverage.parquet instead
+results/v2/q16_geneset_coverage.csv

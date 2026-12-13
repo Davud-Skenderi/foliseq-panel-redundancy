@@ -1,0 +1,542 @@
+gene_identifier,gene_symbol,description,molecular_type,is_transcript
+NCBIGene:100393956,ABI3BP,ABI family member 3 binding protein,protein_coding,True
+NCBIGene:100388523,ABL2,"ABL proto-oncogene 2, non-receptor tyrosine kinase",protein_coding,True
+NCBIGene:100389219,ABLIM1,actin binding LIM protein 1,protein_coding,True
+NCBIGene:100400228,ACAP2,"ArfGAP with coiled-coil, ankyrin repeat and PH domains 2",protein_coding,True
+NCBIGene:100392257,ACHE,acetylcholinesterase (Cartwright blood group),protein_coding,True
+NCBIGene:100406377,ACTN1,actinin alpha 1,protein_coding,True
+NCBIGene:100395237,ADAM22,ADAM metallopeptidase domain 22,protein_coding,True
+NCBIGene:100404532,ADAM23,ADAM metallopeptidase domain 23,protein_coding,True
+NCBIGene:100412109,ADAMTS18,ADAM metallopeptidase with thrombospondin type 1 motif 18,protein_coding,True
+NCBIGene:100390670,ADCYAP1,adenylate cyclase activating polypeptide 1,protein_coding,True
+NCBIGene:100405265,ADGRL2,adhesion G protein-coupled receptor L2,protein_coding,True
+NCBIGene:100396620,ADGRV1,adhesion G protein-coupled receptor V1,protein_coding,True
+NCBIGene:100401173,ADIRF,adipogenesis regulatory factor,protein_coding,True
+NCBIGene:100404056,AGAP1,"ArfGAP with GTPase domain, ankyrin repeat and PH domain 1",protein_coding,True
+NCBIGene:100393907,AGMO,alkylglycerol monooxygenase,protein_coding,True
+NCBIGene:100413848,AGTPBP1,ATP/GTP binding carboxypeptidase 1,protein_coding,True
+NCBIGene:100413870,ANGPT1,angiopoietin 1,protein_coding,True
+NCBIGene:100404686,ANGPT2,angiopoietin 2,protein_coding,True
+NCBIGene:100397259,ANKFN1,ankyrin repeat and fibronectin type III domain containing 1,protein_coding,True
+NCBIGene:100387994,ANKIB1,ankyrin repeat and IBR domain containing 1,protein_coding,True
+NCBIGene:100391876,ANKRD12,ankyrin repeat domain 12,protein_coding,True
+NCBIGene:100392276,ANKRD17,ankyrin repeat domain 17,protein_coding,True
+NCBIGene:100409781,AQP4,aquaporin 4,protein_coding,True
+NCBIGene:100407043,ARHGAP10,Rho GTPase activating protein 10,protein_coding,True
+NCBIGene:100391304,ARHGAP24,Rho GTPase activating protein 24,protein_coding,True
+NCBIGene:100409288,ARHGAP32,Rho GTPase activating protein 32,protein_coding,True
+NCBIGene:100393607,ASH1L,ASH1 like histone lysine methyltransferase,protein_coding,True
+NCBIGene:100412074,ATG7,autophagy related 7,protein_coding,True
+NCBIGene:100394666,ATL2,atlastin GTPase 2,protein_coding,True
+NCBIGene:100387255,ATP10A,ATPase phospholipid transporting 10A (putative),protein_coding,True
+NCBIGene:100402438,ATP1A2,ATPase Na+/K+ transporting subunit alpha 2,protein_coding,True
+NCBIGene:100414938,ATXN10,ataxin 10,protein_coding,True
+NCBIGene:100402816,BACH2,BTB domain and CNC homolog 2,protein_coding,True
+NCBIGene:100392911,BCAS1,brain enriched myelin associated protein 1,protein_coding,True
+NCBIGene:100396584,BCL11B,BCL11 transcription factor B,protein_coding,True
+NCBIGene:100406149,BIRC6,baculoviral IAP repeat containing 6,protein_coding,True
+NCBIGene:100397724,BMPR1B,bone morphogenetic protein receptor type 1B,protein_coding,True
+NCBIGene:100414009,BSG,basigin (Ok blood group),protein_coding,True
+NCBIGene:100390426,BTAF1,B-TFIID TATA-box binding protein associated factor 1,protein_coding,True
+NCBIGene:100393500,BTBD9,BTB domain containing 9,protein_coding,True
+NCBIGene:100389218,BTRC,beta-transducin repeat containing E3 ubiquitin protein ligase,protein_coding,True
+NCBIGene:100405539,C12H10orf90,chromosome 12 C10orf90 homolog,protein_coding,True
+NCBIGene:108590053,C4H6orf52,chromosome 4 C6orf52 homolog,protein_coding,True
+NCBIGene:100402836,CA10,carbonic anhydrase 10,protein_coding,True
+NCBIGene:100390599,CACNA1A,calcium voltage-gated channel subunit alpha1 A,protein_coding,True
+NCBIGene:100414303,CADPS2,calcium dependent secretion activator 2,protein_coding,True
+NCBIGene:100406048,CALB1,calbindin 1,protein_coding,True
+NCBIGene:100396139,CALB2,calbindin 2,protein_coding,True
+NCBIGene:100391342,CALCRL,calcitonin receptor like receptor,protein_coding,True
+NCBIGene:100390091,CALN1,calneuron 1,protein_coding,True
+NCBIGene:100398677,CBLN1,cerebellin 1 precursor,protein_coding,True
+NCBIGene:100399859,CCDC85A,coiled-coil domain containing 85A,protein_coding,True
+NCBIGene:100404313,CD3D,CD3d molecule,protein_coding,True
+NCBIGene:100385390,CDH20,cadherin 20,protein_coding,True
+NCBIGene:100386970,CDH9,cadherin 9,protein_coding,True
+NCBIGene:100412157,CDK13,cyclin dependent kinase 13,protein_coding,True
+NCBIGene:100388428,CDKAL1,CDK5 regulatory subunit associated protein 1 like 1,protein_coding,True
+NCBIGene:100409225,CHD9,chromodomain helicase DNA binding protein 9,protein_coding,True
+NCBIGene:100408345,CHL1,cell adhesion molecule L1 like,protein_coding,True
+NCBIGene:100411083,CHRM2,cholinergic receptor muscarinic 2,protein_coding,True
+NCBIGene:100400214,CHST15,carbohydrate sulfotransferase 15,protein_coding,True
+NCBIGene:100392140,CHSY3,chondroitin sulfate synthase 3,protein_coding,True
+NCBIGene:100410516,CLDN5,claudin 5,protein_coding,True
+NCBIGene:100403148,CLVS1,clavesin 1,protein_coding,True
+NCBIGene:100393865,CNR1,cannabinoid receptor 1,protein_coding,True
+NCBIGene:100391784,CNST,"consortin, connexin sorting protein",protein_coding,True
+NCBIGene:100405426,CNTN3,contactin 3,protein_coding,True
+NCBIGene:100415014,COG5,component of oligomeric golgi complex 5,protein_coding,True
+NCBIGene:100392333,COL11A1,collagen type XI alpha 1 chain,protein_coding,True
+NCBIGene:100397114,COL12A1,collagen type XII alpha 1 chain,protein_coding,True
+NCBIGene:100388461,COL4A4,collagen type IV alpha 4 chain,protein_coding,True
+NCBIGene:100394853,COL5A2,collagen type V alpha 2 chain,protein_coding,True
+NCBIGene:100407608,COMMD1,copper metabolism domain containing 1,protein_coding,True
+NCBIGene:100413817,CPNE8,copine 8,protein_coding,True
+NCBIGene:100398410,CRACDL,CRACD like,protein_coding,True
+NCBIGene:100385306,CRB1,crumbs cell polarity complex component 1,protein_coding,True
+NCBIGene:100388738,CRYM,crystallin mu,protein_coding,True
+NCBIGene:100407007,CSGALNACT1,chondroitin sulfate N-acetylgalactosaminyltransferase 1,protein_coding,True
+NCBIGene:100395897,CXCL14,C-X-C motif chemokine ligand 14,protein_coding,True
+NCBIGene:100389223,DAPK1,death associated protein kinase 1,protein_coding,True
+NCBIGene:100398360,DIS3L2,DIS3 like 3'-5' exoribonuclease 2,protein_coding,True
+NCBIGene:100409600,DLGAP4,DLG associated protein 4,protein_coding,True
+NCBIGene:100389439,DNER,delta/notch like EGF repeat containing,protein_coding,True
+NCBIGene:100392354,DOCK5,dedicator of cytokinesis 5,protein_coding,True
+NCBIGene:100393468,DOCK8,dedicator of cytokinesis 8,protein_coding,True
+NCBIGene:100397567,DOK1,docking protein 1,protein_coding,True
+NCBIGene:100399327,DPYD,dihydropyrimidine dehydrogenase,protein_coding,True
+NCBIGene:100398535,DRD1,dopamine receptor D1,protein_coding,True
+NCBIGene:100400797,DRD2,dopamine receptor D2,protein_coding,True
+NCBIGene:100406953,DYNC1I2,dynein cytoplasmic 1 intermediate chain 2,protein_coding,True
+NCBIGene:100393955,EBF1,EBF transcription factor 1,protein_coding,True
+NCBIGene:100406035,EHBP1,EH domain binding protein 1,protein_coding,True
+NCBIGene:128928044,EID2B,EP300 interacting inhibitor of differentiation 2B,protein_coding,True
+NCBIGene:100395627,ELAVL2,ELAV like RNA binding protein 2,protein_coding,True
+NCBIGene:100399592,ELMOD1,ELMO domain containing 1,protein_coding,True
+NCBIGene:100414555,EML5,EMAP like 5,protein_coding,True
+NCBIGene:100397344,ENPP2,ectonucleotide pyrophosphatase/phosphodiesterase 2,protein_coding,True
+NCBIGene:100392278,EPHA5,EPH receptor A5,protein_coding,True
+NCBIGene:100400745,EPN2,epsin 2,protein_coding,True
+NCBIGene:100403565,EPS15,epidermal growth factor receptor pathway substrate 15,protein_coding,True
+NCBIGene:100397359,ESRRG,estrogen related receptor gamma,protein_coding,True
+NCBIGene:100394870,ETV1,ETS variant transcription factor 1,protein_coding,True
+NCBIGene:100387459,EYA4,EYA transcriptional coactivator and phosphatase 4,protein_coding,True
+NCBIGene:100397949,FAM135B,family with sequence similarity 135 member B,protein_coding,True
+NCBIGene:100411574,FAM13C,family with sequence similarity 13 member C,protein_coding,True
+NCBIGene:100402926,FARS2,"phenylalanyl-tRNA synthetase 2, mitochondrial",protein_coding,True
+NCBIGene:100398546,FAT4,FAT atypical cadherin 4,protein_coding,True
+NCBIGene:100401835,FBXL7,F-box and leucine rich repeat protein 7,protein_coding,True
+NCBIGene:100388291,FBXW7,F-box and WD repeat domain containing 7,protein_coding,True
+NCBIGene:100409349,FCER2,Fc epsilon receptor II,protein_coding,True
+NCBIGene:100393573,FGFR2,fibroblast growth factor receptor 2,protein_coding,True
+NCBIGene:100390875,FIGN,"fidgetin, microtubule severing factor",protein_coding,True
+NCBIGene:100413287,FKBP5,FKBP prolyl isomerase 5,protein_coding,True
+NCBIGene:100407882,FMN2,formin 2,protein_coding,True
+NCBIGene:100389431,FRY,FRY microtubule binding protein,protein_coding,True
+NCBIGene:100394464,FRYL,FRY like transcription coactivator,protein_coding,True
+NCBIGene:100406544,GAB1,GRB2 associated binding protein 1,protein_coding,True
+NCBIGene:100402064,GABRB2,gamma-aminobutyric acid type A receptor subunit beta2,protein_coding,True
+NCBIGene:100392568,GAD2,glutamate decarboxylase 2,protein_coding,True
+NCBIGene:100409651,GALNT18,polypeptide N-acetylgalactosaminyltransferase 18,protein_coding,True
+NCBIGene:100389441,GATA3,GATA binding protein 3,protein_coding,True
+NCBIGene:100408213,GDA,guanine deaminase,protein_coding,True
+NCBIGene:100393644,GFAP,glial fibrillary acidic protein,protein_coding,True
+NCBIGene:100400779,GLI3,GLI family zinc finger 3,protein_coding,True
+NCBIGene:100409063,GLIS3,GLIS family zinc finger 3,protein_coding,True
+NCBIGene:100397590,GLRA3,glycine receptor alpha 3,protein_coding,True
+NCBIGene:100412160,GNG11,G protein subunit gamma 11,protein_coding,True
+NCBIGene:100391108,GPR158,G protein-coupled receptor 158,protein_coding,True
+NCBIGene:100392881,GPRIN3,GPRIN family member 3,protein_coding,True
+NCBIGene:100394506,GRIK3,glutamate ionotropic receptor kainate type subunit 3,protein_coding,True
+NCBIGene:100388241,GRIK4,glutamate ionotropic receptor kainate type subunit 4,protein_coding,True
+NCBIGene:100395984,GRIN3A,glutamate ionotropic receptor NMDA type subunit 3A,protein_coding,True
+NCBIGene:100410312,GRM1,glutamate metabotropic receptor 1,protein_coding,True
+NCBIGene:100402276,GSG1L,GSG1 like,protein_coding,True
+NCBIGene:100387683,GSK3B,glycogen synthase kinase 3 beta,protein_coding,True
+NCBIGene:100394138,GULP1,GULP PTB domain containing engulfment adaptor 1,protein_coding,True
+NCBIGene:100402072,HAPLN1,hyaluronan and proteoglycan link protein 1,protein_coding,True
+NCBIGene:100386968,HCN1,hyperpolarization activated cyclic nucleotide gated potassium channel 1,protein_coding,True
+NCBIGene:100396535,HDAC8,histone deacetylase 8,protein_coding,True
+NCBIGene:100414181,HECTD4,HECT domain E3 ubiquitin protein ligase 4,protein_coding,True
+NCBIGene:100411186,HECW2,"HECT, C2 and WW domain containing E3 ubiquitin protein ligase 2",protein_coding,True
+NCBIGene:100404703,HIP1,huntingtin interacting protein 1,protein_coding,True
+NCBIGene:100406246,HIPK2,homeodomain interacting protein kinase 2,protein_coding,True
+NCBIGene:100409919,HIVEP3,HIVEP zinc finger 3,protein_coding,True
+NCBIGene:100895274,HTR1A,5-hydroxytryptamine receptor 1A,protein_coding,True
+NCBIGene:100396866,HYDIN,HYDIN axonemal central pair apparatus protein,protein_coding,True
+NCBIGene:100399035,IGFBP7,insulin like growth factor binding protein 7,protein_coding,True
+NCBIGene:100393945,IL1R1,interleukin 1 receptor type 1,protein_coding,True
+NCBIGene:100403400,INSR,insulin receptor,protein_coding,True
+NCBIGene:100386122,IQSEC1,IQ motif and Sec7 domain ArfGEF 1,protein_coding,True
+NCBIGene:100386317,ITPRID1,ITPR interacting domain containing 1,protein_coding,True
+NCBIGene:100415077,JAKMIP1,janus kinase and microtubule interacting protein 1,protein_coding,True
+NCBIGene:100410527,JAKMIP2,janus kinase and microtubule interacting protein 2,protein_coding,True
+NCBIGene:100415603,JCAD,junctional cadherin 5 associated,protein_coding,True
+NCBIGene:100391592,KCNH7,potassium voltage-gated channel subfamily H member 7,protein_coding,True
+NCBIGene:100389611,KCNH8,potassium voltage-gated channel subfamily H member 8,protein_coding,True
+NCBIGene:100386249,KCNIP1,potassium voltage-gated channel interacting protein 1,protein_coding,True
+NCBIGene:100410336,KCNJ3,potassium inwardly rectifying channel subfamily J member 3,protein_coding,True
+NCBIGene:100405933,KCNQ3,potassium voltage-gated channel subfamily Q member 3,protein_coding,True
+NCBIGene:100399528,KCNT2,potassium sodium-activated channel subfamily T member 2,protein_coding,True
+NCBIGene:100403232,KDM2A,lysine demethylase 2A,protein_coding,True
+NCBIGene:100391630,KDM4C,lysine demethylase 4C,protein_coding,True
+NCBIGene:100388364,KIF21A,kinesin family member 21A,protein_coding,True
+NCBIGene:100396143,KIF6,kinesin family member 6,protein_coding,True
+NCBIGene:100400578,L3MBTL4,L3MBTL histone methyl-lysine binding protein 4,protein_coding,True
+NCBIGene:100410437,LAMP5,lysosomal associated membrane protein family member 5,protein_coding,True
+NCBIGene:100412598,LHFPL6,LHFPL tetraspan subfamily member 6,protein_coding,True
+NCBIGene:100392368,LHX6,LIM homeobox 6,protein_coding,True
+NCBIGene:100894451,LMO1,LIM domain only 1,protein_coding,True
+NCBIGene:100414696,LMO7,LIM domain 7,protein_coding,True
+NCBIGene:100385731,LOC100385731,T cell receptor alpha chain constant-like,C_region,True
+NCBIGene:100414340,LPAR1,lysophosphatidic acid receptor 1,protein_coding,True
+NCBIGene:100403066,LRP2,LDL receptor related protein 2,protein_coding,True
+NCBIGene:100399098,LRRC8D,leucine rich repeat containing 8 VRAC subunit D,protein_coding,True
+NCBIGene:100412988,MAP4K5,mitogen-activated protein kinase kinase kinase kinase 5,protein_coding,True
+NCBIGene:100393005,MAST4,microtubule associated serine/threonine kinase family member 4,protein_coding,True
+NCBIGene:100396689,MED13L,mediator complex subunit 13L,protein_coding,True
+NCBIGene:100399631,MEGF10,multiple EGF like domains 10,protein_coding,True
+NCBIGene:100403610,MEIS1,Meis homeobox 1,protein_coding,True
+NCBIGene:100409307,MERTK,"MER proto-oncogene, tyrosine kinase",protein_coding,True
+NCBIGene:100402251,MFSD2A,"MFSD2 lysolipid transporter A, lysophospholipid",protein_coding,True
+NCBIGene:100414526,MGAT5,"alpha-1,6-mannosylglycoprotein 6-beta-N-acetylglucosaminyltransferase",protein_coding,True
+NCBIGene:100413173,MOXD1,monooxygenase DBH like 1,protein_coding,True
+NCBIGene:100405555,MPPED1,metallophosphoesterase domain containing 1,protein_coding,True
+NCBIGene:100403725,MS4A1,membrane spanning 4-domains A1,protein_coding,True
+NCBIGene:100406902,MSH3,mutS homolog 3,protein_coding,True
+NCBIGene:100393249,MYRIP,myosin VIIA and Rab interacting protein,protein_coding,True
+NCBIGene:100393546,NAMPT,nicotinamide phosphoribosyltransferase,protein_coding,True
+NCBIGene:100400170,NBEAL1,neurobeachin like 1,protein_coding,True
+NCBIGene:100407394,NCALD,neurocalcin delta,protein_coding,True
+NCBIGene:100409563,NCOA2,nuclear receptor coactivator 2,protein_coding,True
+NCBIGene:100407029,NECAB1,N-terminal EF-hand calcium binding protein 1,protein_coding,True
+NCBIGene:100399519,NEK10,NIMA related kinase 10,protein_coding,True
+NCBIGene:100392547,NF1,neurofibromin 1,protein_coding,True
+NCBIGene:100384964,NHS,NHS actin remodeling regulator,protein_coding,True
+NCBIGene:100403994,NIPBL,NIPBL cohesin loading factor,protein_coding,True
+NCBIGene:100385471,NPY,neuropeptide Y,protein_coding,True
+NCBIGene:100413732,NR4A3,nuclear receptor subfamily 4 group A member 3,protein_coding,True
+NCBIGene:100401488,NTN1,netrin 1,protein_coding,True
+NCBIGene:100895459,NWD1,NACHT and WD repeat domain containing 1,protein_coding,True
+NCBIGene:100413082,NYAP2,neuronal tyrosine-phosphorylated phosphoinositide-3-kinase adaptor 2,protein_coding,True
+NCBIGene:100404072,ONECUT1,one cut homeobox 1,protein_coding,True
+NCBIGene:100414298,OSBPL3,oxysterol binding protein like 3,protein_coding,True
+NCBIGene:100413469,OTX2,orthodenticle homeobox 2,protein_coding,True
+NCBIGene:100388266,P3H2,prolyl 3-hydroxylase 2,protein_coding,True
+NCBIGene:100392107,PACS1,phosphofurin acidic cluster sorting protein 1,protein_coding,True
+NCBIGene:100412199,PALM2AKAP2,PALM2 and AKAP2 fusion,protein_coding,True
+NCBIGene:100410340,PARD3B,par-3 family cell polarity regulator beta,protein_coding,True
+NCBIGene:100385657,PARP8,poly(ADP-ribose) polymerase family member 8,protein_coding,True
+NCBIGene:100386350,PAX8,paired box 8,protein_coding,True
+NCBIGene:100386530,PCDH11X,protocadherin 11 X-linked,protein_coding,True
+NCBIGene:100414364,PCNX2,pecanex 2,protein_coding,True
+NCBIGene:118150427,PCSK1N,proprotein convertase subtilisin/kexin type 1 inhibitor,protein_coding,True
+NCBIGene:100410189,PCSK2,proprotein convertase subtilisin/kexin type 2,protein_coding,True
+NCBIGene:100398033,PDGFD,platelet derived growth factor D,protein_coding,True
+NCBIGene:100412026,PDZRN4,PDZ domain containing ring finger 4,protein_coding,True
+NCBIGene:100385331,PECAM1,platelet and endothelial cell adhesion molecule 1,protein_coding,True
+NCBIGene:100407058,PHACTR2,phosphatase and actin regulator 2,protein_coding,True
+NCBIGene:100388822,PID1,phosphotyrosine interaction domain containing 1,protein_coding,True
+NCBIGene:100415191,PITX2,paired like homeodomain 2,protein_coding,True
+NCBIGene:100410075,PLCB4,phospholipase C beta 4,protein_coding,True
+NCBIGene:100386721,PLCH1,phospholipase C eta 1,protein_coding,True
+NCBIGene:100411366,PLCL2,phospholipase C like 2,protein_coding,True
+NCBIGene:100408490,PLCXD3,phosphatidylinositol specific phospholipase C X domain containing 3,protein_coding,True
+NCBIGene:100391157,PLPPR1,phospholipid phosphatase related 1,protein_coding,True
+NCBIGene:100390614,PPP1R1B,protein phosphatase 1 regulatory inhibitor subunit 1B,protein_coding,True
+NCBIGene:100389962,PREX2,"phosphatidylinositol-3,4,5-trisphosphate dependent Rac exchange factor 2",protein_coding,True
+NCBIGene:100408666,PRICKLE1,prickle planar cell polarity protein 1,protein_coding,True
+NCBIGene:100407692,PRKACB,protein kinase cAMP-activated catalytic subunit beta,protein_coding,True
+NCBIGene:100404369,PROX1,prospero homeobox 1,protein_coding,True
+NCBIGene:100412484,PTMA,prothymosin alpha,protein_coding,True
+NCBIGene:100398974,PTPRR,protein tyrosine phosphatase receptor type R,protein_coding,True
+NCBIGene:100408359,RAB3C,"RAB3C, member RAS oncogene family",protein_coding,True
+NCBIGene:100404195,RAD51B,RAD51 paralog B,protein_coding,True
+NCBIGene:100894572,RASGEF1C,RasGEF domain family member 1C,protein_coding,True
+NCBIGene:100402073,RASGRF2,Ras protein specific guanine nucleotide releasing factor 2,protein_coding,True
+NCBIGene:100390356,REV3L,"REV3 like, DNA directed polymerase zeta catalytic subunit",protein_coding,True
+NCBIGene:100411376,RGS5,regulator of G protein signaling 5,protein_coding,True
+NCBIGene:100387876,RGS6,regulator of G protein signaling 6,protein_coding,True
+NCBIGene:100400367,RNF144B,ring finger protein 144B,protein_coding,True
+NCBIGene:100394937,RNGTT,RNA guanylyltransferase and 5'-phosphatase,protein_coding,True
+NCBIGene:100415610,ROR1,receptor tyrosine kinase like orphan receptor 1,protein_coding,True
+NCBIGene:100405410,RORB,RAR related orphan receptor B,protein_coding,True
+NCBIGene:100399183,RSPO3,R-spondin 3,protein_coding,True
+NCBIGene:100390336,RXFP1,relaxin family peptide receptor 1,protein_coding,True
+NCBIGene:100387368,SATB2,SATB homeobox 2,protein_coding,True
+NCBIGene:100398497,SCN4B,sodium voltage-gated channel beta subunit 4,protein_coding,True
+NCBIGene:108592385,SCN9A,sodium voltage-gated channel alpha subunit 9,protein_coding,True
+NCBIGene:100410716,SEMA3A,semaphorin 3A,protein_coding,True
+NCBIGene:100411439,SEMA3E,semaphorin 3E,protein_coding,True
+NCBIGene:100393163,SGCG,sarcoglycan gamma,protein_coding,True
+NCBIGene:100389266,SGK1,serum/glucocorticoid regulated kinase 1,protein_coding,True
+NCBIGene:100398791,SH3RF2,SH3 domain containing ring finger 2,protein_coding,True
+NCBIGene:100395360,SIK2,salt inducible kinase 2,protein_coding,True
+NCBIGene:100412993,SLC17A6,solute carrier family 17 member 6,protein_coding,True
+NCBIGene:100410190,SLC17A7,solute carrier family 17 member 7,protein_coding,True
+NCBIGene:100394537,SLC20A2,solute carrier family 20 member 2,protein_coding,True
+NCBIGene:100396525,SLC24A3,solute carrier family 24 member 3,protein_coding,True
+NCBIGene:100404544,SLC2A1,solute carrier family 2 member 1,protein_coding,True
+NCBIGene:100393692,SLC35F4,solute carrier family 35 member F4,protein_coding,True
+NCBIGene:100387857,SLC44A5,solute carrier family 44 member 5,protein_coding,True
+NCBIGene:100412630,SLC8A3,solute carrier family 8 member A3,protein_coding,True
+NCBIGene:100386092,SLCO2B1,solute carrier organic anion transporter family member 2B1,protein_coding,True
+NCBIGene:100413159,SLIT2,slit guidance ligand 2,protein_coding,True
+NCBIGene:100405407,SMAD7,SMAD family member 7,protein_coding,True
+NCBIGene:100401230,SMOC2,SPARC related modular calcium binding 2,protein_coding,True
+NCBIGene:100393138,SORCS2,sortilin related VPS10 domain containing receptor 2,protein_coding,True
+NCBIGene:100408455,SORCS3,sortilin related VPS10 domain containing receptor 3,protein_coding,True
+NCBIGene:100388102,SPHKAP,"SPHK1 interactor, AKAP domain containing",protein_coding,True
+NCBIGene:100398533,SPOCK1,"SPARC (osteonectin), cwcv and kazal like domains proteoglycan 1",protein_coding,True
+NCBIGene:100400564,SPON1,spondin 1,protein_coding,True
+NCBIGene:100399326,ST6GALNAC5,"ST6 N-acetylgalactosaminide alpha-2,6-sialyltransferase 5",protein_coding,True
+NCBIGene:100399676,STARD13,StAR related lipid transfer domain containing 13,protein_coding,True
+NCBIGene:100413277,STK32B,serine/threonine kinase 32B,protein_coding,True
+NCBIGene:100400096,SUCLA2,succinate-CoA ligase ADP-forming subunit beta,protein_coding,True
+NCBIGene:100390937,SULF1,sulfatase 1,protein_coding,True
+NCBIGene:100401702,SV2C,synaptic vesicle glycoprotein 2C,protein_coding,True
+NCBIGene:100414899,SYT10,synaptotagmin 10,protein_coding,True
+NCBIGene:100405161,SYT16,synaptotagmin 16,protein_coding,True
+NCBIGene:100385932,SYTL5,synaptotagmin like 5,protein_coding,True
+NCBIGene:100388718,TAC1,tachykinin precursor 1,protein_coding,True
+NCBIGene:100397533,TAC3,tachykinin precursor 3,protein_coding,True
+NCBIGene:100389848,TAFA1,TAFA chemokine like family member 1,protein_coding,True
+NCBIGene:100399505,TAFA4,TAFA chemokine like family member 4,protein_coding,True
+NCBIGene:100406757,TCF7L2,transcription factor 7 like 2,protein_coding,True
+NCBIGene:100392586,TESPA1,"thymocyte expressed, positive selection associated 1",protein_coding,True
+NCBIGene:100391230,THSD7B,thrombospondin type 1 domain containing 7B,protein_coding,True
+NCBIGene:100401655,TMCC3,transmembrane and coiled-coil domain family 3,protein_coding,True
+NCBIGene:100406837,TMEFF2,transmembrane protein with EGF like and two follistatin like domains 2,protein_coding,True
+NCBIGene:100397165,TMEM132C,transmembrane protein 132C,protein_coding,True
+NCBIGene:100404904,TMEM196,transmembrane protein 196,protein_coding,True
+NCBIGene:100397314,TNFRSF17,TNF receptor superfamily member 17,protein_coding,True
+NCBIGene:100409134,TNNT1,"troponin T1, slow skeletal type",protein_coding,True
+NCBIGene:100391636,TTLL11,tubulin tyrosine ligase like 11,protein_coding,True
+NCBIGene:100402664,VCAN,versican,protein_coding,True
+NCBIGene:100386986,VIP,vasoactive intestinal peptide,protein_coding,True
+NCBIGene:100403045,WASF1,WASP family member 1,protein_coding,True
+NCBIGene:100389150,ZFAND3,zinc finger AN1-type containing 3,protein_coding,True
+NCBIGene:100385410,ZFPM2,"zinc finger protein, FOG family member 2",protein_coding,True
+NCBIGene:100400577,ZMAT4,zinc finger matrin-type 4,protein_coding,True
+NegControlProbe_00042,NegControlProbe_00042,,,False
+NegControlProbe_00041,NegControlProbe_00041,,,False
+NegControlProbe_00039,NegControlProbe_00039,,,False
+NegControlProbe_00035,NegControlProbe_00035,,,False
+NegControlProbe_00034,NegControlProbe_00034,,,False
+NegControlProbe_00033,NegControlProbe_00033,,,False
+NegControlProbe_00031,NegControlProbe_00031,,,False
+NegControlProbe_00025,NegControlProbe_00025,,,False
+NegControlProbe_00024,NegControlProbe_00024,,,False
+NegControlProbe_00022,NegControlProbe_00022,,,False
+NegControlProbe_00019,NegControlProbe_00019,,,False
+NegControlProbe_00017,NegControlProbe_00017,,,False
+NegControlProbe_00016,NegControlProbe_00016,,,False
+NegControlProbe_00014,NegControlProbe_00014,,,False
+NegControlProbe_00013,NegControlProbe_00013,,,False
+NegControlProbe_00012,NegControlProbe_00012,,,False
+NegControlProbe_00009,NegControlProbe_00009,,,False
+NegControlProbe_00004,NegControlProbe_00004,,,False
+NegControlProbe_00003,NegControlProbe_00003,,,False
+NegControlProbe_00002,NegControlProbe_00002,,,False
+NegControlCodeword_0500,NegControlCodeword_0500,,,False
+NegControlCodeword_0501,NegControlCodeword_0501,,,False
+NegControlCodeword_0502,NegControlCodeword_0502,,,False
+NegControlCodeword_0503,NegControlCodeword_0503,,,False
+NegControlCodeword_0504,NegControlCodeword_0504,,,False
+NegControlCodeword_0505,NegControlCodeword_0505,,,False
+NegControlCodeword_0506,NegControlCodeword_0506,,,False
+NegControlCodeword_0507,NegControlCodeword_0507,,,False
+NegControlCodeword_0508,NegControlCodeword_0508,,,False
+NegControlCodeword_0509,NegControlCodeword_0509,,,False
+NegControlCodeword_0510,NegControlCodeword_0510,,,False
+NegControlCodeword_0511,NegControlCodeword_0511,,,False
+NegControlCodeword_0512,NegControlCodeword_0512,,,False
+NegControlCodeword_0513,NegControlCodeword_0513,,,False
+NegControlCodeword_0514,NegControlCodeword_0514,,,False
+NegControlCodeword_0515,NegControlCodeword_0515,,,False
+NegControlCodeword_0516,NegControlCodeword_0516,,,False
+NegControlCodeword_0517,NegControlCodeword_0517,,,False
+NegControlCodeword_0518,NegControlCodeword_0518,,,False
+NegControlCodeword_0519,NegControlCodeword_0519,,,False
+NegControlCodeword_0520,NegControlCodeword_0520,,,False
+NegControlCodeword_0521,NegControlCodeword_0521,,,False
+NegControlCodeword_0522,NegControlCodeword_0522,,,False
+NegControlCodeword_0523,NegControlCodeword_0523,,,False
+NegControlCodeword_0524,NegControlCodeword_0524,,,False
+NegControlCodeword_0525,NegControlCodeword_0525,,,False
+NegControlCodeword_0526,NegControlCodeword_0526,,,False
+NegControlCodeword_0527,NegControlCodeword_0527,,,False
+NegControlCodeword_0528,NegControlCodeword_0528,,,False
+NegControlCodeword_0529,NegControlCodeword_0529,,,False
+NegControlCodeword_0530,NegControlCodeword_0530,,,False
+NegControlCodeword_0531,NegControlCodeword_0531,,,False
+NegControlCodeword_0532,NegControlCodeword_0532,,,False
+NegControlCodeword_0533,NegControlCodeword_0533,,,False
+NegControlCodeword_0534,NegControlCodeword_0534,,,False
+NegControlCodeword_0535,NegControlCodeword_0535,,,False
+NegControlCodeword_0536,NegControlCodeword_0536,,,False
+NegControlCodeword_0537,NegControlCodeword_0537,,,False
+NegControlCodeword_0538,NegControlCodeword_0538,,,False
+NegControlCodeword_0539,NegControlCodeword_0539,,,False
+NegControlCodeword_0540,NegControlCodeword_0540,,,False
+UnassignedCodeword_0003,UnassignedCodeword_0003,,,False
+UnassignedCodeword_0005,UnassignedCodeword_0005,,,False
+UnassignedCodeword_0007,UnassignedCodeword_0007,,,False
+UnassignedCodeword_0009,UnassignedCodeword_0009,,,False
+UnassignedCodeword_0010,UnassignedCodeword_0010,,,False
+UnassignedCodeword_0015,UnassignedCodeword_0015,,,False
+UnassignedCodeword_0016,UnassignedCodeword_0016,,,False
+UnassignedCodeword_0019,UnassignedCodeword_0019,,,False
+UnassignedCodeword_0020,UnassignedCodeword_0020,,,False
+UnassignedCodeword_0021,UnassignedCodeword_0021,,,False
+UnassignedCodeword_0026,UnassignedCodeword_0026,,,False
+UnassignedCodeword_0033,UnassignedCodeword_0033,,,False
+UnassignedCodeword_0035,UnassignedCodeword_0035,,,False
+UnassignedCodeword_0038,UnassignedCodeword_0038,,,False
+UnassignedCodeword_0042,UnassignedCodeword_0042,,,False
+UnassignedCodeword_0043,UnassignedCodeword_0043,,,False
+UnassignedCodeword_0044,UnassignedCodeword_0044,,,False
+UnassignedCodeword_0047,UnassignedCodeword_0047,,,False
+UnassignedCodeword_0048,UnassignedCodeword_0048,,,False
+UnassignedCodeword_0051,UnassignedCodeword_0051,,,False
+UnassignedCodeword_0052,UnassignedCodeword_0052,,,False
+UnassignedCodeword_0056,UnassignedCodeword_0056,,,False
+UnassignedCodeword_0060,UnassignedCodeword_0060,,,False
+UnassignedCodeword_0061,UnassignedCodeword_0061,,,False
+UnassignedCodeword_0062,UnassignedCodeword_0062,,,False
+UnassignedCodeword_0067,UnassignedCodeword_0067,,,False
+UnassignedCodeword_0068,UnassignedCodeword_0068,,,False
+UnassignedCodeword_0070,UnassignedCodeword_0070,,,False
+UnassignedCodeword_0073,UnassignedCodeword_0073,,,False
+UnassignedCodeword_0075,UnassignedCodeword_0075,,,False
+UnassignedCodeword_0078,UnassignedCodeword_0078,,,False
+UnassignedCodeword_0079,UnassignedCodeword_0079,,,False
+UnassignedCodeword_0082,UnassignedCodeword_0082,,,False
+UnassignedCodeword_0083,UnassignedCodeword_0083,,,False
+UnassignedCodeword_0084,UnassignedCodeword_0084,,,False
+UnassignedCodeword_0085,UnassignedCodeword_0085,,,False
+UnassignedCodeword_0086,UnassignedCodeword_0086,,,False
+UnassignedCodeword_0092,UnassignedCodeword_0092,,,False
+UnassignedCodeword_0094,UnassignedCodeword_0094,,,False
+UnassignedCodeword_0095,UnassignedCodeword_0095,,,False
+UnassignedCodeword_0096,UnassignedCodeword_0096,,,False
+UnassignedCodeword_0098,UnassignedCodeword_0098,,,False
+UnassignedCodeword_0099,UnassignedCodeword_0099,,,False
+UnassignedCodeword_0101,UnassignedCodeword_0101,,,False
+UnassignedCodeword_0106,UnassignedCodeword_0106,,,False
+UnassignedCodeword_0111,UnassignedCodeword_0111,,,False
+UnassignedCodeword_0113,UnassignedCodeword_0113,,,False
+UnassignedCodeword_0126,UnassignedCodeword_0126,,,False
+UnassignedCodeword_0127,UnassignedCodeword_0127,,,False
+UnassignedCodeword_0128,UnassignedCodeword_0128,,,False
+UnassignedCodeword_0131,UnassignedCodeword_0131,,,False
+UnassignedCodeword_0133,UnassignedCodeword_0133,,,False
+UnassignedCodeword_0134,UnassignedCodeword_0134,,,False
+UnassignedCodeword_0136,UnassignedCodeword_0136,,,False
+UnassignedCodeword_0137,UnassignedCodeword_0137,,,False
+UnassignedCodeword_0139,UnassignedCodeword_0139,,,False
+UnassignedCodeword_0146,UnassignedCodeword_0146,,,False
+UnassignedCodeword_0150,UnassignedCodeword_0150,,,False
+UnassignedCodeword_0152,UnassignedCodeword_0152,,,False
+UnassignedCodeword_0155,UnassignedCodeword_0155,,,False
+UnassignedCodeword_0158,UnassignedCodeword_0158,,,False
+UnassignedCodeword_0159,UnassignedCodeword_0159,,,False
+UnassignedCodeword_0161,UnassignedCodeword_0161,,,False
+UnassignedCodeword_0162,UnassignedCodeword_0162,,,False
+UnassignedCodeword_0165,UnassignedCodeword_0165,,,False
+UnassignedCodeword_0166,UnassignedCodeword_0166,,,False
+UnassignedCodeword_0168,UnassignedCodeword_0168,,,False
+UnassignedCodeword_0170,UnassignedCodeword_0170,,,False
+UnassignedCodeword_0171,UnassignedCodeword_0171,,,False
+UnassignedCodeword_0172,UnassignedCodeword_0172,,,False
+UnassignedCodeword_0173,UnassignedCodeword_0173,,,False
+UnassignedCodeword_0175,UnassignedCodeword_0175,,,False
+UnassignedCodeword_0176,UnassignedCodeword_0176,,,False
+UnassignedCodeword_0182,UnassignedCodeword_0182,,,False
+UnassignedCodeword_0183,UnassignedCodeword_0183,,,False
+UnassignedCodeword_0185,UnassignedCodeword_0185,,,False
+UnassignedCodeword_0188,UnassignedCodeword_0188,,,False
+UnassignedCodeword_0190,UnassignedCodeword_0190,,,False
+UnassignedCodeword_0191,UnassignedCodeword_0191,,,False
+UnassignedCodeword_0192,UnassignedCodeword_0192,,,False
+UnassignedCodeword_0194,UnassignedCodeword_0194,,,False
+UnassignedCodeword_0195,UnassignedCodeword_0195,,,False
+UnassignedCodeword_0196,UnassignedCodeword_0196,,,False
+UnassignedCodeword_0200,UnassignedCodeword_0200,,,False
+UnassignedCodeword_0201,UnassignedCodeword_0201,,,False
+UnassignedCodeword_0202,UnassignedCodeword_0202,,,False
+UnassignedCodeword_0205,UnassignedCodeword_0205,,,False
+UnassignedCodeword_0207,UnassignedCodeword_0207,,,False
+UnassignedCodeword_0208,UnassignedCodeword_0208,,,False
+UnassignedCodeword_0213,UnassignedCodeword_0213,,,False
+UnassignedCodeword_0214,UnassignedCodeword_0214,,,False
+UnassignedCodeword_0215,UnassignedCodeword_0215,,,False
+UnassignedCodeword_0216,UnassignedCodeword_0216,,,False
+UnassignedCodeword_0217,UnassignedCodeword_0217,,,False
+UnassignedCodeword_0219,UnassignedCodeword_0219,,,False
+UnassignedCodeword_0224,UnassignedCodeword_0224,,,False
+UnassignedCodeword_0226,UnassignedCodeword_0226,,,False
+UnassignedCodeword_0230,UnassignedCodeword_0230,,,False
+UnassignedCodeword_0231,UnassignedCodeword_0231,,,False
+UnassignedCodeword_0237,UnassignedCodeword_0237,,,False
+UnassignedCodeword_0238,UnassignedCodeword_0238,,,False
+UnassignedCodeword_0239,UnassignedCodeword_0239,,,False
+UnassignedCodeword_0240,UnassignedCodeword_0240,,,False
+UnassignedCodeword_0241,UnassignedCodeword_0241,,,False
+UnassignedCodeword_0242,UnassignedCodeword_0242,,,False
+UnassignedCodeword_0245,UnassignedCodeword_0245,,,False
+UnassignedCodeword_0247,UnassignedCodeword_0247,,,False
+UnassignedCodeword_0252,UnassignedCodeword_0252,,,False
+UnassignedCodeword_0253,UnassignedCodeword_0253,,,False
+UnassignedCodeword_0257,UnassignedCodeword_0257,,,False
+UnassignedCodeword_0261,UnassignedCodeword_0261,,,False
+UnassignedCodeword_0262,UnassignedCodeword_0262,,,False
+UnassignedCodeword_0267,UnassignedCodeword_0267,,,False
+UnassignedCodeword_0268,UnassignedCodeword_0268,,,False
+UnassignedCodeword_0269,UnassignedCodeword_0269,,,False
+UnassignedCodeword_0270,UnassignedCodeword_0270,,,False
+UnassignedCodeword_0271,UnassignedCodeword_0271,,,False
+UnassignedCodeword_0273,UnassignedCodeword_0273,,,False
+UnassignedCodeword_0274,UnassignedCodeword_0274,,,False
+UnassignedCodeword_0276,UnassignedCodeword_0276,,,False
+UnassignedCodeword_0279,UnassignedCodeword_0279,,,False
+UnassignedCodeword_0282,UnassignedCodeword_0282,,,False
+UnassignedCodeword_0285,UnassignedCodeword_0285,,,False
+UnassignedCodeword_0288,UnassignedCodeword_0288,,,False
+UnassignedCodeword_0290,UnassignedCodeword_0290,,,False
+UnassignedCodeword_0292,UnassignedCodeword_0292,,,False
+UnassignedCodeword_0293,UnassignedCodeword_0293,,,False
+UnassignedCodeword_0296,UnassignedCodeword_0296,,,False
+UnassignedCodeword_0297,UnassignedCodeword_0297,,,False
+UnassignedCodeword_0301,UnassignedCodeword_0301,,,False
+UnassignedCodeword_0303,UnassignedCodeword_0303,,,False
+UnassignedCodeword_0305,UnassignedCodeword_0305,,,False
+UnassignedCodeword_0306,UnassignedCodeword_0306,,,False
+UnassignedCodeword_0307,UnassignedCodeword_0307,,,False
+UnassignedCodeword_0308,UnassignedCodeword_0308,,,False
+UnassignedCodeword_0310,UnassignedCodeword_0310,,,False
+UnassignedCodeword_0311,UnassignedCodeword_0311,,,False
+UnassignedCodeword_0312,UnassignedCodeword_0312,,,False
+UnassignedCodeword_0313,UnassignedCodeword_0313,,,False
+UnassignedCodeword_0314,UnassignedCodeword_0314,,,False
+UnassignedCodeword_0317,UnassignedCodeword_0317,,,False
+UnassignedCodeword_0323,UnassignedCodeword_0323,,,False
+UnassignedCodeword_0324,UnassignedCodeword_0324,,,False
+UnassignedCodeword_0326,UnassignedCodeword_0326,,,False
+UnassignedCodeword_0327,UnassignedCodeword_0327,,,False
+UnassignedCodeword_0328,UnassignedCodeword_0328,,,False
+UnassignedCodeword_0329,UnassignedCodeword_0329,,,False
+UnassignedCodeword_0330,UnassignedCodeword_0330,,,False
+UnassignedCodeword_0333,UnassignedCodeword_0333,,,False
+UnassignedCodeword_0335,UnassignedCodeword_0335,,,False
+UnassignedCodeword_0338,UnassignedCodeword_0338,,,False
+UnassignedCodeword_0339,UnassignedCodeword_0339,,,False
+UnassignedCodeword_0342,UnassignedCodeword_0342,,,False
+UnassignedCodeword_0344,UnassignedCodeword_0344,,,False
+UnassignedCodeword_0345,UnassignedCodeword_0345,,,False
+UnassignedCodeword_0347,UnassignedCodeword_0347,,,False
+UnassignedCodeword_0353,UnassignedCodeword_0353,,,False
+UnassignedCodeword_0359,UnassignedCodeword_0359,,,False
+UnassignedCodeword_0361,UnassignedCodeword_0361,,,False
+UnassignedCodeword_0362,UnassignedCodeword_0362,,,False
+UnassignedCodeword_0364,UnassignedCodeword_0364,,,False
+UnassignedCodeword_0367,UnassignedCodeword_0367,,,False
+UnassignedCodeword_0369,UnassignedCodeword_0369,,,False
+UnassignedCodeword_0371,UnassignedCodeword_0371,,,False
+UnassignedCodeword_0372,UnassignedCodeword_0372,,,False
+UnassignedCodeword_0373,UnassignedCodeword_0373,,,False
+UnassignedCodeword_0379,UnassignedCodeword_0379,,,False
+UnassignedCodeword_0384,UnassignedCodeword_0384,,,False
+UnassignedCodeword_0388,UnassignedCodeword_0388,,,False
+UnassignedCodeword_0389,UnassignedCodeword_0389,,,False
+UnassignedCodeword_0391,UnassignedCodeword_0391,,,False
+UnassignedCodeword_0392,UnassignedCodeword_0392,,,False
+UnassignedCodeword_0396,UnassignedCodeword_0396,,,False
+UnassignedCodeword_0403,UnassignedCodeword_0403,,,False
+UnassignedCodeword_0406,UnassignedCodeword_0406,,,False
+UnassignedCodeword_0408,UnassignedCodeword_0408,,,False
+UnassignedCodeword_0409,UnassignedCodeword_0409,,,False
+UnassignedCodeword_0411,UnassignedCodeword_0411,,,False
+UnassignedCodeword_0414,UnassignedCodeword_0414,,,False
+UnassignedCodeword_0417,UnassignedCodeword_0417,,,False
